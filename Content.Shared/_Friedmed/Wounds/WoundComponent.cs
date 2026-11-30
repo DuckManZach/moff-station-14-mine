@@ -23,6 +23,10 @@ public sealed partial class WoundComponent : Component
     [DataField(required: true)]
     public FixedPoint2 MaximumDamage;
 
+    /// How many times this wound has been applied (they get merged when being applied more than once)
+    [DataField, AutoNetworkedField]
+    public int Count = 1;
+
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     [AutoNetworkedField]
     public TimeSpan WoundedAt;

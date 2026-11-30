@@ -76,10 +76,7 @@ public sealed partial class WoundableOrganSystem : EntitySystem
 
             var triple = (text, bleedingMessage, tendedMessage);
 
-            if (counts.TryGetValue(triple, out var count))
-                counts[triple] = count + 1;
-            else
-                counts[triple] = 1;
+            counts[triple] = counts.GetValueOrDefault(triple) + wound.Count;
         }
 
         var organComp = Comp<OrganComponent>(organ);

@@ -9,9 +9,21 @@ namespace Content.Shared._Friedmed.Stats;
 [Access(typeof(BodyStatSystem))]
 public sealed partial class BodyStatsComponent : Component
 {
-    // Not a DataField: a cache rebuilt from the organs on startup.
     [ViewVariables]
     public Dictionary<ProtoId<BodyStatPrototype>, float> Stats = new();
+
+    /// <summary>
+    /// Checks if this has a <see cref="BodyStatPrototype"/> of the specified <paramref name="type"/>.
+    /// </summary>
+    [Access(Other = AccessPermissions.Execute)]
+    public bool Has(ProtoId<BodyStatPrototype> type) => GetOrNull(type) != null;
+
+    /// <summary>
+    /// Gets the value of the given <paramref name="type"/> on this component, or
+    /// <c>null</c> if no such stat exists.
+    /// </summary>
+    [Access(Other = AccessPermissions.Execute)]
+    public float? GetOrNull(ProtoId<BodyStatPrototype> type) => Stats.GetValueOrDefault(type);
 }
 
 [Serializable, NetSerializable]

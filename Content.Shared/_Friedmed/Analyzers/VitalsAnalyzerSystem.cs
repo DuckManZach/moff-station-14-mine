@@ -164,7 +164,7 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
 
             if (conditions.TryGetValue((prototype.ID, bleeding, tended), out var condition))
             {
-                condition.Count++;
+                condition.Count += wound.Comp1.Count;
                 condition.Damage += damage;
                 condition.BleedLevel += bleedLevel;
                 continue;
@@ -173,7 +173,7 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
             conditions[(prototype.ID, bleeding, tended)] = new BodyConditionData
             {
                 Wound = prototype.ID,
-                Count = 1,
+                Count = wound.Comp1.Count,
                 Damage = damage,
                 Description = CompOrNull<AnalyzableWoundComponent>(wound)?.Descriptions.HighestMatch(damage)
                               ?? CompOrNull<WoundDescriptionComponent>(wound)?.Descriptions.HighestMatch(damage),

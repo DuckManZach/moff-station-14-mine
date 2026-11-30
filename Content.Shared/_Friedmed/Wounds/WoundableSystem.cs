@@ -269,6 +269,7 @@ public sealed partial class WoundableSystem : EntitySystem
             return;
 
         ent.Comp.Damage += specifier;
+        ent.Comp.Count++;
         ent.Comp.WoundedAt = _timing.CurTime;
         Dirty(ent);
     }

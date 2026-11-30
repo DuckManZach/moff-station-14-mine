@@ -106,18 +106,11 @@ public sealed partial class BodyStatSystem : EntitySystem
         RaiseLocalEvent(body, ref changed);
     }
 
-    /// Each stat's effectiveness (summed contributions / baseline); stats nothing contributes to are left out.
     [PublicAPI]
     public Dictionary<ProtoId<BodyStatPrototype>, float> GetStats(Entity<BodyStatsComponent?> body)
     {
-        return Resolve(body, ref body.Comp, false)
+        return Resolve(body, ref body.Comp)
             ? new Dictionary<ProtoId<BodyStatPrototype>, float>(body.Comp.Stats)
             : new();
-    }
-
-    [PublicAPI]
-    public float GetStat(Entity<BodyStatsComponent?> body, ProtoId<BodyStatPrototype> stat)
-    {
-        return Resolve(body, ref body.Comp, false) ? body.Comp.Stats.GetValueOrDefault(stat) : 1f;
     }
 }
