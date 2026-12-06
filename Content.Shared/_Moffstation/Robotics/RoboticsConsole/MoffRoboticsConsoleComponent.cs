@@ -79,8 +79,6 @@ public readonly record struct BorgSensorStatus(SuitSensorStatus Status, CyborgCo
     public readonly string Name = Status.Name;
     public readonly ProtoId<JobIconPrototype> JobIcon = Status.JobIcon;
     public readonly bool IsAlive = Status.IsAlive;
-    public readonly int? TotalDamage = Status.TotalDamage;
-    public readonly int? TotalDamageThreshold = Status.TotalDamageThreshold;
     public readonly float HpPercent = Control.HpPercent;
 
     public readonly SpriteSpecifier? ChassisSprite = Control.ChassisSprite;
@@ -90,8 +88,6 @@ public readonly record struct BorgSensorStatus(SuitSensorStatus Status, CyborgCo
     public readonly bool HasBrain = Control.HasBrain;
     public readonly bool CanDisable = Control.CanDisable;
     public readonly TimeSpan Timeout = TimeOut;
-
-    public float? DamagePercentage => TotalDamageThreshold == null || TotalDamage == null ? null : TotalDamage / (float) TotalDamageThreshold;
 }
 
 /// <summary>
