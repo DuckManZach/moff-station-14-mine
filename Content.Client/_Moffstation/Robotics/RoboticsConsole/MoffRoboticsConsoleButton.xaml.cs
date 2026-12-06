@@ -80,10 +80,7 @@ public sealed partial class MoffRoboticsConsoleButton : Button
         if (!sensor.IsAlive)
             return new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "dead");
 
-        if (sensor.DamagePercentage == null)
-            return new SpriteSpecifier.Rsi(new ResPath("Interface/Alerts/human_crew_monitoring.rsi"), "alive");
-
-        var index = MathF.Round(4f * sensor.DamagePercentage.Value);
+        var index = MathF.Round(4f * sensor.HpPercent);
         return new SpriteSpecifier.Rsi(
             new ResPath("Interface/Alerts/human_crew_monitoring.rsi"),
             index >= 5 ? "critical" : "health" + index);
