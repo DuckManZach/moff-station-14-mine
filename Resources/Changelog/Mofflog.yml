@@ -9232,6 +9232,18 @@ Entries:
   id: 2105
   time: '2026-11-11T18:47:25.000'
   url: https://github.com/moff-station/moff-station-14/pull/2105
+- author: DrWhoFan13
+  changes:
+  - message: Adds costume bundles
+    type: add
+  - message: DramaDrobe inventory & theatrical performances crate now uses costume
+      bundles when appropriate
+    type: tweak
+  - message: The old costume box system has been discontinued
+    type: remove
+  id: 2106
+  time: '2026-12-02T19:49:10.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2106
 - author: Centronias
   changes:
   - message: All toggleable hoods and helmets are now innately immune to staining
@@ -9386,5 +9398,19 @@ Entries:
   id: 2135
   time: '2026-11-27T17:59:24.000'
   url: https://github.com/moff-station/moff-station-14/pull/2135
+- author: Centronias
+  changes:
+  - message: Added Isaac (the cyborg)'s personal item.
+    type: add
+  id: 2138
+  time: '2026-12-01T22:16:12.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2138
+- author: Bandirpvp
+  changes:
+  - message: Fixxed salvage specialist's jumpsuit not being able to be unzipped.
+    type: fix
+  id: 2144
+  time: '2026-12-02T20:18:16.000'
+  url: https://github.com/moff-station/moff-station-14/pull/2144
 Name: Mofflog
 Order: -2
