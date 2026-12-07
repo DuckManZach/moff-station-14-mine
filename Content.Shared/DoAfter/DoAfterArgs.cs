@@ -1,4 +1,6 @@
+using Content.Shared._Friedmed.Stats;
 using Content.Shared.FixedPoint;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.DoAfter;
@@ -192,6 +194,12 @@ public sealed partial class DoAfterArgs
     public DuplicateConditions DuplicateCondition = DuplicateConditions.All;
     #endregion
 
+    // Friedmed Start - Do-after body stat
+    /// The user's body stat that scales this DoAfter's delay. Null means the delay isn't scaled.
+    [DataField]
+    public ProtoId<BodyStatPrototype>? BodyStat = "Manipulation";
+    // Friedmed end
+
     /// <summary>
     ///     Additional conditions that need to be met. Return false to cancel.
     /// </summary>
@@ -285,6 +293,7 @@ public sealed partial class DoAfterArgs
         BlockDuplicate = other.BlockDuplicate;
         CancelDuplicate = other.CancelDuplicate;
         DuplicateCondition = other.DuplicateCondition;
+        BodyStat = other.BodyStat; // Friedmed - Do-after body stat
 
         // Networked
         NetUser = other.NetUser;

@@ -23,7 +23,7 @@ public sealed partial class BodyStatsComponent : Component
     /// <c>null</c> if no such stat exists.
     /// </summary>
     [Access(Other = AccessPermissions.Execute)]
-    public float? GetOrNull(ProtoId<BodyStatPrototype> type) => Stats.GetValueOrDefault(type);
+    public float? GetOrNull(ProtoId<BodyStatPrototype> type) => Stats.TryGetValue(type, out var value) ? value : null;
 }
 
 [Serializable, NetSerializable]

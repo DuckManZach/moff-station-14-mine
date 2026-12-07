@@ -3,6 +3,7 @@
   parent:
   - OrganBaseChildInternal
   - OffbrandOrganWoundableInternal
+  - MoffOrganBaseHeart
   id: OffbrandOrganBaseHeart
   components:
   - type: CollateralWoundTarget
@@ -30,6 +31,7 @@
   parent:
   - OrganBaseChildInternal
   - OffbrandOrganWoundableInternal
+  - MoffOrganBaseLungs
   id: OffbrandOrganBaseLungs
   components:
   - type: CollateralWoundTarget

@@ -113,4 +113,13 @@ public sealed partial class BodyStatSystem : EntitySystem
             ? new Dictionary<ProtoId<BodyStatPrototype>, float>(body.Comp.Stats)
             : new();
     }
+
+    [PublicAPI]
+    public float GetStat(Entity<BodyStatsComponent?> user, ProtoId<BodyStatPrototype> stat)
+    {
+        if (!Resolve(user, ref user.Comp, false) || user.Comp.GetOrNull(stat) is not { } efficiency)
+            return 1f;
+
+        return efficiency;
+    }
 }

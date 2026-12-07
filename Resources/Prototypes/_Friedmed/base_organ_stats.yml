@@ -13,3 +13,19 @@
   - type: BodyStatContributor
     stats:
       Movement: 0.5
+
+- type: entity
+  abstract: true
+  id: MoffOrganBaseHeart
+  components:
+  - type: BodyStatContributor
+    stats:
+      BloodFlow: 1
+
+- type: entity
+  abstract: true
+  id: MoffOrganBaseLungs
+  components:
+  - type: BodyStatContributor
+    stats:
+      Breathing: 1

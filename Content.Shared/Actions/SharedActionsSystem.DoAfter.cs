@@ -77,7 +77,7 @@ public abstract partial class SharedActionsSystem
 
         // Post original doafter, reduce the time on it now for other casts if ables
         if (ent.Comp.DelayReduction != null)
-            args.Args.Delay = ent.Comp.DelayReduction.Value;
+            args.Args.Delay = ent.Comp.DelayReduction.Value * _doAfter.GetBodyStatDelayMultiplier(args.Args); // Friedmed - Do-after body stat
 
         // Validate again for charges, blockers, etc
         if (TryPerformAction(args.Input, performer, skipDoActionRequest: true))

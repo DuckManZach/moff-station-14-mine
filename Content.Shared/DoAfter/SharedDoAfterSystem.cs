@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
+using Content.Shared._Friedmed.Stats;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
@@ -24,12 +25,16 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     [Dependency] private SharedMoverController _mover = default!;
     [Dependency] private TagSystem _tag = default!;
 
+    [Dependency] private BodyStatSystem _bodyStat = default!; // Friedmed - body stat
+
     /// <summary>
     ///     We'll use an excess time so stuff like finishing effects can show.
     /// </summary>
     private static readonly TimeSpan ExcessTime = TimeSpan.FromSeconds(0.5f);
 
     private static readonly ProtoId<TagPrototype> InstantDoAftersTag = "InstantDoAfters";
+
+    private const float MinStatEfficiency = 0.1f; // Friedmed - Body stat
 
     public override void Initialize()
     {
@@ -266,6 +271,8 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
             return false;
         }
 
+        args.Delay *= GetBodyStatDelayMultiplier(args); // Friedmed - Do-after body stat
+
         id = new DoAfterId(args.User, comp.NextId++);
         var doAfter = new DoAfter(id.Value.Index, args, GameTiming.CurTime);
 
@@ -333,6 +340,17 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         args.Event.DoAfter = doAfter;
         return true;
     }
+
+    // Friedmed Start - Do-after body stat
+    // TODO: This is poop and I dont like it, get rid of it eventually.
+    public float GetBodyStatDelayMultiplier(DoAfterArgs args)
+    {
+        if (args.BodyStat is not { } bodyStat)
+            return 1f;
+
+        return Math.Max(_bodyStat.GetStat(args.User, bodyStat), MinStatEfficiency);
+    }
+    // Friedmed end
 
     /// <summary>
     ///     Cancel any applicable duplicate DoAfters and return whether or not the new DoAfter should be created.
