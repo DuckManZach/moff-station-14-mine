@@ -348,7 +348,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (args.BodyStat is not { } bodyStat)
             return 1f;
 
-        return Math.Max(_bodyStat.GetStat(args.User, bodyStat), MinStatEfficiency);
+        return 1 / Math.Max(_bodyStat.GetStat(args.User, bodyStat), MinStatEfficiency);
     }
     // Friedmed end
 

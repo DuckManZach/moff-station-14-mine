@@ -1,3 +1,4 @@
+using Content.Shared._Friedmed.Organs;
 using Content.Shared.Body;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
@@ -23,15 +24,7 @@ public sealed partial class TendingSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private WoundableSystem _woundable = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<TendingComponent, UseInHandEvent>(OnUseInHand, before: new[] { typeof(HealingSystem) });
-        SubscribeLocalEvent<TendingComponent, AfterInteractEvent>(OnAfterInteract, before: new[] { typeof(HealingSystem) });
-        SubscribeLocalEvent<TendableWoundComponent, TendingDoAfterEvent>(OnTendingDoAfter);
-    }
-
+    [SubscribeLocalEvent(before: [typeof(HealingSystem)])]
     private void OnUseInHand(Entity<TendingComponent> ent, ref UseInHandEvent args)
     {
         if (args.Handled)
@@ -41,6 +34,7 @@ public sealed partial class TendingSystem : EntitySystem
             args.Handled = true;
     }
 
+    [SubscribeLocalEvent(before: [typeof(HealingSystem)])]
     private void OnAfterInteract(Entity<TendingComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target == null)
@@ -57,6 +51,9 @@ public sealed partial class TendingSystem : EntitySystem
 
         foreach (var organ in body.Organs?.ContainedEntities ?? [])
         {
+            if (!HasComp<WoundTargetComponent>(organ))
+                continue;
+
             if (!_statusEffects.TryEffectsWithComp<TendableWoundComponent>(organ, out var effects))
                 continue;
 
@@ -85,9 +82,9 @@ public sealed partial class TendingSystem : EntitySystem
         if (woundToTend is not { } foundWound)
         {
             if (isRepeat)
-                _popup.PopupClient(Loc.GetString(ent.Comp.NothingToTendRepeat, ("target", Identity.Entity(target, EntityManager)), ("tending", ent)), user);
+                _popup.PopupEntity(Loc.GetString(ent.Comp.NothingToTendRepeat, ("target", Identity.Entity(target, EntityManager)), ("tending", ent)), user);
             else
-                _popup.PopupClient(Loc.GetString(ent.Comp.NothingToTend, ("target", Identity.Entity(target, EntityManager)), ("tending", ent)), user);
+                _popup.PopupEntity(Loc.GetString(ent.Comp.NothingToTend, ("target", Identity.Entity(target, EntityManager)), ("tending", ent)), user);
 
             return true;
         }
@@ -132,6 +129,7 @@ public sealed partial class TendingSystem : EntitySystem
         return true;
     }
 
+    [SubscribeLocalEvent]
     private void OnTendingDoAfter(Entity<TendableWoundComponent> ent, ref TendingDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled || args.Args.Target is not { } target)
