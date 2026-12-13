@@ -213,10 +213,10 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: _Moffstation/Mobs/Species/Slime/parts.rsi # Moffstation
+    sprite: Mobs/Species/Slime/parts.rsi
   - type: VisualOrgan
     data:
-      sprite: _Moffstation/Mobs/Species/Slime/parts.rsi # Moffstation
+      sprite: Mobs/Species/Slime/parts.rsi
   - type: VisualOrganMarkings
     markingData:
       group: Slime
