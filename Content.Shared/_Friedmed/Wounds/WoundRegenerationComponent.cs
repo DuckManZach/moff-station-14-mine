@@ -13,6 +13,14 @@ public sealed partial class WoundRegenerationComponent : Component
     [DataField(required: true)]
     public DamageSpecifier Damage;
 
+    /// Healing rate multipliers, keyed by how far a wound's tend quality is above the quality it needs; the highest key reached wins
+    [DataField(required: true)]
+    public SortedDictionary<float, float> HealingBands = new();
+
+    /// Worsening rate of a wound below the lowest band with no tend; a better tend worsens it proportionally slower
+    [DataField(required: true)]
+    public float WorsenMultiplier;
+
     [DataField]
     public TimeSpan UpdateInterval = TimeSpan.FromSeconds(1);
 

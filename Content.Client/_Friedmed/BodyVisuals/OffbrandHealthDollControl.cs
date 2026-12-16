@@ -4,6 +4,7 @@ using Content.Client.Actions;
 using Content.Client.Clickable;
 using Content.Client.Examine;
 using Content.Client.UserInterface.Systems.Actions;
+using Content.Client.Verbs.UI;
 using Content.Shared.Body;
 using Content.Shared.Input;
 using Robust.Client.GameObjects;
@@ -178,6 +179,13 @@ public sealed class OffbrandHealthDollControl : SpriteView
                 args.Handle();
             }
 
+            return;
+        }
+
+        if (args.Function == EngineKeyFunctions.UseSecondary)
+        {
+            UserInterfaceManager.GetUIController<VerbMenuUIController>().OpenVerbMenu(_hoveredOrgan.Value);
+            args.Handle();
             return;
         }
 

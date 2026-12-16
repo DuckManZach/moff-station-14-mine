@@ -38,13 +38,10 @@ public sealed partial class WoundableBodySystem : OffbrandDamageSystem
         }
     }
 
-    public void HealWounds(Entity<WoundableBodyComponent> ent, DamageSpecifier incoming, bool passive, bool refresh)
+    public void HealWounds(Entity<WoundableBodyComponent> ent, DamageSpecifier incoming)
     {
-        var evt = new HealWoundsEvent(incoming, passive);
+        var evt = new HealWoundsEvent(incoming);
         RaiseLocalEvent(ent, ref evt);
-
-        if (refresh)
-            _woundable.RefreshWounds(ent, false, null);
     }
 
     [SubscribeLocalEvent]
@@ -83,7 +80,7 @@ public sealed partial class WoundableBodySystem : OffbrandDamageSystem
         }
 
         if (args.Damage.AnyNegative())
-            HealWounds(ent, DamageSpecifier.GetNegative(args.Damage), false, false);
+            HealWounds(ent, DamageSpecifier.GetNegative(args.Damage));
 
         _woundable.RefreshWounds(ent, args.InterruptsDoAfters, args.Origin);
     }

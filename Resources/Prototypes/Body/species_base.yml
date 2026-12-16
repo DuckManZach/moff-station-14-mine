@@ -137,8 +137,6 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
-      enum.SurgeryGuideUiKey.Key: # Friedmed
-        type: SurgeryGuideBoundUserInterface # Friedmed
   - type: Puller
   - type: Speech
     speechSounds: Alto

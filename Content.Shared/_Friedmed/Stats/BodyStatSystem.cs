@@ -10,6 +10,8 @@ namespace Content.Shared._Friedmed.Stats;
 
 public sealed partial class BodyStatSystem : EntitySystem
 {
+    public static readonly ProtoId<BodyStatPrototype> Manipulation = "Manipulation";
+
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private BodySystem _body = default!;
 

@@ -51,6 +51,7 @@
         variation: 0.125
   # Friedmed Start
   - type: Tending
+    quality: 0.3 # placeholder
     woundWhitelist:
       tags: [WoundHeat, WoundCold, WoundShock, WoundCaustic]
     damage:
@@ -120,6 +121,7 @@
         variation: 0.125
   # Friedmed Start
   - type: Tending
+    quality: 0.5 # placeholder
     woundWhitelist:
       tags: [WoundHeat, WoundCold, WoundShock, WoundCaustic]
     damage:
@@ -188,6 +190,7 @@
         variation: 0.125
   # Friedmed Start
   - type: Tending
+    quality: 0.3 # placeholder
     woundWhitelist:
       tags: [WoundBrute]
     damage:
@@ -257,6 +260,7 @@
         variation: 0.125
   # Friedmed Start
   - type: Tending
+    quality: 0.5 # placeholder
     woundWhitelist:
       tags: [WoundBrute]
     damage:
@@ -408,6 +412,7 @@
         variation: 0.125
   # Friedmed Start
   - type: Tending
+    quality: 0.2 # placeholder
     woundWhitelist:
       tags: [WoundCut, WoundPuncture]
     damage:
@@ -459,6 +464,7 @@
       sprite: Objects/Specific/Hydroponics/aloe.rsi
   # Friedmed Start
   - type: Tending
+    quality: 0.25 # placeholder
     woundWhitelist:
       tags: [WoundHeat]
     damage:

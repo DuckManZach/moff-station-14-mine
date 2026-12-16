@@ -87,6 +87,7 @@
         variation: 0.125
   # Friedmed Start
   - type: Tending
+    quality: 0.1 # placeholder
     woundWhitelist:
       tags: [WoundCut, WoundPuncture]
     damage:

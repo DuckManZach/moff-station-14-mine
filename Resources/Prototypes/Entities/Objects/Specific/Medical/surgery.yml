@@ -124,6 +124,10 @@
   parent: Scalpel
   description: A pointy piece of glass, abraded to an edge and wrapped in tape for a handle. # Could become a decent tool or weapon with right tool mods.
   components:
+  # Friedmed Start - Tend quality
+  - type: SurgicalItemQuality
+    quality: 0.5
+  # Friedmed end
   - type: Sprite
     sprite: Objects/Specific/Medical/Surgery/scalpel.rsi # Friedmed
     state: shiv
@@ -148,6 +152,10 @@
   parent: Scalpel
   description: Made of more expensive materials, sharper and generally more reliable.
   components:
+  # Friedmed Start - Tend quality
+  - type: SurgicalItemQuality
+    quality: 1.2
+  # Friedmed end
   - type: Sprite
     state: e_scalpel # Friedmed
   - type: Item
@@ -163,6 +171,10 @@
   parent: Scalpel
   description: A scalpel which uses a directed laser to slice instead of a blade, for more precise surgery while also cauterizing as it cuts.
   components:
+  # Friedmed Start - Tend quality
+  - type: SurgicalItemQuality
+    quality: 1.2
+  # Friedmed end
   - type: Sprite
     sprite: Objects/Specific/Medical/Surgery/scalpel.rsi # Friedmed
     state: laser
@@ -251,6 +263,10 @@
   parent: Saw
   description: A wicked serrated blade made of whatever nasty sharp things you could find. # It would make a pretty decent weapon, given there are more space for some tool mods too.
   components:
+  # Friedmed Start - Tend quality
+  - type: SurgicalItemQuality
+    quality: 0.5
+  # Friedmed end
   - type: Sprite
     state: improv
   - type: Item
@@ -271,6 +287,10 @@
   parent: Saw
   description: For heavy duty cutting.
   components:
+  # Friedmed Start - Tend quality
+  - type: SurgicalItemQuality
+    quality: 1.1
+  # Friedmed end
   - type: Sprite
     state: electric
   - type: Item
@@ -290,6 +310,10 @@
   parent: [ SawElectric, BaseSyndicateContraband ]
   description: Interdyne's state-of-the-art surgical saw. Guaranteed to stay spotless and sterile, no matter how messy the job.
   components:
+  # Friedmed Start - Tend quality
+  - type: SurgicalItemQuality
+    quality: 1.2
+  # Friedmed end
   - type: Sprite
     state: advanced
   - type: Item

@@ -32,6 +32,7 @@
     healingEndSound:
       path: "/Audio/Items/Medical/brutepack_end.ogg"
   - type: Tending
+    quality: 0.4 # placeholder
     woundWhitelist:
       tags: [WoundCut, WoundPuncture]
     damage:

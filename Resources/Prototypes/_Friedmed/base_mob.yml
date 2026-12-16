@@ -18,6 +18,12 @@
         Heat: -0.5
         Cold: -0.5
         Shock: -0.5
+    healingBands: # placeholder, keyed by given minus required tend quality
+      -0.4: 0
+      -0.2: 0.5
+      0: 1
+      0.2: 2
+    worsenMultiplier: 1 # placeholder
   - type: Deathgasp
   - type: Damageable
   - type: DamageOverlay
@@ -126,11 +132,7 @@
   abstract: true
   id: BaseMobSurgery
   components:
-  - type: Construction
-    graph: SurgeryGraph
-    node: Base
-    deconstructionTarget: null
-  - type: SurgeryGuideTarget
+  - type: SurgeryPatient
   - type: ContainerContainer
     containers:
       cavity_slot: !type:Container

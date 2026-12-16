@@ -11,7 +11,6 @@
   - type: RejuvenateRemovedStatusEffect
   - type: Wound
   - type: HealableWound
-    requiresTendingAbove: 10
   - type: PainfulWound
     painCoefficients:
       Blunt: 0.8
@@ -30,6 +29,7 @@
       Cold: 0.2
       Caustic: 0.2
   - type: TendableWound
+    damageForFullRequirement: 60 # placeholder
   - type: ClampableWound
   - type: BleedingWound
     bleedingCoefficients:

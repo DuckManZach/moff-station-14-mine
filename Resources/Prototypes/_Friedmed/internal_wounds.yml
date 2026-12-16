@@ -15,6 +15,10 @@
   components:
   - type: Wound
     maximumDamage: 0
+  - type: TendableWound
+    fixedRequiredQuality: 0.8 # placeholder
+  - type: RecoveringWound
+    recoveryTime: 600 # placeholder
   - type: AnalyzableWound
     descriptions:
       0: wound-internal-fracture
@@ -32,6 +36,10 @@
   components:
   - type: Wound
     maximumDamage: 0
+  - type: TendableWound
+    fixedRequiredQuality: 0.7 # placeholder
+  - type: RecoveringWound
+    recoveryTime: 480 # placeholder
   - type: AnalyzableWound
     descriptions:
       0: wound-internal-cut-tendon
@@ -59,6 +67,10 @@
       Slash: 1
     startsBleedingAbove: 0
     requiresTendingAbove: 0
+  - type: TendableWound
+    fixedRequiredQuality: 0.9 # placeholder
+  - type: RecoveringWound
+    recoveryTime: 300 # placeholder
   - type: AnalyzableWound
     descriptions:
       0: wound-arterial-bleeding

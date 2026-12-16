@@ -109,8 +109,6 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
-      enum.SurgeryGuideUiKey.Key: # Friedmed
-        type: SurgeryGuideBoundUserInterface # Friedmed
   - type: UseDelay
     delay: 0.5
   - type: Speech

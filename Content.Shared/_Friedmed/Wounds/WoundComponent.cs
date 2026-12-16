@@ -93,23 +93,52 @@ public sealed partial class HealableWoundComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool CanHeal = true;
-
-    /// <summary>
-    /// Wound must be tended before they can passively regenerate if it has this much damage
-    /// </summary>
-    [DataField(required: true)]
-    public FixedPoint2 RequiresTendingAbove;
 }
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
 [Access(typeof(WoundableSystem))]
 public sealed partial class TendableWoundComponent : Component
 {
-    /// <summary>
-    /// Whether or not the wound has been tended
-    /// </summary>
+    /// Quality of the tend on this wound, null while untended
     [DataField, AutoNetworkedField]
-    public bool Tended;
+    public float? Quality;
+
+    [DataField, AutoNetworkedField]
+    public TendTier Tier;
+
+    /// Until then, a tend of a lower tier can't replace this one
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
+    public TimeSpan BlockLowerUntil;
+
+    /// Damage at which this wound needs a tend quality of 1; the wound's maximum damage when unset
+    [DataField]
+    public FixedPoint2? DamageForFullRequirement;
+
+    /// Tend quality this wound needs whatever its damage, for wounds that have none
+    [DataField]
+    public float? FixedRequiredQuality;
+
+    public bool Tended => Quality != null;
+}
+
+public enum TendTier : byte
+{
+    Topical,
+    General,
+    Specialized,
+}
+
+/// A wound that goes away once it has recovered for long enough, at a pace set by its tend quality
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[Access(typeof(WoundableSystem))]
+public sealed partial class RecoveringWoundComponent : Component
+{
+    [DataField(required: true)]
+    public TimeSpan RecoveryTime;
+
+    /// Recovery still needed, the full recovery time when null
+    [DataField, AutoNetworkedField]
+    public TimeSpan? Remaining;
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
@@ -162,7 +191,11 @@ public record struct GetWoundsWithSpaceEvent(List<EntityUid> Wounds, DamageSpeci
 /// Raised on an entity to attempt to heal its wounds with the given damage
 /// </summary>
 [ByRefEvent]
-public record struct HealWoundsEvent(DamageSpecifier Damage, bool Passive);
+public record struct HealWoundsEvent(DamageSpecifier Damage);
+
+/// Raised on a wound to work out the tend quality it needs
+[ByRefEvent]
+public record struct GetRequiredTendQualityEvent(float Required);
 
 /// <summary>
 /// Raised on an entity to get the sum total of pain

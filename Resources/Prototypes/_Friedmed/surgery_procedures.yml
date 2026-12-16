@@ -1,0 +1,286 @@
+# Every number in this file is a placeholder.
+
+# Brute
+
+- type: surgeryProcedure
+  id: TreatBruteGeneral
+  name: surgery-procedure-brute-general
+  tier: General
+  damageTypes: &brute [ Blunt, Slash, Piercing ]
+  baseQuality: 0.1
+  blockLowerFor: 300
+  steps:
+  - &step-debride
+    tool: Incising
+  - consumable: MedicatedSuture
+    damagePerUnit: 10
+    delay: 2
+  - &step-cauterize
+    tool: Cauterizing
+
+- type: surgeryProcedure
+  id: TreatBruise
+  name: surgery-procedure-bruise
+  tier: Specialized
+  damageTypes: *brute
+  damageType: Blunt
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - tool: Incising
+  - consumable: Brutepack
+    damagePerUnit: 10
+    delay: 2
+  - &step-dress
+    consumable: Gauze
+    delay: 2
+
+- type: surgeryProcedure
+  id: TreatCut
+  name: surgery-procedure-cut
+  tier: Specialized
+  damageTypes: *brute
+  damageType: Slash
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - tool: Clamping
+  - consumable: Suture
+    damagePerUnit: 10
+    delay: 2
+  - *step-cauterize
+
+- type: surgeryProcedure
+  id: TreatPuncture
+  name: surgery-procedure-puncture
+  tier: Specialized
+  damageTypes: *brute
+  damageType: Piercing
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - tool: Clamping
+  - consumable: Gauze
+    damagePerUnit: 15
+    delay: 2
+  - &step-suture-one
+    consumable: Suture
+    delay: 2
+
+# Burn
+
+- type: surgeryProcedure
+  id: TreatBurnGeneral
+  name: surgery-procedure-burn-general
+  tier: General
+  damageTypes: &burn [ Heat, Cold, Shock, Caustic ]
+  baseQuality: 0.1
+  blockLowerFor: 300
+  steps:
+  - *step-debride
+  - &step-regenerative-mesh
+    consumable: RegenerativeMesh
+    damagePerUnit: 10
+    delay: 2
+
+- type: surgeryProcedure
+  id: TreatHeat
+  name: surgery-procedure-heat
+  tier: Specialized
+  damageTypes: *burn
+  damageType: Heat
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - *step-debride
+  - &step-ointment
+    consumable: Ointment
+    damagePerUnit: 10
+    delay: 2
+  - *step-dress
+
+- type: surgeryProcedure
+  id: TreatCold
+  name: surgery-procedure-cold
+  tier: Specialized
+  damageTypes: *burn
+  damageType: Cold
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - tool: Cauterizing
+  - *step-ointment
+
+- type: surgeryProcedure
+  id: TreatShock
+  name: surgery-procedure-shock
+  tier: Specialized
+  damageTypes: *burn
+  damageType: Shock
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - *step-debride
+  - *step-regenerative-mesh
+
+- type: surgeryProcedure
+  id: TreatCaustic
+  name: surgery-procedure-caustic
+  tier: Specialized
+  damageTypes: *burn
+  damageType: Caustic
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - *step-debride
+  - *step-regenerative-mesh
+  - *step-dress
+
+# Internal wounds
+
+- type: surgeryProcedure
+  id: TreatFracture
+  name: surgery-procedure-fracture
+  tier: Specialized
+  wounds: [ WoundFracture ]
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - &step-incise
+    tool: Incising
+    isSetup: true
+    wound:
+      id: WoundIncision
+      damage:
+        types:
+          Slash: 10
+  - &step-clamp
+    tool: Clamping
+    isSetup: true
+    wound:
+      id: WoundClamped
+      damage:
+        types:
+          Blunt: 5
+  - &step-retract
+    tool: Retracting
+    isSetup: true
+    wound:
+      id: WoundRetracted
+      damage:
+        types:
+          Blunt: 5
+  - &step-bone-gel
+    tool: BoneMending
+  - &step-set-bone
+    tool: BoneSetting
+  - *step-bone-gel
+  - consumable: Gauze
+    delay: 2
+
+- type: surgeryProcedure
+  id: TreatCutTendon
+  name: surgery-procedure-cut-tendon
+  tier: Specialized
+  wounds: [ WoundCutTendon ]
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - *step-incise
+  - *step-retract
+  - tool: Recoupling
+  - *step-suture-one
+
+- type: surgeryProcedure
+  id: TreatArterialBleeding
+  name: surgery-procedure-arterial-bleeding
+  tier: Specialized
+  wounds: [ WoundArterialBleeding ]
+  baseQuality: 0.3
+  blockLowerFor: 600
+  steps:
+  - *step-incise
+  - *step-clamp
+  - tool: Recoupling
+  - *step-suture-one
+
+# Cavity
+
+- type: surgeryProcedure
+  id: CavityInsert
+  name: surgery-procedure-cavity-insert
+  partCategory: Torso
+  baseQuality: 0.2
+  failureThreshold: 0.5
+  failureWound: &cavity-failure
+    id: WoundPunctureModerate
+    damage:
+      types:
+        Piercing: 10
+  steps:
+  - *step-incise
+  - *step-clamp
+  - *step-retract
+  - &step-saw-rib-cage
+    tool: Sawing
+    delay: 5
+    isSetup: true
+    wound:
+      id: WoundOpenRibCage
+      damage:
+        types:
+          Blunt: 5
+  - &step-drill-cavity
+    tool: Drilling
+    delay: 2
+  - insert:
+      sizes:
+      - Tiny
+      - Small
+    insertBlacklist:
+      components:
+      - NukeDisk
+    delay: 2
+
+- type: surgeryProcedure
+  id: CavityRemove
+  name: surgery-procedure-cavity-remove
+  partCategory: Torso
+  baseQuality: 0.2
+  failureThreshold: 0.5
+  failureWound: *cavity-failure
+  steps:
+  - *step-incise
+  - *step-clamp
+  - *step-retract
+  - *step-saw-rib-cage
+  - *step-drill-cavity
+  - tool: Clamping
+    isCavityRemoval: true
+    delay: 2
+
+# Closing
+
+- type: surgeryProcedure
+  id: CloseRibCage
+  name: surgery-procedure-close-rib-cage
+  partCategory: Torso
+  requiresWounds: [ WoundOpenRibCage ]
+  removesWounds: [ WoundOpenRibCage ]
+  steps:
+  - *step-bone-gel
+  - *step-set-bone
+  - *step-bone-gel
+
+- type: surgeryProcedure
+  id: CloseIncision
+  name: surgery-procedure-close-incision
+  requiresWounds: [ WoundIncision ]
+  removesWounds: [ WoundIncision, WoundClamped, WoundRetracted ]
+  steps:
+  - tool: Cauterizing
+    wound:
+      id: WoundHeatSmall
+      damage:
+        types:
+          Heat: 5

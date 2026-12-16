@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared.Body;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Random.Helpers;
@@ -17,10 +18,16 @@ namespace Content.Shared._Friedmed.Wounds;
 
 public sealed partial class WoundableSystem : EntitySystem
 {
+    public const float MaxRequiredQuality = 1f;
+
     [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private WoundableBodySystem _woundableBody = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
+
+    [Dependency] private EntityQuery<HealableWoundComponent> _healableQuery;
+    [Dependency] private EntityQuery<RecoveringWoundComponent> _recoveringQuery;
+    [Dependency] private EntityQuery<WoundComponent> _woundQuery;
 
     public override void Initialize()
     {
@@ -234,15 +241,6 @@ public sealed partial class WoundableSystem : EntitySystem
 
         var comp = Comp<WoundComponent>(ent);
 
-        if (args.Args.Passive)
-        {
-            if (comp.Damage.GetTotal() >= ent.Comp.RequiresTendingAbove &&
-                !(TryComp<TendableWoundComponent>(ent, out var tendable) && tendable.Tended))
-            {
-                return;
-            }
-        }
-
         args.Args = args.Args with { Damage = comp.Damage.Heal(args.Args.Damage) };
 
         comp.Damage.TrimZeros();
@@ -274,16 +272,21 @@ public sealed partial class WoundableSystem : EntitySystem
         Dirty(ent);
     }
 
-    /// <summary>
-    /// Tends the wound with the given damage.
-    /// </summary>
-    /// <param name="ent">The wound to tend.</param>
-    /// <param name="specifier">The amount of damage to heal when tending, if any.</param>
-    public void TendWound(Entity<TendableWoundComponent> ent, DamageSpecifier? specifier)
+    /// Tends the wound, replacing any earlier tend, and heals the given damage if any.
+    [PublicAPI]
+    public void TendWound(Entity<TendableWoundComponent> ent,
+        float quality,
+        TendTier tier,
+        TimeSpan blockLowerFor,
+        DamageSpecifier? specifier = null)
     {
         var wound = Comp<WoundComponent>(ent);
 
-        ent.Comp.Tended = true;
+        ent.Comp.Quality = MathF.Max(quality, 0f);
+        ent.Comp.Tier = tier;
+        ent.Comp.BlockLowerUntil = _timing.CurTime + blockLowerFor;
+        Dirty(ent);
+
         if (specifier is { } damage)
         {
             wound.Damage.Heal(damage);
@@ -292,10 +295,132 @@ public sealed partial class WoundableSystem : EntitySystem
 
             if (wound.Damage.Empty)
                 PredictedQueueDel(ent);
-
-            RefreshWounds(ent, false, null);
         }
-        Dirty(ent);
+
+        RefreshWounds(ent, false, null);
+    }
+
+    /// Whether a tend of the given tier may replace the wound's current one.
+    [PublicAPI]
+    public bool CanTend(Entity<TendableWoundComponent> ent, TendTier tier)
+    {
+        return ent.Comp.Quality == null || tier >= ent.Comp.Tier || _timing.CurTime >= ent.Comp.BlockLowerUntil;
+    }
+
+    /// The tend quality the wound needs to heal at the normal rate.
+    [PublicAPI]
+    public float GetRequiredQuality(Entity<TendableWoundComponent> ent)
+    {
+        var wound = _woundQuery.Comp(ent);
+        var fullAt = ent.Comp.DamageForFullRequirement ?? wound.MaximumDamage;
+        var required = ent.Comp.FixedRequiredQuality ??
+                       (fullAt > FixedPoint2.Zero ? (wound.Damage.GetTotal() / fullAt).Float() : 0f);
+
+        var ev = new GetRequiredTendQualityEvent(required);
+        RaiseLocalEvent(ent, ref ev);
+
+        return Math.Clamp(ev.Required, 0f, MaxRequiredQuality);
+    }
+
+    /// The tendable wounds on a body part.
+    [PublicAPI]
+    public IEnumerable<Entity<TendableWoundComponent>> GetTendableWounds(EntityUid woundable)
+    {
+        if (!_statusEffects.TryEffectsWithComp<TendableWoundComponent>(woundable, out var effects))
+            yield break;
+
+        foreach (var effect in effects)
+        {
+            yield return (effect.Owner, effect.Comp1);
+        }
+    }
+
+    /// Heals, holds or worsens a wound by one regeneration interval, by how its tend quality compares to the quality it needs.
+    [PublicAPI]
+    public void RegenerateWound(Entity<TendableWoundComponent> ent, WoundRegenerationComponent regeneration)
+    {
+        var multiplier = GetHealingMultiplier(ent, regeneration);
+        if (multiplier == 0f)
+            return;
+
+        if (_recoveringQuery.TryComp(ent, out var recovering))
+        {
+            var current = recovering.Remaining ?? recovering.RecoveryTime;
+            var remaining = current - regeneration.AdjustedUpdateInterval * multiplier;
+
+            if (remaining <= TimeSpan.Zero)
+            {
+                if (_net.IsServer)
+                    QueueDel(ent);
+
+                return;
+            }
+
+            if (remaining > recovering.RecoveryTime)
+                remaining = recovering.RecoveryTime;
+
+            if (remaining == current)
+                return;
+
+            recovering.Remaining = remaining;
+            Dirty(ent, recovering);
+            return;
+        }
+
+        if (!_healableQuery.TryComp(ent, out var healable) || !healable.CanHeal)
+            return;
+
+        var wound = _woundQuery.Comp(ent);
+        if (wound.Damage.Empty)
+            return;
+
+        if (multiplier > 0f)
+        {
+            wound.Damage.Heal(regeneration.Damage * multiplier);
+            wound.Damage.TrimZeros();
+
+            if (wound.Damage.Empty && _net.IsServer)
+                QueueDel(ent);
+        }
+        else if (GetMainDamageType((ent, wound)) is { } type)
+        {
+            var value = wound.Damage.DamageDict[type];
+            var rate = regeneration.Damage.DamageDict.GetValueOrDefault(type) * multiplier; // both negative
+            var growth = FixedPoint2.Min(rate, wound.MaximumDamage - wound.Damage.GetTotal());
+            if (growth <= FixedPoint2.Zero)
+                return;
+
+            wound.Damage.DamageDict[type] = value + growth;
+        }
+
+        Dirty(ent.Owner, wound);
+    }
+
+    /// The damage type a wound mostly has, which decides its kind.
+    [PublicAPI]
+    public ProtoId<DamageTypePrototype>? GetMainDamageType(Entity<WoundComponent> ent)
+    {
+        if (ent.Comp.Damage.Empty)
+            return null;
+
+        return ent.Comp.Damage.DamageDict.MaxBy(kvp => kvp.Value).Key;
+    }
+
+    private float GetHealingMultiplier(Entity<TendableWoundComponent> ent, WoundRegenerationComponent regeneration)
+    {
+        var required = GetRequiredQuality(ent);
+        var given = ent.Comp.Quality ?? 0f;
+
+        if (regeneration.HealingBands.HighestMatch(given - required) is { } multiplier)
+            return multiplier;
+
+        // Below every band the wound worsens, slower the closer the tend gets to the lowest band
+        foreach (var lowestBand in regeneration.HealingBands.Keys)
+        {
+            return -regeneration.WorsenMultiplier * (1f - given / (required + lowestBand));
+        }
+
+        return 0f;
     }
 
     /// <summary>

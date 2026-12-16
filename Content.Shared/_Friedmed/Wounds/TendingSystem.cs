@@ -1,4 +1,5 @@
 using Content.Shared._Friedmed.Organs;
+using Content.Shared._Friedmed.Stats;
 using Content.Shared.Body;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
@@ -15,6 +16,7 @@ namespace Content.Shared._Friedmed.Wounds;
 
 public sealed partial class TendingSystem : EntitySystem
 {
+    [Dependency] private BodyStatSystem _bodyStat = default!;
     [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -44,11 +46,13 @@ public sealed partial class TendingSystem : EntitySystem
             args.Handled = true;
     }
 
-    private Entity<TendableWoundComponent, WoundComponent>? GetWoundToTend(Entity<TendingComponent> ent, Entity<WoundableBodyComponent?> target)
+    /// An untended wound first, else one whose tend this would improve on.
+    private Entity<TendableWoundComponent, WoundComponent>? GetWoundToTend(Entity<TendingComponent> ent, Entity<WoundableBodyComponent?> target, float quality)
     {
         if (!TryComp<BodyComponent>(target, out var body))
             return null;
 
+        Entity<TendableWoundComponent>? improvable = null;
         foreach (var organ in body.Organs?.ContainedEntities ?? [])
         {
             if (!HasComp<WoundTargetComponent>(organ))
@@ -59,18 +63,22 @@ public sealed partial class TendingSystem : EntitySystem
 
             foreach (var wound in effects)
             {
-                if (wound.Comp1.Tended)
-                    continue;
-
                 if (!_entityWhitelist.CheckBoth(wound, ent.Comp.WoundBlacklist, ent.Comp.WoundWhitelist))
                     continue;
 
-                return (wound.Owner, wound.Comp1, Comp<WoundComponent>(wound));
+                if (!wound.Comp1.Tended)
+                    return (wound.Owner, wound.Comp1, Comp<WoundComponent>(wound));
+
+                if (improvable == null &&
+                    wound.Comp1.Quality < quality &&
+                    _woundable.CanTend((wound.Owner, wound.Comp1), TendTier.Topical))
+                {
+                    improvable = (wound.Owner, wound.Comp1);
+                }
             }
         }
 
-        return null;
-
+        return improvable is { } found ? (found.Owner, found.Comp, Comp<WoundComponent>(found)) : null;
     }
 
     private bool TryTend(Entity<TendingComponent> ent, Entity<WoundableBodyComponent?> target, EntityUid user, bool isRepeat = false)
@@ -78,7 +86,7 @@ public sealed partial class TendingSystem : EntitySystem
         if (!Resolve(target, ref target.Comp, false))
             return false;
 
-        var woundToTend = GetWoundToTend(ent, target);
+        var woundToTend = GetWoundToTend(ent, target, ent.Comp.Quality * _bodyStat.GetStat(user, ent.Comp.QualityStat));
         if (woundToTend is not { } foundWound)
         {
             if (isRepeat)
@@ -135,10 +143,10 @@ public sealed partial class TendingSystem : EntitySystem
         if (args.Handled || args.Cancelled || args.Args.Target is not { } target)
             return;
 
-        if (!TryComp<TendingComponent>(args.Used, out var tending))
+        if (!TryComp<TendingComponent>(args.Used, out var tending) || !_woundable.CanTend(ent, TendTier.Topical))
             return;
 
-        _woundable.TendWound(ent, tending.Damage);
+        _woundable.TendWound(ent, tending.Quality * _bodyStat.GetStat(args.User, tending.QualityStat), TendTier.Topical, TimeSpan.Zero, tending.Damage);
 
         var hasMoreItems = true;
         if (TryComp<StackComponent>(args.Used.Value, out var stackComp))

@@ -1,3 +1,4 @@
+using Content.Shared.Body;
 using Content.Shared.Body.Events;
 using Robust.Shared.Timing;
 
@@ -6,7 +7,10 @@ namespace Content.Shared._Friedmed.Wounds;
 public sealed partial class WoundRegenerationSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private WoundableBodySystem _woundableBody = default!;
+    [Dependency] private BodySystem _body = default!;
+    [Dependency] private WoundableSystem _woundable = default!;
+
+    [Dependency] private EntityQuery<WoundableComponent> _woundableQuery;
 
     public override void Initialize()
     {
@@ -20,15 +24,14 @@ public sealed partial class WoundRegenerationSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var enumerator = EntityQueryEnumerator<WoundRegenerationComponent, WoundableBodyComponent>();
-        while (enumerator.MoveNext(out var uid, out var regeneration, out var woundable))
+        foreach (var ent in EntityQueryEnumerator<WoundRegenerationComponent, BodyComponent>())
         {
-            if (regeneration.LastUpdate is not { } last || last + regeneration.AdjustedUpdateInterval >= _timing.CurTime)
+            if (ent.Comp1.LastUpdate is not { } last || last + ent.Comp1.AdjustedUpdateInterval >= _timing.CurTime)
                 continue;
 
-            regeneration.LastUpdate = _timing.CurTime;
-            DoUpdate((uid, regeneration, woundable));
-            Dirty(uid, regeneration);
+            ent.Comp1.LastUpdate = _timing.CurTime;
+            DoUpdate(ent);
+            Dirty(ent, ent.Comp1);
         }
     }
 
@@ -44,8 +47,16 @@ public sealed partial class WoundRegenerationSystem : EntitySystem
         Dirty(ent);
     }
 
-    private void DoUpdate(Entity<WoundRegenerationComponent, WoundableBodyComponent> ent)
+    private void DoUpdate(Entity<WoundRegenerationComponent, BodyComponent> ent)
     {
-        _woundableBody.HealWounds((ent, ent), ent.Comp1.Damage, true, true);
+        foreach (var organ in _body.EnumerateOrgans((ent, ent.Comp2), _woundableQuery))
+        {
+            foreach (var wound in _woundable.GetTendableWounds(organ))
+            {
+                _woundable.RegenerateWound(wound, ent.Comp1);
+            }
+        }
+
+        _woundable.RefreshWounds(ent, false, null);
     }
 }

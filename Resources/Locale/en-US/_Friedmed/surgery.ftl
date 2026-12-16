@@ -1,46 +1,44 @@
-surgery-guide-title = Surgery Guide
-surgery-guide-back = < Back
-surgery-guide-perform-surgery = Perform Surgery
-surgery-guide-clean-up = Clean Up
+verb-categories-surgery = Surgery
 
-surgery-examine-for-instructions = Examine the patient for instructions.
+surgery-verb-start = { CAPITALIZE($procedure) }
+surgery-verb-treat = { CAPITALIZE($procedure) } ({ $wound })
+surgery-verb-cancel = Cancel { $procedure }
 
-surgery-bone-death-treatment-name = bone death treatment
-surgery-bone-death-treatment-desc = Treats systemic bone failure.
+surgery-procedure-started = You begin { $procedure } on { THE($part) }.
+surgery-procedure-cancelled = You stop { $procedure } on { THE($part) }.
+surgery-procedure-done = You finish { $procedure }.
+surgery-procedure-failed = You botch { $procedure }!
+surgery-wound-gone = The wound you were treating is gone.
+surgery-wound-blocked = The wound you were treating was given a better treatment in the meantime.
+surgery-cavity-full = There's already something in the cavity.
+surgery-cavity-empty = There's nothing in the cavity.
 
-surgery-heart-treatment-suture-name = heart treatment (sutures)
-surgery-heart-treatment-suture-desc = Treats heart damage.
+surgery-examine-procedure = [bold]{ CAPITALIZE($part) }: { $procedure }[/bold]
+surgery-examine-treatment = [bold]{ CAPITALIZE($part) }: { $procedure } of { THE($wound) }[/bold]
+surgery-examine-step-done = [color=green]✔[/color] { $step }
+surgery-examine-step-todo = { $remaining ->
+    [1] ☐ { $step }
+    *[other] ☐ { $step } ({ $remaining } left)
+}
 
-surgery-heart-treatment-medicated-suture-name = heart treatment (medicated sutures)
-surgery-heart-treatment-medicated-suture-desc = Treats heart damage.
+surgery-procedure-brute-general = general brute treatment
+surgery-procedure-bruise = bruise treatment
+surgery-procedure-cut = cut treatment
+surgery-procedure-puncture = puncture treatment
+surgery-procedure-burn-general = general burn treatment
+surgery-procedure-heat = heat burn treatment
+surgery-procedure-cold = frostbite treatment
+surgery-procedure-shock = electrical burn treatment
+surgery-procedure-caustic = chemical burn treatment
+surgery-procedure-fracture = fracture repair
+surgery-procedure-cut-tendon = tendon repair
+surgery-procedure-arterial-bleeding = arterial repair
+surgery-procedure-cavity-insert = cavity item insertion
+surgery-procedure-cavity-remove = cavity item removal
+surgery-procedure-close-rib-cage = rib cage closure
+surgery-procedure-close-incision = incision closure
 
-surgery-lung-treatment-suture-name = lung treatment (sutures)
-surgery-lung-treatment-suture-desc = Treats lung damage.
-
-surgery-lung-treatment-medicated-suture-name = lung treatment (medicated sutures)
-surgery-lung-treatment-medicated-suture-desc = Treats lung damage.
-
-surgery-husking-treatment-name = husking treatment
-surgery-husking-treatment-desc = Reconstructs a husked body.
-
-surgery-wound-fracture-treatment-name = internal fracture treatment
-surgery-wound-fracture-treatment-desc = Mends internal fractures.
-
-surgery-wound-arterial-treatment-name = arterial bleeding treatment
-surgery-wound-arterial-treatment-desc = Mends arterial bleeding.
-
-surgery-cavity-manipulation-insert-name = cavity item insertion
-surgery-cavity-manipulation-insert-desc = Insert an item into someone's chest cavity.
-
-surgery-cavity-manipulation-removal-name = cavity item removal
-surgery-cavity-manipulation-removal-desc = Remove an item from someone's chest cavity.
-
-cavity-slot-insertion-small-item = a small item
-
-cavity-slot-removal-examine = The patient needs to have an item in the chest cavity.
-cavity-slot-removal-guide = The patient needs to have an item in the chest cavity.
-
-cavity-slot-insertion-examine = The patient needs to not have an item already in the chest cavity.
-cavity-slot-insertion-guide = The patient needs to not have an item already in the chest cavity.
-
-surgery-cleanup-name = cleanup
+surgery-step-tool = { $quality } tool
+surgery-step-consumable = { $stack }
+surgery-step-insert = a { $sizes } item
+surgery-step-insert-any = an item

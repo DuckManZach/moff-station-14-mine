@@ -1,8 +1,10 @@
+using Content.Shared._Friedmed.Stats;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Friedmed.Wounds;
@@ -16,6 +18,13 @@ public sealed partial class TendingComponent : Component
     /// </summary>
     [DataField(readOnly: true)]
     public DamageSpecifier? Damage;
+
+    /// Tend quality this gives, scaled by the tender's stat
+    [DataField(required: true)]
+    public float Quality;
+
+    [DataField]
+    public ProtoId<BodyStatPrototype> QualityStat = BodyStatSystem.Manipulation;
 
     /// <summary>
     /// What wounds can be tended
