@@ -69,4 +69,3 @@
   id: BrownShoes
   equipment:
     shoes: ClothingShoesColorBrown
-  groupBy: "color shoes" # Moff - Expanded wardrobe

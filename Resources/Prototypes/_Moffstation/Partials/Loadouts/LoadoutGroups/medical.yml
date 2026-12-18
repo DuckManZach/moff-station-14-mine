@@ -1,0 +1,95 @@
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: MedicalShoes
+  loadouts:
+  - NurseHeels
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ChiefMedicalOfficerHead
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ChiefMedicalOfficerJumpsuit
+  loadouts:
+  - CMOJumpsuitShell
+  - CMOJumpskirtShell
+  - CMOJumpsuitFormal
+  - CMOJumpsuitFlowing
+  - CMOJumpskirtFlowing
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ]
+  id: ChiefMedicalOfficerOuterClothing
+  loadouts:
+  - CmoFestivecoat
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: ChiefMedicalOfficerNeck
+  loadouts:
+  - ChiefMedicalOfficerScarf
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: ChiefMedicalOfficerShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: MedicalDoctorHead
+  loadouts:
+  - BurgundySurgeryCap
+  - BlackSurgeryCap
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: MedicalDoctorJumpsuit
+  loadouts:
+  - MedicalBurgundyScrubs
+  - MedicalBlackScrubs
+  - MedicalDoctorJumpskirtNurse
+  - MedicalDoctorJumpsuitGenetics
+  - MedicalDoctorJumpsuitVirology
+  - MedicalDoctorJumpskirtGenetics
+  - MedicalDoctorJumpskirtVirology
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ]
+  id: MedicalDoctorOuterClothing
+  loadouts:
+  - LabCoatGene
+  - LabCoatViro
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: MedicalInternJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ChemistJumpsuit
+  loadouts:
+  - ChemistSweater
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ]
+  id: ChemistOuterClothing
+  loadouts:
+  - ChemistApron
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ParamedicHead
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ParamedicJumpsuit
+  loadouts:
+  - ParamedicSpeedsuit
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ]
+  id: ParamedicOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: ParamedicShoes

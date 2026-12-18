@@ -46,9 +46,9 @@
 - type: startingGear
   id: HoSGear
   equipment:
-  # eyes: ClothingEyesGlassesSecurity # Moffstation - Eyepatches!
-    #id: HoSPDA # Moffstation - New PDAs
-    # gloves: ClothingHandsGlovesCombat # Moff - Expanded wardrobe
+    eyes: ClothingEyesGlassesSecurity
+    id: HoSPDA
+    gloves: ClothingHandsGlovesCombat
     ears: ClothingHeadsetAltSecurity
     pocket1: WeaponPistolMk58
   storage:

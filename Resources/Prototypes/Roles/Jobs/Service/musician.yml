@@ -18,9 +18,9 @@
 - type: startingGear
   id: MusicianGear
   equipment:
-    # eyes: ClothingEyesGlassesSunglasses # Moff - Expanded wardrobe
-#    shoes: ClothingShoesBootsLaceup # Moffstation - Musician Shoes moved to the Loadout
-#    id: MusicianPDA # Moffstation - PDA loadouts
+    eyes: ClothingEyesGlassesSunglasses
+    shoes: ClothingShoesBootsLaceup
+    id: MusicianPDA
     ears: ClothingHeadsetService
   #storage:
     #back:

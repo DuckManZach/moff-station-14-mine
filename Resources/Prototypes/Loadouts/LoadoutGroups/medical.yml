@@ -25,13 +25,11 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: MedicalShoes
   name: loadout-group-medical-doctor-shoes
   loadouts:
   - WhiteShoes
   - MedicalWinterBoots
-  - NurseHeels # Moffstation
 
 - type: loadoutGroup
   id: SurvivalMedical
@@ -47,7 +45,6 @@
 # Chief Medical Officer
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ChiefMedicalOfficerHead
   name: loadout-group-chief-medical-officer-head
   minLimit: 0
@@ -56,7 +53,6 @@
   - CMOMedicalHeadMirror
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ChiefMedicalOfficerJumpsuit
   name: loadout-group-chief-medical-officer-jumpsuit
   loadouts:
@@ -64,23 +60,14 @@
   - ChiefMedicalOfficerJumpskirt
   - ChiefMedicalOfficerTurtleneckJumpsuit
   - ChiefMedicalOfficerTurtleneckJumpskirt
-  # Moffstation - Start - New drip
-  - CMOJumpsuitShell
-  - CMOJumpskirtShell
-  - CMOJumpsuitFormal
-  - CMOJumpsuitFlowing
-  - CMOJumpskirtFlowing
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ] # Moff - Expanded wardrobe
   id: ChiefMedicalOfficerOuterClothing
   name: loadout-group-chief-medical-officer-outerclothing
   minLimit: 0
   loadouts:
   - ChiefMedicalOfficerLabCoat
   - ChiefMedicalOfficerWintercoat
-  - CmoFestivecoat # Moffstation
 
 # Moffstation - Start - Department Heads can use any department Bag
 - type: loadoutGroup
@@ -103,17 +90,14 @@
 # Moffstation - End - Department Heads can use any department Bag
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: ChiefMedicalOfficerNeck
   name: loadout-group-chief-medical-officer-neck
   minLimit: 0
   loadouts:
   - ChiefMedicalOfficerCloak
   - ChiefMedicalOfficerMantle
-  - ChiefMedicalOfficerScarf  # Moffstation - CMO scarf
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ChiefMedicalOfficerShoes
   name: loadout-group-chief-medical-officer-shoes
   loadouts:
@@ -129,7 +113,6 @@
 # Medical Doctor
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: MedicalDoctorHead
   name: loadout-group-medical-doctor-head
   minLimit: 0
@@ -140,14 +123,9 @@
   - BlueSurgeryCap
   - GreenSurgeryCap
   - PurpleSurgeryCap
-  #Moffstation - Start
-  - BurgundySurgeryCap
-  - BlackSurgeryCap
-  #Moffstation - End
   - NurseHat
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: MedicalDoctorJumpsuit
   name: loadout-group-medical-doctor-jumpsuit
   loadouts:
@@ -158,18 +136,8 @@
   - MedicalBlueScrubs
   - MedicalGreenScrubs
   - MedicalPurpleScrubs
-  # Moffstation - Start
-  - MedicalBurgundyScrubs
-  - MedicalBlackScrubs
-  - MedicalDoctorJumpskirtNurse
-  - MedicalDoctorJumpsuitGenetics
-  - MedicalDoctorJumpsuitVirology
-  - MedicalDoctorJumpskirtGenetics
-  - MedicalDoctorJumpskirtVirology
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ] # Moff - Expanded wardrobe
   id: MedicalDoctorOuterClothing
   name: loadout-group-medical-doctor-outerclothing
   minLimit: 0
@@ -177,10 +145,6 @@
   - RegularLabCoat
   - MedicalDoctorWintercoat
   - SeniorPhysicianLabCoat
-  # Moffstation - Start
-  - LabCoatGene
-  - LabCoatViro
-  # Moffstation - End
 
 - type: loadoutGroup
   id: MedicalDoctorPDA
@@ -208,7 +172,6 @@
 # Medical Intern
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: MedicalInternJumpsuit
   name: loadout-group-medical-intern-jumpsuit
   loadouts:
@@ -234,16 +197,13 @@
   #Moffstation - End - Chemist Outfits
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ChemistJumpsuit
   name: loadout-group-chemist-jumpsuit
   loadouts:
   - ChemistJumpsuit
   - ChemistJumpskirt
-  - ChemistSweater # Moffstation - Chemist outfits
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ] # Moff - Expanded wardrobe
   id: ChemistOuterClothing
   name: loadout-group-chemist-outerclothing
   minLimit: 0
@@ -251,7 +211,6 @@
   - RegularLabCoat
   - ChemistLabCoat
   - ChemistWintercoat
-  - ChemistApron # Moffstation - Chemist outfits
 
 # Moffstation - Begin - Chemist Outfits
 #- type: loadoutGroup
@@ -290,7 +249,6 @@
 # Paramedic
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ParamedicHead
   name: loadout-group-paramedic-head
   minLimit: 0
@@ -298,16 +256,13 @@
   - ParamedicHead
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ParamedicJumpsuit
   name: loadout-group-paramedic-jumpsuit
   loadouts:
   - ParamedicJumpsuit
   - ParamedicJumpskirt
-  - ParamedicSpeedsuit # Moffstation
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeMedicalOuterClothing, MoffWardrobeOuterClothing ] # Moff - Expanded wardrobe
   id: ParamedicOuterClothing
   name: loadout-group-paramedic-outerclothing
   minLimit: 0
@@ -316,7 +271,6 @@
   - ParamedicWintercoat
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ParamedicShoes
   name: loadout-group-paramedic-shoes
   loadouts:

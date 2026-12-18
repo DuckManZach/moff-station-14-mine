@@ -12,7 +12,6 @@
   id: JanitorHead
   equipment:
     head: ClothingHeadHatPurplesoft
-  groupBy: "softcaps" # Moff - Expanded wardrobe
 
 # Jumpsuit
 - type: loadout
@@ -37,13 +36,11 @@
   id: OrangeGloves
   equipment:
     gloves: ClothingHandsGlovesColorOrange
-  groupBy: "color gloves" # Moff - Expanded wardrobe
 
 - type: loadout
   id: PurpleGloves
   equipment:
     gloves: ClothingHandsGlovesColorPurple
-  groupBy: "color gloves" # Moff - Expanded wardrobe
 
 # Outer clothing
 - type: loadout

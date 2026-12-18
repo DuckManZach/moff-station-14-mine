@@ -281,6 +281,8 @@
   id: !type:CreateVariants
     values: &OtherJumpsuits
     - ClothingUniformJumpsuitFlannel
+    - ClothingUniformJumpsuitTacticool
+    - ClothingUniformJumpskirtTacticool
   equipment:
     jumpsuit: !type:CreateVariants
       values: *OtherJumpsuits
@@ -316,3 +318,5 @@
   - WhiteJumpskirt
   - YellowJumpskirt
   - RedJumpskirt
+  - RainbowJumpsuit
+  - RainbowJumpskirt

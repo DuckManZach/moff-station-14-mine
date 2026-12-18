@@ -1,0 +1,5 @@
+- type: startingGear
+  id: JanitorGear
+  equipment:
+    shoes: !Remove
+    id: !Remove

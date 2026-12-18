@@ -40,10 +40,10 @@
 - type: startingGear
   id: CaptainGear
   equipment:
-    # shoes: ClothingShoesBootsLaceup # Moff - Expanded wardrobe
-  # eyes: ClothingEyesGlassesCommand  # Moffstation - Eyepatches!
-    # gloves: ClothingHandsGlovesCaptain # Moff - Expanded wardrobe
-    #id: CaptainPDA # Moffstation - New PDAs
+    shoes: ClothingShoesBootsLaceup
+    eyes: ClothingEyesGlassesCommand
+    gloves: ClothingHandsGlovesCaptain
+    id: CaptainPDA
     ears: ClothingHeadsetAltCommand
   storage:
     back:

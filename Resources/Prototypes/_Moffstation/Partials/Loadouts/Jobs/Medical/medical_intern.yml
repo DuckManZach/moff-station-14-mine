@@ -1,0 +1,7 @@
+- type: loadout
+  id: WhiteJumpsuit
+  groupBy: "color jumpsuits"
+
+- type: loadout
+  id: WhiteJumpskirt
+  groupBy: "color jumpskirts"

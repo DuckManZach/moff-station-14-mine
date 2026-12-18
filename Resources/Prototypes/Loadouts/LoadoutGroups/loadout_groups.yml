@@ -7,8 +7,6 @@
   - Glasses
   - GlassesJamjar
   - GlassesJensen
-  - EyePatch # Moffstation
-  - ClothingEyesGlassesCheapSunglasses # Moff - Expanded wardrobe
 
 - type: loadoutGroup
   id: Trinkets
@@ -155,23 +153,14 @@
 
 # Command
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: CaptainHead
   name: loadout-group-captain-head
   minLimit: 0
   loadouts:
   - CaptainHead
   - CaptainCap
-  # Moffstation - Start - New Drip
-  - CaptainConductor
-  - CaptainTricorn
-  - CaptainBeret
-  - CaptainCrown
-  - CaptainCirclet
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: CaptainJumpsuit
   name: loadout-group-captain-jumpsuit
   loadouts:
@@ -179,15 +168,8 @@
   - CaptainJumpskirt
   - CaptainFormalSuit
   - CaptainFormalSkirt
-  # Moffstation - Start - New Drip
-  - CaptainJumpsuitConductor
-  - CaptainJumpskirtConductor
-  - CaptainJumpsuitNaval
-  - CaptainJumpskirtNaval
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: CaptainNeck
   name: loadout-group-captain-neck
   minLimit: 0
@@ -195,10 +177,6 @@
   - CaptainCloak
   - CaptainCloakFormal
   - CaptainMantle
-  # Moffstation - Start
-  - CaptainCapeFormal
-  - CaptainScarf
-  # Moffstation - End
 
 - type: loadoutGroup
   id: CaptainBackpack
@@ -210,17 +188,11 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: CaptainOuterClothing
   name: loadout-group-captain-outerclothing
   loadouts:
   - CaptainOuterClothing
   - CaptainWintercoat
-  # Moffstation - Start
-  - CaptainTrenchcoat
-  - CaptainLongcoat
-  - CaptainFestivecoat
-  # Moffstation - End
 
 #- type: loadoutGroup
 #  id: CaptainJobTrinkets
@@ -229,40 +201,26 @@
 #  loadouts: []
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: HoPHead
   name: loadout-group-hop-head
   minLimit: 0
   loadouts:
   - HoPHead
-  # Moffstation - Start
-  - HoPBeret
-  - Ushanka
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: HoPJumpsuit
   name: loadout-group-hop-jumpsuit
   loadouts:
   - HoPJumpsuit
   - HoPJumpskirt
-  # Moffstation - Start - New drip
-  - HoPJumpsuitFormal
-  - HoPJumpskirtFormal
-  - HoPJumpsuitFestive
-  - HoPJumpskirtFestive
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: HoPNeck
   name: loadout-group-hop-neck
   minLimit: 0
   loadouts:
   - HoPCloak
   - HoPMantle
-  - HoPScarf # Moffstation
 
 - type: loadoutGroup
   id: HoPBackpack
@@ -286,7 +244,6 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: HoPOuterClothing
   name: loadout-group-hop-outerclothing
   minLimit: 0
@@ -301,7 +258,6 @@
 
 # Civilian
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: PassengerJumpsuit
   name: loadout-group-passenger-jumpsuit
   loadouts:
@@ -319,7 +275,6 @@
   - PassengerFace
 
 - type: loadoutGroup
-  parent: MoffWardrobeGloves # Moff - Expanded wardrobe
   id: PassengerGloves
   name: loadout-group-passenger-gloves
   minLimit: 0
@@ -336,7 +291,6 @@
   - LeatherSatchel  # Moffstation - Allow people to pick leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: PassengerNeck
   name: loadout-group-passenger-neck
   minLimit: 0
@@ -344,7 +298,6 @@
   - Mantle
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: PassengerOuterClothing
   name: loadout-group-passenger-outerclothing
   minLimit: 0
@@ -352,7 +305,6 @@
   - PassengerWintercoat
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: PassengerShoes
   name: loadout-group-passenger-shoes
   loadouts:
@@ -366,7 +318,6 @@
 #  loadouts: []
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: BartenderHead
   name: loadout-group-bartender-head
   minLimit: 0
@@ -375,20 +326,14 @@
   - BartenderBowler
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeBartenderJumpsuit, MoffWardrobeJumpsuit ] # Moff - Expanded wardrobe
   id: BartenderJumpsuit
   name: loadout-group-bartender-jumpsuit
   loadouts:
   - BartenderJumpsuit
   - BartenderJumpskirt
   - BartenderJumpsuitPurple
-  # Moffstation - Start
-  - BartenderJumpsuitRed
-  - BartenderJumpskirtRed
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: BartenderOuterClothing
   name: loadout-group-bartender-outerclothing
   minLimit: 0
@@ -411,7 +356,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ChefHead
   name: loadout-group-chef-head
   minLimit: 0
@@ -426,7 +370,6 @@
   - ChefMask
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ChefJumpsuit
   name: loadout-group-chef-jumpsuit
   loadouts:
@@ -434,7 +377,6 @@
   - ChefJumpskirt
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: ChefOuterClothing
   name: loadout-group-chef-outerclothing
   minLimit: 0
@@ -450,7 +392,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: LibrarianJumpsuit
   name: loadout-group-librarian-jumpsuit
   loadouts:
@@ -466,7 +407,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: LawyerJumpsuit
   name: loadout-group-lawyer-jumpsuit
   loadouts:
@@ -480,21 +420,13 @@
   - LawyerJumpskirtRed
   - LawyerJumpsuitGood
   - LawyerJumpskirtGood
-  # Moffstation - Start
-  - ProsecutorJumpsuitKarmic
-  - ProsecutorJumpskirtKarmic
-  - ProsecutorJumpsuitRed
-  - LawyerJumpskirtPsyched
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: LawyerNeck
   name: loadout-group-lawyer-neck
   minLimit: 0
   loadouts:
   - LawyerNeck
-  - ProsecutorNeck # Moffstation
 
 #- type: loadoutGroup
 #  id: LawyerJobTrinkets
@@ -503,7 +435,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ChaplainHead
   name: loadout-group-chaplain-head
   minLimit: 0
@@ -513,7 +444,6 @@
   - ChaplainPlagueHat
   - ChaplainWitchHat
   - ChaplainWitchHatAlt
-  - ClownMitre # Moffstation
 
 - type: loadoutGroup
   id: ChaplainMask
@@ -524,7 +454,6 @@
   - ClownMaskDefault # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ChaplainJumpsuit
   name: loadout-group-chaplain-jumpsuit
   loadouts:
@@ -534,7 +463,6 @@
   - ChaplainRobesDark
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: ChaplainOuterClothing
   name: loadout-group-chaplain-outerclothing
   minLimit: 0
@@ -543,10 +471,8 @@
   - ChaplainNunRobe
   - ChaplainBlackHoodie
   - ChaplainHoodie
-  - ClownRobes # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: ChaplainNeck
   name: loadout-group-chaplain-neck
   minLimit: 0
@@ -554,7 +480,6 @@
   - ChaplainNeck
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ChaplainShoes
   name: loadout-group-chaplain-shoes
   loadouts:
@@ -581,7 +506,6 @@
   - BibleNarsie
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: JanitorHead
   name: loadout-group-janitor-head
   minLimit: 0
@@ -589,20 +513,13 @@
   - JanitorHead
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: JanitorJumpsuit
   name: loadout-group-janitor-jumpsuit
   loadouts:
   - JanitorJumpsuit
   - JanitorJumpskirt
-  # Moffstation - Start
-  - JanitorOveralls
-  - CustodianJumpsuit
-  - CustodianJumpskirt
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeGloves # Moff - Expanded wardrobe
   id: JanitorGloves
   name: loadout-group-janitor-gloves
   minLimit: 0
@@ -612,7 +529,6 @@
   - PurpleGloves
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: JanitorOuterClothing
   name: loadout-group-janitor-outerclothing
   minLimit: 0
@@ -627,7 +543,6 @@
   - JanitorGoldenPlunger
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: BotanistHead
   name: loadout-group-botanist-head
   minLimit: 0
@@ -636,7 +551,6 @@
   - BotanistBandana
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: BotanistJumpsuit
   name: loadout-group-botanist-jumpsuit
   loadouts:
@@ -654,7 +568,6 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: BotanistOuterClothing
   name: loadout-group-botanist-outerclothing
   minLimit: 0
@@ -669,7 +582,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ClownHead
   name: loadout-group-clown-head
   minLimit: 0
@@ -677,12 +589,8 @@
   - JesterHat
   - JesterAltHat
   - ClownMitre
-  # Moffstation - Begin - Clown Clothes
-  - HarlequinHat
-  # Moffstation - End - Clown Clothes
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ClownJumpsuit
   name: loadout-group-clown-jumpsuit
   loadouts:
@@ -690,10 +598,6 @@
   - ClownSkirt
   - JesterSuit
   - JesterAltSuit
-  # Moffstation - Begin - Clown Clothes
-  - HarlequinSuit
-  - BananaSuit
-  # Moffstation - End - Clown Clothes
 
 - type: loadoutGroup
   id: ClownBackpack
@@ -705,7 +609,6 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: ClownOuterClothing
   name: loadout-group-clown-outerclothing
   minLimit: 0
@@ -714,20 +617,11 @@
   - ClownWintercoat
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ClownShoes
   name: loadout-group-clown-shoes
   loadouts:
   - ClownShoes
   - JesterShoes
-  # Moffstation - Begin - Clown Clothes
-  - JesterAltShoes
-  - HarlequinShoes
-  - LargeClownShoes
-  - ClownSandals
-  - ClownSlippers
-  - BananaShoes
-  # Moffstation - End - Clown Clothes
 
 - type: loadoutGroup
   id: SurvivalClown
@@ -748,7 +642,6 @@
   - FlowerWaterClown
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: MimeHead
   name: loadout-group-mime-head
   minLimit: 0
@@ -756,9 +649,6 @@
   - MimeHead
   - MimeFrenchBeret
   - MimeCap
-# Moffstation - Begin - Mime Outfits
-  - PierrotCone
-# Moffstation - End - Mime Outfits
 
 - type: loadoutGroup
   id: MimeMask
@@ -773,15 +663,11 @@
   - PierrotMask
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: MimeJumpsuit
   name: loadout-group-mime-jumpsuit
   loadouts:
   - MimeJumpsuit
   - MimeJumpskirt
-# Moffstation - Begin - Mime Outfits
-  - PierrotSuit
-# Moffstation - End - Mime Outfits
 
 - type: loadoutGroup
   id: MimeBackpack
@@ -793,15 +679,11 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: MimeOuterClothing
   name: loadout-group-mime-outerclothing
   minLimit: 0
   loadouts:
   - MimeWintercoat
-# Moffstation - Begin - Mime Outfits
-  - PierrotCoat
-# Moffstation - End - Mime Outfits
 
 - type: loadoutGroup
   id: MimeBelt
@@ -817,21 +699,13 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: MusicianJumpsuit
   name: loadout-group-musician-jumpsuit
   loadouts:
   - MusicianJumpsuit
   - MusicianJumpskirt
-# Moffstation - Begin - Musician Outfits
-  - PerformerSkirt
-  - PerformerSkirtRed
-  - PerformerSkirtYellow
-  - RockstarSuit
-# Moffstation - End - Musician Outfits
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: MusicianOuterClothing
   name: loadout-group-musician-outerclothing
   minLimit: 0
@@ -881,19 +755,14 @@
 
 # Cargo
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: QuartermasterHead
   name: loadout-group-quartermaster-head
   minLimit: 0
   loadouts:
   - QuartermasterHead
   - QuartermasterBeret
-  # Moffstation - Start
-  - CargonianUshanka
-  - QMCruiser
-  # Moffstation - End
+
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: QuartermasterJumpsuit
   name: loadout-group-quartermaster-jumpsuit
   loadouts:
@@ -902,42 +771,29 @@
   - QuartermasterTurtleneck
   - QuartermasterTurtleneckSkirt
   - QuartermasterFormalSuit
-  # Moffstation - Start
-  - QMJumpsuitCruiser
-  - QMJumpskirtCruiser
-  - QMJumpsuitVista
-  - QMJumpskirtVista
-  # Moffstation - End
   - QuartermasterFormalDress
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: QuartermasterNeck
   name: loadout-group-quartermaster-neck
   minLimit: 0
   loadouts:
   - QuartermasterCloak
   - QuartermasterMantle
-  - QuartermasterScarf # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: QuartermasterOuterClothing
   name: loadout-group-quartermaster-outerclothing
   minLimit: 0
   loadouts:
   - QuartermasterWintercoat
-  - QMFestivecoat # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: QuartermasterShoes
   name: loadout-group-quartermaster-shoes
   loadouts:
   - BrownShoes
   - CargoWinterBoots
-  - SalvageBoots # Moffstation - QM can wear Salvage boots
-  - WorkBoots # Moffstation - (Cargo Outfits) - Cargo deserves to have their workboots
 
 #- type: loadoutGroup
 #  id: QuartermasterJobTrinkets
@@ -946,28 +802,18 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: CargoTechnicianHead
   name: loadout-group-cargo-technician-head
   minLimit: 0
   loadouts:
   - CargoTechnicianHead
-  # Moffstation - Start - (Cargo Outfits)
-  - CourierHat
-  - CargonianUshanka
-  # Moffstation - End - (Cargo Outfits)
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: CargoTechnicianJumpsuit
   name: loadout-group-cargo-technician-jumpsuit
   loadouts:
   - CargoTechnicianJumpsuit
   - CargoTechnicianJumpskirt
-  - CourierJumpsuit # Moffstation - Start - (Cargo Outfits)
-  - CourierJumpskirt
-  - SeniorCargoTechnicianJumpsuit
-  - SeniorCargoTechnicianJumpskirt # Moffstation - End - (Cargo Outfits)
 
 - type: loadoutGroup
   id: CargoTechnicianBackpack
@@ -979,26 +825,18 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: CargoTechnicianOuterClothing
   name: loadout-group-cargo-technician-outerclothing
   minLimit: 0
   loadouts:
   - CargoTechnicianWintercoat
-# Moffstation - Start
-  - CourierWintercoat
-  - CargoTechnicianWindbreaker
-  - SeniorCargoWintercoat
-# Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: CargoTechnicianShoes
   name: loadout-group-cargo-technician-shoes
   loadouts:
   - BlackShoes
   - CargoWinterBoots
-  - WorkBoots # Moffstation - (Cargo Outfits) - Cargo deserves to have their workboots
 
 - type: loadoutGroup
   id: CargoTechnicianID
@@ -1028,23 +866,18 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: SalvageSpecialistOuterClothing
   name: loadout-group-salvage-specialist-outerclothing
   minLimit: 0
   loadouts:
   - SalvageSpecialistWintercoat
-  - SeniorCargoWintercoat # Moffstation - Start - (Cargo Outfits)
-  - SalvageSpecialistWindbreaker # Moffstation - End - (Cargo Outfits)
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: SalvageSpecialistShoes
   name: loadout-group-salvage-specialist-shoes
   loadouts:
   - SalvageBoots
   - CargoWinterBoots
-  - WorkBoots # Moffstation - (Cargo Outfits) - Cargo deserves to have their workboots
 
 #- type: loadoutGroup
 #  id: SalvageSpecialistJobTrinkets
@@ -1054,17 +887,14 @@
 
 # Engineering
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ChiefEngineerHead
   name: loadout-group-chief-engineer-head
   minLimit: 0
   loadouts:
   - ChiefEngineerHead
   - ChiefEngineerBeret
-  - ChiefBeanie # Moffstation - Engineering Outfits
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ChiefEngineerJumpsuit
   name: loadout-group-chief-engineer-jumpsuit
   loadouts:
@@ -1072,20 +902,16 @@
   - ChiefEngineerJumpskirt
   - ChiefEngineerTurtleneck
   - ChiefEngineerTurtleneckSkirt
-  - CEFormal # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: ChiefEngineerNeck
   name: loadout-group-chief-engineer-neck
   minLimit: 0
   loadouts:
   - ChiefEngineerCloak
   - ChiefEngineerMantle
-  - CeScarf # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: ChiefEngineerOuterClothing
   name: loadout-group-chief-engineer-outerclothing
   minLimit: 0
@@ -1093,13 +919,11 @@
   - ChiefEngineerWintercoat
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ChiefEngineerShoes
   name: loadout-group-chief-engineer-shoes
   loadouts:
   - BrownShoes
   - EngineeringWinterBoots
-  - WorkBoots # Moffstation - CE can wear workboots
 
 #- type: loadoutGroup
 #  id: ChiefEngineerJobTrinkets
@@ -1108,7 +932,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: TechnicalAssistantJumpsuit
   name: loadout-group-technical-assistant-jumpsuit
   loadouts:
@@ -1122,19 +945,16 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: StationEngineerHead
   name: loadout-group-station-engineer-head
   minLimit: 0
   loadouts:
-  #- StationEngineerHardhatYellow Moffstation - (Work Gear for Atmos) - Yellow and blue hardhats are restricted to atmos to keep the two roles visually distinct.
+  - StationEngineerHardhatYellow
   - StationEngineerHardhatOrange
   - StationEngineerHardhatRed
-  - StationEngineerOrangeCap # Moffstation - Engineering Outfits
   - SeniorEngineerBeret
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: StationEngineerJumpsuit
   name: loadout-group-station-engineer-jumpsuit
   loadouts:
@@ -1154,17 +974,14 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: StationEngineerOuterClothing
   name: loadout-group-station-engineer-outerclothing
   minLimit: 0
   loadouts:
   - StationEngineerOuterVest
   - StationEngineerWintercoat
-  - StationEngineerWindbreaker # Moffstation - Engineering Outfits
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: StationEngineerShoes
   name: loadout-group-station-engineer-shoes
   loadouts:
@@ -1192,27 +1009,19 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: AtmosphericTechnicianJumpsuit
   name: loadout-group-atmospheric-technician-jumpsuit
   loadouts:
   - AtmosphericTechnicianJumpsuit
   - AtmosphericTechnicianJumpskirt
   - AtmosphericTechnicianJumpsuitCasual
-# Moffstation - Begin - Engineering Outfits
-  - AtmosphericTechnicianTurtleneck
-  - AtmosphericTechnicianSeniorJumpsuit
-  - AtmosphericTechnicianSeniorJumpskirt
-# Moffstation - End - Engineering Outfits
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: AtmosphericTechnicianOuterClothing
   name: loadout-group-atmospheric-technician-outerclothing
   minLimit: 0
   loadouts:
   - AtmosphericTechnicianWintercoat
-  - AtmosphericTechnicianOuterVest # Moffstation - (Nox+Cent Loadout Improvements)
 
 - type: loadoutGroup
   id: AtmosphericTechnicianBackpack
@@ -1224,14 +1033,10 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: AtmosphericTechnicianShoes
   name: loadout-group-atmospheric-technician-shoes
   loadouts:
-  # Moffstation - Begin (Work Gear for Atmos) - Get rid of those stupid white shoes and give them proper work boots.
-  #- WhiteShoes
-  - WorkBoots
-  # Moffstation - End
+  - WhiteShoes
   - EngineeringWinterBoots
 
 #- type: loadoutGroup
@@ -1253,51 +1058,36 @@
 
 # Science
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ResearchDirectorHead
   name: loadout-group-research-director-head
   minLimit: 0
   loadouts:
   - ResearchDirectorBeret
-  - RDBeret # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: ResearchDirectorNeck
   name: loadout-group-research-director-neck
   minLimit: 0
   loadouts:
   - ResearchDirectorMantle
   - ResearchDirectorCloak
-  - RdScarf # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ResearchDirectorJumpsuit
   name: loadout-group-research-director-jumpsuit
   loadouts:
   - ResearchDirectorJumpsuit
   - ResearchDirectorJumpskirt
-  # Moffstation - Start
-  - FormalScientistJumpsuit
-  - ScientistFormalJumpskirt
-  - ResearchDirectorRoboJumpsuit
-  - ResearchDirectorRoboJumpskirt
-  - ResearchDirectorFestiveJumpsuit
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: ResearchDirectorOuterClothing
   name: loadout-group-research-director-outerclothing
   minLimit: 0
   loadouts:
   - ResearchDirectorLabCoat
   - ResearchDirectorWintercoat
-  - ResearchDirectorVisionary # Moffstation - New Drip
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ResearchDirectorShoes
   name: loadout-group-research-director-shoes
   loadouts:
@@ -1311,7 +1101,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ScientistHead
   name: loadout-group-scientist-head
   minLimit: 0
@@ -1321,7 +1110,6 @@
   - ScientificBeret
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: ScientistNeck
   name: loadout-group-scientist-neck
   minLimit: 0
@@ -1329,18 +1117,13 @@
   - ScientistTie
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ScientistJumpsuit
   name: loadout-group-scientist-jumpsuit
   loadouts:
   - ScientistJumpsuit
   - ScientistJumpskirt
-  - FormalScientistJumpsuit # Moffstation - (Nox Loadout Improvements) - This spawns in their drobe, and someone requested I add it to the loadout.
-  - ScientistFormalJumpskirt # Moffstation
   - RoboticistJumpsuit
   - RoboticistJumpskirt
-  - MachinistJumpsuit # Moffstation - New Roboticist & Machinist Outfits
-  - MachinistJumpskirt # Moffstation - New Roboticist & Machinist Outfits
   - SeniorResearcherJumpsuit
   - SeniorResearcherJumpskirt
 
@@ -1354,7 +1137,6 @@
   - LeatherSatchel  # Moffstation - Allow picking leather satchel
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: ScientistOuterClothing
   name: loadout-group-scientist-outerclothing
   minLimit: 0
@@ -1364,11 +1146,9 @@
   - ScienceWintercoat
   - RoboticistLabCoat
   - RoboticistWintercoat
-  - MachinistLabCoat # Moffstation - New Roboticist & Machinist Outfits
   - SeniorResearcherLabCoat
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ScientistShoes
   name: loadout-group-scientist-shoes
   loadouts:
@@ -1377,7 +1157,6 @@
   - ScienceWinterBoots
 
 - type: loadoutGroup
-  parent: MoffWardrobeGloves # Moff - Expanded wardrobe
   id: ScientistGloves
   name: loadout-group-scientist-gloves
   minLimit: 0
@@ -1407,7 +1186,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ResearchAssistantJumpsuit
   name: loadout-group-research-assistant-jumpsuit
   loadouts:
@@ -1422,22 +1200,14 @@
 
 # Security
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: HeadofSecurityHead
   name: loadout-group-head-of-security-head
   minLimit: 0
   loadouts:
   - HeadofSecurityHead
   - HeadofSecurityBeret
-  # Moffstation - Start
-  - SecurityHelmet
-  - MilitaryHelmet
-  - HunterHat
-  - FestiveHat
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ] # Moff - Expanded wardrobe
   id: HeadofSecurityJumpsuit
   name: loadout-group-head-of-security-jumpsuit
   loadouts:
@@ -1447,34 +1217,22 @@
   - HeadofSecurityTurtleneckSkirt
   - HeadofSecurityFormalSuit
   - HeadofSecurityFormalSkirt
-  # Moffstation - Start
-  - HeadofSecurityWestern
-  - HeadofSecurityFestive
-  - HeadofSecuritySummer
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: HeadofSecurityNeck
   name: loadout-group-head-of-security-neck
   minLimit: 0
   loadouts:
   - HeadofSecurityCloak
   - HeadofSecurityMantle
-  - HOSScarf # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: HeadofSecurityOuterClothing
   name: loadout-group-head-of-security-outerclothing
   loadouts:
   - HeadofSecurityCoat
   - HeadofSecurityWinterCoat
-  # Moffstation - Start
-  - HeadofSecurityCarapace
-  - HeadofSecurityWintercoatSmall
-  - HeadofSecuritySummerCoat
-  # Moffstation - End
+
 - type: loadoutGroup
   id: HeadofSecurityJobTrinkets
   name: loadout-group-jobtrinkets
@@ -1483,20 +1241,14 @@
   - SecStar
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: WardenHead
   name: loadout-group-warden-head
   minLimit: 0
   loadouts:
   - WardenHead
   - WardenBeret
-  # Moffstation - Begin (Security Loadout Improvements) Give all security roles the choice of a helmet.
-  - SecurityHelmet
-  - MilitaryHelmet
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ] # Moff - Expanded wardrobe
   id: WardenJumpsuit
   name: loadout-group-warden-jumpsuit
   loadouts:
@@ -1504,17 +1256,11 @@
   - WardenJumpskirt
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: WardenOuterClothing
   name: loadout-group-warden-outerclothing
   loadouts:
   - WardenCoat
   - WardenArmoredWinterCoat
-  # Moffstation - Begin (Security Loadout Improvements) - Since warden coats clip through moth fuzz, give them the option of a basic vest.
-  - WardenWintercoatSmall
-  - ArmorVest
-  - ArmorVestSlim
-  # Moffstation - End
 
 - type: loadoutGroup
   id: WardenJobTrinkets
@@ -1524,19 +1270,16 @@
   - SecStar
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: SecurityHead
   name: loadout-group-security-head
   minLimit: 0
   loadouts:
   - SecurityHelmet
-  - MilitaryHelmet # Moffstation - (New Security Helmets) Alternate helmet, with the same stats but a different look.
   - SecurityBeret
   - SecurityHat
   - TrooperHat
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ] # Moff - Expanded wardrobe
   id: SecurityJumpsuit
   name: loadout-group-security-jumpsuit
   loadouts:
@@ -1567,23 +1310,19 @@
   - ShoulderHolster # Moffstation - (Security Loadout Improvements) - Filled shoulder holster as a sidegrade to the belt, for badasses.
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: SecurityOuterClothing
   name: loadout-group-security-outerclothing
   loadouts:
   - ArmorVest
   - ArmorVestSlim
   - SecurityOfficerWintercoat
-  - SecurityOfficerWintercoatArmored # Moffstation
 
 - type: loadoutGroup
-  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: SecurityShoes
   name: loadout-group-security-shoes
   loadouts:
   - JackBoots
   - SecurityWinterBoots
-  - JackHeels # Moffstation - High-Heeled Jackboots
 
 - type: loadoutGroup
   id: SecurityPDA
@@ -1607,31 +1346,21 @@
   - SecStar
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: DetectiveHead
   name: loadout-group-detective-head
   minLimit: 0
   loadouts:
   - DetectiveFedora
   - DetectiveFedoraGrey
-  # Moffstation - Begin (Security Loadout Improvements) - Detective should have officer uniform available, in case they want to be a less-private investigator.
-  - DetectiveFedoraSleuth
-  - SecurityBeret
-  - SecurityHat
-  # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeNeck # Moff - Expanded wardrobe
   id: DetectiveNeck
   name: loadout-group-detective-neck
   minLimit: 0
   loadouts:
   - DetectiveTie
-  - DetectiveHorrendousTie # Moffstation - Start
-  - DetectiveBadge # Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: DetectiveJumpsuit
   name: loadout-group-detective-jumpsuit
   loadouts:
@@ -1639,15 +1368,8 @@
   - DetectiveJumpskirt
   - NoirJumpsuit
   - NoirJumpskirt
-  # Moffstation - Begin (New Detective Outfits)
-  - SleuthSuit
-  - SleuthSkirt
-  - InvestigatorJumpsuit
-  - InvestigatorJumpskirt
-  # Moffstation - End (New Detective Outfits)
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: DetectiveOuterClothing
   name: loadout-group-detective-outerclothing
   loadouts:
@@ -1655,7 +1377,6 @@
   - DetectiveCoat
   - DetectiveCoatGrey
   - SecurityOfficerWintercoat
-  - DetectiveCoatSleuth # Moffstation - (New Detective Outfits)
 
 - type: loadoutGroup
   id: DetectiveJobTrinkets
@@ -1665,7 +1386,6 @@
   - SecStar
 
 - type: loadoutGroup
-  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ] # Moff - Expanded wardrobe
   id: SecurityCadetJumpsuit
   name: loadout-group-security-cadet-jumpsuit
   loadouts:
@@ -1691,23 +1411,13 @@
 
 # Wildcards
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: ReporterJumpsuit
   name: loadout-group-reporter-jumpsuit
   loadouts:
   - ReporterJumpsuit
-  - ReporterJumpskirt # Moffstation - Adding Reporter Clothes
   - JournalistJumpsuit
-# Moffstation - Start
-  - JournalistJumpskirt
-  - MeteorologistJumpsuit
-  - MeteorologistJumpskirt
-  - NewsAnchorJumpsuit
-  - NewsAnchorJumpskirt
-# Moffstation - End
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: ReporterHead
   name: loadout-group-reporter-head
   minLimit: 0
@@ -1715,7 +1425,6 @@
   - ReporterPressFedora
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: ReporterOuterClothing
   name: loadout-group-reporter-outerclothing
   minLimit: 0
@@ -1729,7 +1438,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: PsychologistJumpsuit
   name: loadout-group-psychologist-jumpsuit
   loadouts:
@@ -1743,7 +1451,6 @@
 #  loadouts:
 
 - type: loadoutGroup
-  parent: MoffWardrobeJumpsuit # Moff - Expanded wardrobe
   id: TramDriverJumpsuit
   name: loadout-group-tramdriver-jumpsuit
   minLimit: 1
@@ -1753,7 +1460,6 @@
   - TramDriverJumpskirt
 
 - type: loadoutGroup
-  parent: MoffWardrobeOuterClothing # Moff - Expanded wardrobe
   id: TramDriverOuterClothing
   name: loadout-group-tramdriver-outerclothing
   minLimit: 0
@@ -1761,14 +1467,12 @@
   - TramDriverSuit
 
 - type: loadoutGroup
-  parent: MoffWardrobeHead # Moff - Expanded wardrobe
   id: TramDriverHat
   name: loadout-group-tramdriver-hat
   loadouts:
   - TramDriverHat
 
 - type: loadoutGroup
-  parent: MoffWardrobeGloves # Moff - Expanded wardrobe
   id: TramDriverGloves
   name: loadout-group-tramdriver-gloves
   minLimit: 0

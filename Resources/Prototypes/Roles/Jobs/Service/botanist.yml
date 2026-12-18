@@ -22,8 +22,8 @@
 - type: startingGear
   id: BotanistGear
   equipment:
-    # shoes: ClothingShoesColorBrown # Moff - Expanded wardrobe
-#    id: BotanistPDA # Moffstation - PDA loadouts
+    shoes: ClothingShoesColorBrown
+    id: BotanistPDA
     ears: ClothingHeadsetService
     belt: ClothingBeltPlantFilled
   #storage:

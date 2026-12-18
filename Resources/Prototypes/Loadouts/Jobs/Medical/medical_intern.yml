@@ -3,10 +3,8 @@
   id: WhiteJumpsuit
   equipment:
     jumpsuit: ClothingUniformJumpsuitColorWhite
-  groupBy: "color jumpsuits" # Moff - Expanded wardrobe
 
 - type: loadout
   id: WhiteJumpskirt
   equipment:
     jumpsuit: ClothingUniformJumpskirtColorWhite
-  groupBy: "color jumpskirts" # Moff - Expanded wardrobe

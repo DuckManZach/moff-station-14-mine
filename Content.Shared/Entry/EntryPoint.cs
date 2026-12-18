@@ -31,6 +31,7 @@ namespace Content.Shared.Entry
         public override void Init()
         {
             IgnorePrototypes();
+            _prototypeManager.PartialDirectory(new ResPath("/Prototypes/_Moffstation/Partials"), 0); // Moff - Partial prototypes
         }
 
         public override void PostInit()

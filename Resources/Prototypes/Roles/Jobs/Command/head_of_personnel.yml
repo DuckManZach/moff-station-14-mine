@@ -66,12 +66,12 @@
 - type: startingGear
   id: HoPGear
   equipment:
-    # shoes: ClothingShoesColorBrown # Moff - Expanded wardrobe
-    #id: HoPPDA # Moffstation - New PDAs
-    # gloves: ClothingHandsGlovesHop # Moff - Expanded wardrobe
+    shoes: ClothingShoesColorBrown
+    id: HoPPDA
+    gloves: ClothingHandsGlovesHop
     ears: ClothingHeadsetAltCommand
     belt: BoxFolderClipboardThreePapers
-  # eyes: ClothingEyesHudCommand # Moffstation - Eyepatches!
+    eyes: ClothingEyesHudCommand
   storage:
     back:
     - Flash

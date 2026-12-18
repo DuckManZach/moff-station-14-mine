@@ -24,8 +24,8 @@
 - type: startingGear
   id: BartenderGear
   equipment:
-    # shoes: ClothingShoesColorBlack # Moff - Expanded wardrobe
-    #id: BartenderPDA # Moffstation - pda loadouts
+    shoes: ClothingShoesColorBlack
+    id: BartenderPDA
     ears: ClothingHeadsetService
   #storage:
     #back:

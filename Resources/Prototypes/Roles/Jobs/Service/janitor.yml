@@ -19,8 +19,8 @@
 - type: startingGear
   id: JanitorGear
   equipment:
-    # shoes: ClothingShoesGaloshes # Moff - Expanded wardrobe
-#    id: JanitorPDA # Moffstation - PDA loadouts
+    shoes: ClothingShoesGaloshes
+    id: JanitorPDA
     ears: ClothingHeadsetService
     belt: ClothingBeltJanitorFilled
   #storage:

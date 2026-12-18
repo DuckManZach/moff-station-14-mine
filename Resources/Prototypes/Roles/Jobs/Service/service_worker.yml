@@ -24,8 +24,8 @@
 - type: startingGear
   id: ServiceWorkerGear
   equipment:
-    # shoes: ClothingShoesColorBlack # Moff - Expanded wardrobe
-#    id: ServiceWorkerPDA # Moffstation - PDA loadouts
+    shoes: ClothingShoesColorBlack
+    id: ServiceWorkerPDA
     ears: ClothingHeadsetService
   #storage:
     #back:

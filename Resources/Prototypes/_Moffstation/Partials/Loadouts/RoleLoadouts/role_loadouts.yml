@@ -1,0 +1,243 @@
+- type: roleLoadout
+  id: JobCaptain
+  groups:
+  - !Index:0 CaptainPDA
+  - MoffWardrobeGlovesCaptain
+  - MoffWardrobeShoesLaceup
+  - Glasses
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  id: JobHeadOfPersonnel
+  groups:
+  - !Index:1 HopPDA
+  - MoffWardrobeGlovesHop
+  - MoffWardrobeShoesBrown
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: MoffWardrobeHeadOptional
+  id: JobPassenger
+  groups:
+  - !Index:1 PassengerPDA
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobBartender
+  groups:
+  - !Index:1 BartenderPDA
+  - MoffWardrobeShoesBlack
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ]
+  id: JobServiceWorker
+  groups:
+  - !Index:1 ServiceWorkerPDA
+  - MoffWardrobeShoesBlack
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobChef
+  groups:
+  - !Index:1 ChefPDA
+  - MoffWardrobeShoesChef
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ]
+  id: JobLibrarian
+  groups:
+  - !Index:1 LibrarianPDA
+  - MoffWardrobeShoesLaceup
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ]
+  id: JobLawyer
+  groups:
+  - !Index:1 LawyerPDA
+  - MoffWardrobeShoesLaceup
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: MoffWardrobeGlovesOptional
+  id: JobChaplain
+  groups:
+  - !Index:1 ChaplainPDA
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: MoffWardrobeNeckOptional
+  id: JobJanitor
+  groups:
+  - !Index:1 JanitorPDA
+  - MoffWardrobeShoesGaloshes
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobBotanist
+  groups:
+  - !Index:1 BotanistPDA
+  - MoffWardrobeShoesBrown
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: MoffWardrobeGlovesOptional
+  id: JobClown
+  groups:
+  - !Index:1 ClownPDA
+  - ClownMask
+  - TheatreNeck
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  id: JobMime
+  groups:
+  - !Index:1 MimePDA
+  - TheatreNeck
+  - MimeShoes
+  - MoffWardrobeGlovesWhite
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobMusician
+  groups:
+  - !Index:1 MusicianPDA
+  - MusicianHead
+  - MusicianShoes
+  - MusicianGlasses
+  - PersonalItemsJobAgnostic
+  - !Remove Glasses
+
+- type: roleLoadout
+  parent: MoffWardrobeGlovesOptional
+  id: JobQuartermaster
+  groups:
+  - !Index:1 QuartermasterPDA
+  - QuartermasterBackpack
+  - PersonalItemsJobAgnostic
+  - !Remove CargoTechnicianBackpack
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobCargoTechnician
+  groups:
+  - !Index:1 CargoTechnicianID
+  - PersonalItemsJobAgnostic
+  - !Remove CargoTechnicianID
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobSalvageSpecialist
+  groups:
+  - !Index:1 SalvagePDA
+  - SalvageSpecialistHead
+  - SalvageSpecialistJumpsuit
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: MoffWardrobeGlovesOptional
+  id: JobChiefEngineer
+  groups:
+  - !Index:1 ChiefEngineerPDA
+  - ChiefEngineerBackpack
+  - Glasses
+  - PersonalItemsJobAgnostic
+  - !Remove StationEngineerBackpack
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ]
+  id: JobTechnicalAssistant
+  groups:
+  - StationEngineerShoes
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobStationEngineer
+  groups:
+  - !Index:1 StationEngineerID
+  - Glasses
+  - PersonalItemsJobAgnostic
+  - !Remove StationEngineerID
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobAtmosphericTechnician
+  groups:
+  - !Index:1 AtmosPDA
+  - AtmosphericTechnicianHead
+  - Glasses
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ]
+  id: JobResearchAssistant
+  groups:
+  - ScientistShoes
+
+- type: roleLoadout
+  id: JobHeadOfSecurity
+  groups:
+  - !Index:0 HeadofSecurityPDA
+  - MoffWardrobeGlovesCombat
+  - Glasses
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobWarden
+  groups:
+  - !Index:0 WardenPDA
+  - Glasses
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobSecurityOfficer
+  groups:
+  - !Index:0 SecurityPDA
+  - Glasses
+  - PersonalItemsJobAgnostic
+  - !Remove SecurityPDA
+
+- type: roleLoadout
+  parent: MoffWardrobeGlovesOptional
+  id: JobDetective
+  groups:
+  - !Index:0 DetectivePDA
+  - DetectiveBelt
+  - Glasses
+  - DetectiveSidearm
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobSecurityCadet
+  groups:
+  - SecurityShoes
+  - SecurityOuterClothing
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobReporter
+  groups:
+  - !Index:1 ReporterPDA
+  - MoffWardrobeShoesLaceup
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ]
+  id: JobPsychologist
+  groups:
+  - !Index:1 PsychologistPDA
+  - MoffWardrobeShoesLeather
+  - PersonalItemsJobAgnostic
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeShoesOptional ]
+  id: JobTramDriver

@@ -24,8 +24,8 @@
 - type: startingGear
   id: ChefGear
   equipment:
-    # shoes: ClothingShoesChef # Moff - Expanded wardrobe
-#    id: ChefPDA # Moffstation - PDA loadouts
+    shoes: ClothingShoesChef
+    id: ChefPDA
     ears: ClothingHeadsetService
     belt: ClothingBeltChefFilled
   #storage:

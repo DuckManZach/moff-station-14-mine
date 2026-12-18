@@ -1,0 +1,11 @@
+- type: loadout
+  id: JanitorHead
+  groupBy: softcaps
+
+- type: loadout
+  id: OrangeGloves
+  groupBy: "color gloves"
+
+- type: loadout
+  id: PurpleGloves
+  groupBy: "color gloves"

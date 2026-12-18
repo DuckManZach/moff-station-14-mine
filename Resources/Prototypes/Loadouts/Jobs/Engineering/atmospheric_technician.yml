@@ -44,4 +44,3 @@
   id: WhiteShoes
   equipment:
     shoes: ClothingShoesColorWhite
-  groupBy: "color shoes" # Moff - Expanded wardrobe

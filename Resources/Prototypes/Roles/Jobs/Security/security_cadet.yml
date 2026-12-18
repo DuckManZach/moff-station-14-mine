@@ -28,8 +28,8 @@
 - type: startingGear
   id: SecurityCadetGear
   equipment:
-    # shoes: ClothingShoesBootsJackFilled # Moff - Expanded wardrobe
-    # outerClothing: ClothingOuterArmorBasic # Moff - Expanded wardrobe
+    shoes: ClothingShoesBootsJackFilled
+    outerClothing: ClothingOuterArmorBasic
     id: SecurityCadetPDA
     ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurityFilled

@@ -33,13 +33,11 @@
   id: GreyJumpsuit
   equipment:
     jumpsuit: ClothingUniformJumpsuitColorGrey
-  groupBy: "color jumpsuits" # Moff - Expanded wardrobe
 
 - type: loadout
   id: GreyJumpskirt
   equipment:
     jumpsuit: ClothingUniformJumpskirtColorGrey
-  groupBy: "color jumpskirts" # Moff - Expanded wardrobe
 
 # Rainbow
 - type: loadout
@@ -121,7 +119,6 @@
   id: BlackShoes
   equipment:
     shoes: ClothingShoesColorBlack
-  groupBy: "color shoes" # Moff - Expanded wardrobe
 
 - type: loadout
   id: WinterBoots

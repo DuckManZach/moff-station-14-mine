@@ -57,6 +57,7 @@
     - ClothingHeadHatCowboyBlack
     - ClothingHeadHatCowboyWhite
     - ClothingHeadHatCowboyGrey
+    - ClothingHeadHatCowboyBountyHunter
   equipment:
     head: !type:CreateVariants
       values: *CowboyHats
@@ -125,6 +126,10 @@
     - ClothingHeadPropellerHat
     - ClothingHeadHatSombrero
     - ClothingHeadHatCasa
+    - ClothingHeadHatSolidHeadband
+    - ClothingHeadHatRichard
+    - ClothingHeadHatFlowerWreath
+    - ClothingMultipleHeadphones
   equipment:
     head: !type:CreateVariants
       values: *NoveltyHats
@@ -145,6 +150,13 @@
     - ClothingHeadHatShrineMaidenWig
     - ClothingHeadHatGladiator
     - MoffClothingHeadGhostHeadband
+    - ClothingHeadHatCardborg
+    - ClothingHeadHatSkub
+    - ClothingHeadHatChickenhead
+    - ClothingHeadHatPumpkin
+    - ClothingHeadHatRedRacoon
+    - ClothingHeadFreddyFazbear
+    - ClothingHeadHatWizardFake
   equipment:
     head: !type:CreateVariants
       values: *CostumeHats
@@ -176,6 +188,8 @@
   - HatHeadBandBlack
   - HatHeadBandRed
   - SkullBandana
+  - MimeHead
+  - ChaplainWitchHatAlt
 
 - type: loadoutGroup
   parent: MoffWardrobeHead

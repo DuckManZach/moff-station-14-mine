@@ -35,6 +35,7 @@
     - ClothingNeckScarfStripedNonBinary
     - ClothingNeckScarfStripedPan
     - ClothingNeckScarfStripedTrans
+    - ClothingNeckScarfStripedLesbianLong
   equipment:
     neck: !type:CreateVariants
       values: *PrideScarves

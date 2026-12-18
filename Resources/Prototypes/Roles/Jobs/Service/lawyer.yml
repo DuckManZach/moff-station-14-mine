@@ -21,20 +21,15 @@
 - type: startingGear
   id: LawyerGear
   equipment:
-    # shoes: ClothingShoesBootsLaceup # Moff - Expanded wardrobe
-#    id: LawyerPDA # Moffstation - PDA loadouts
-    ears: ClothingHeadsetService # Moffstation
+    shoes: ClothingShoesBootsLaceup
+    id: LawyerPDA
+    ears: ClothingHeadsetSecurity
   inhand:
     - BriefcaseBrownFilled
   storage:
     back:
     - RubberStampLawyer
     - BookSpaceLaw
-    # Moffstation - Start
-    - TapeRecorder
-    - CassetteTape
-    - CassetteTape
-    # Moffstation - End
 
 - type: chameleonOutfit
   id: LawyerChameleonOutfit

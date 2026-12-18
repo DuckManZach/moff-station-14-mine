@@ -2,41 +2,32 @@
 - type: roleLoadout
   id: JobCaptain
   groups:
-  - CaptainPDA #Moffstation - New PDAs
   - CaptainHead
   - CaptainNeck
   - CaptainJumpsuit
   - CaptainBackpack
   - CaptainOuterClothing
-  - MoffWardrobeGlovesCaptain # Moff - Expanded wardrobe
-  - MoffWardrobeShoesLaceup # Moff - Expanded wardrobe
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
   - Survival
   - Trinkets
   #- CaptainJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
   id: JobHeadOfPersonnel
   groups:
   - GroupTankHarness
-  - HopPDA #Moffstation - New PDAs
   - HoPHead
   - HoPNeck
   - HoPJumpsuit
   - HoPBackpack
   - HoPOuterClothing
-  - MoffWardrobeGlovesHop # Moff - Expanded wardrobe
-  - MoffWardrobeShoesBrown # Moff - Expanded wardrobe
   - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   #- HoPJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 # Silicons
 - type: roleLoadout
@@ -56,11 +47,9 @@
 
 # Civilian
 - type: roleLoadout
-  parent: MoffWardrobeHeadOptional # Moff - Expanded wardrobe
   id: JobPassenger
   groups:
   - GroupTankHarness
-  - PassengerPDA # Moffstation - Additional job title loadouts
   - PassengerJumpsuit
   - CommonBackpack
   - PassengerNeck
@@ -74,35 +63,27 @@
   - Trinkets
   #- PassengerJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobBartender
   groups:
   - GroupTankHarness
-  - BartenderPDA # Moffstation - Additional job title loadouts
   - BartenderHead
   - BartenderJumpsuit
   - CommonBackpack
   - BartenderOuterClothing
-  - MoffWardrobeShoesBlack # Moff - Expanded wardrobe
   - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   - BartenderJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ] # Moff - Expanded wardrobe
   id: JobServiceWorker
   groups:
   - GroupTankHarness
-  - ServiceWorkerPDA # Moffstation - Additional job title loadouts
   - BartenderJumpsuit
-  - MoffWardrobeShoesBlack # Moff - Expanded wardrobe
   - CommonBackpack
   - Glasses
   - AssistiveItems
@@ -110,36 +91,28 @@
   - Trinkets
   #- ServiceWorkerJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobChef
   groups:
   - GroupTankHarness
-  - ChefPDA # Moffstation - Additional job title loadouts
   - ChefHead
   - ChefMask
   - ChefJumpsuit
   - CommonBackpack
   - ChefOuterClothing
-  - MoffWardrobeShoesChef # Moff - Expanded wardrobe
   - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   #- ChefJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ] # Moff - Expanded wardrobe
   id: JobLibrarian
   groups:
   - GroupTankHarness
-  - LibrarianPDA # Moffstation - Additional job title loadouts
   - LibrarianJumpsuit
-  - MoffWardrobeShoesLaceup # Moff - Expanded wardrobe
   - CommonBackpack
   - Glasses
   - AssistiveItems
@@ -147,17 +120,13 @@
   - Trinkets
   #- LibrarianJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ] # Moff - Expanded wardrobe
   id: JobLawyer
   groups:
   - GroupTankHarness
-  - LawyerPDA # Moffstation - Additional job title loadouts
   - LawyerNeck
   - LawyerJumpsuit
-  - MoffWardrobeShoesLaceup # Moff - Expanded wardrobe
   - CommonBackpack
   - Glasses
   - AssistiveItems
@@ -165,15 +134,12 @@
   - Trinkets
   #- LawyerJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: MoffWardrobeGlovesOptional # Moff - Expanded wardrobe
   id: JobChaplain
   canCustomizeName: true
   groups:
   - GroupTankHarness
-  - ChaplainPDA # Moffstation - Additional job title loadouts
   - ChaplainHead
   - ChaplainMask
   - ChaplainNeck
@@ -188,57 +154,44 @@
   - Trinkets
   #- ChaplainJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: MoffWardrobeNeckOptional # Moff - Expanded wardrobe
   id: JobJanitor
   groups:
   - GroupTankHarness
-  - JanitorPDA # Moffstation - Additional job title loadouts
   - JanitorHead
   - JanitorJumpsuit
   - JanitorGloves
   - CommonBackpack
   - JanitorOuterClothing
-  - MoffWardrobeShoesGaloshes # Moff - Expanded wardrobe
   - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   - JanitorJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobBotanist
   groups:
   - GroupTankHarness
-  - BotanistPDA # Moffstation - Additional job title loadouts
   - BotanistHead
   - BotanistJumpsuit
   - BotanistBackpack
   - BotanistOuterClothing
-  - MoffWardrobeShoesBrown # Moff - Expanded wardrobe
   - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   #- BotanistJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: MoffWardrobeGlovesOptional # Moff - Expanded wardrobe
   id: JobClown
   canCustomizeName: true
   groups:
   - GroupTankHarness
-  - ClownPDA # Moffstation - Additional job title loadouts
   - ClownHead
-  - ClownMask # Moffstation - Masks in the Loadout
-  - TheatreNeck # Moffstation - Add the Ruffle to the loadout
   - ClownJumpsuit
   - ClownBackpack
   - ClownOuterClothing
@@ -248,63 +201,49 @@
   - SurvivalClown
   - Trinkets
   - ClownJobTrinkets
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
   id: JobMime
   canCustomizeName: true
   groups:
   - GroupTankHarness
-  - MimePDA # Moffstation - Additional job title loadouts
   - MimeHead
   - MimeMask
-  - TheatreNeck # Moffstation - Adds the Ruffle to the Loadout
   - MimeJumpsuit
   - MimeBackpack
   - MimeOuterClothing
   - MimeBelt
-  - MimeShoes # Moffstation
-  - MoffWardrobeGlovesWhite # Moff - Expanded wardrobe
   - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   #- MimeJobTrinkets
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobMusician
   canCustomizeName: true
   groups:
   - GroupTankHarness
-  - MusicianPDA # Moffstation - Additional job title loadouts
-  - MusicianHead # Moffstation - Musician Loadout Options
   - MusicianJumpsuit
-  - MusicianShoes # Moffstation - Musician loadout Options
   - CommonBackpack
   - MusicianOuterClothing
   - Instruments
-  # - Glasses # Moff - Expanded wardrobe
-  - MusicianGlasses # Moff - Expanded wardrobe
+  - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   #- MusicianJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 # Cargo
 - type: roleLoadout
-  parent: MoffWardrobeGlovesOptional # Moff - Expanded wardrobe
   id: JobQuartermaster
   groups:
   - GroupTankHarness
-  - QuartermasterPDA #Moffstation - New PDAs
   - QuartermasterHead
   - QuartermasterNeck
   - QuartermasterJumpsuit
-  - QuartermasterBackpack # Moffstation - Department Heads can wear any bag from their department
+  - CargoTechnicianBackpack
   - QuartermasterOuterClothing
   - QuartermasterShoes
   - Glasses
@@ -313,38 +252,28 @@
   - Trinkets
   #- QuartermasterJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobCargoTechnician
   groups:
   - GroupTankHarness
-  - CargoTechnicianID # Moffstation - Additional job title loadouts
   - CargoTechnicianHead
   - CargoTechnicianJumpsuit
   - CargoTechnicianBackpack
   - CargoTechnicianOuterClothing
   - CargoTechnicianShoes
-  # - CargoTechnicianID # Moffstation - Moved up in list
+  - CargoTechnicianID
   - Glasses
   - AssistiveItems
   - Survival
   - Trinkets
   #- CargoTechnicianJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobSalvageSpecialist
   groups:
   - GroupTankHarness
-  - SalvagePDA # Moffstation - Additional job title loadouts
-  # Moffstation - Begin
-  - SalvageSpecialistHead
-  - SalvageSpecialistJumpsuit
-  # Moffstation - End
   - SalvageSpecialistBackpack
   - SalvageSpecialistOuterClothing
   - SalvageSpecialistShoes
@@ -354,36 +283,29 @@
   - Trinkets
   #- SalvageSpecialistJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 # Engineering
 - type: roleLoadout
-  parent: MoffWardrobeGlovesOptional # Moff - Expanded wardrobe
   id: JobChiefEngineer
   groups:
   - GroupTankHarness
-  - ChiefEngineerPDA #Moffstation - New PDAs
   - ChiefEngineerHead
   - ChiefEngineerJumpsuit
-  - ChiefEngineerBackpack # Moffstation - Department Heads can wear any bag from their department
+  - StationEngineerBackpack
   - ChiefEngineerNeck
   - ChiefEngineerOuterClothing
   - ChiefEngineerShoes
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
   - SurvivalExtended
   - Trinkets
   #- ChiefEngineerJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ] # Moff - Expanded wardrobe
   id: JobTechnicalAssistant
   groups:
   - GroupTankHarness
   - TechnicalAssistantJumpsuit
-  - StationEngineerShoes # Moff - Expanded wardrobe
   - StationEngineerBackpack
   - AssistiveItems
   - SurvivalExtended
@@ -392,43 +314,34 @@
   - GroupSpeciesBreathTool
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobStationEngineer
   groups:
   - GroupTankHarness
-  - StationEngineerID # Moffstation - Additional job title loadouts
   - StationEngineerHead
   - StationEngineerJumpsuit
   - StationEngineerBackpack
   - StationEngineerOuterClothing
   - StationEngineerShoes
-  # - StationEngineerID # Moffstation - Moved up in list
+  - StationEngineerID
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
   - SurvivalExtended
   - Trinkets
   #- StationEngineerJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobAtmosphericTechnician
   groups:
   - GroupTankHarness
-  - AtmosPDA # Moffstation - Additional job title loadouts
-  - AtmosphericTechnicianHead # Moffstation - (Work Gear for Atmos) - This contains their new hardhats.
   - AtmosphericTechnicianJumpsuit
   - AtmosphericTechnicianBackpack
   - AtmosphericTechnicianOuterClothing
   - AtmosphericTechnicianShoes
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
   - SurvivalExtended
   - Trinkets
   #- AtmosphericTechnicianJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 # Science
 - type: roleLoadout
@@ -473,12 +386,10 @@
   - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ] # Moff - Expanded wardrobe
   id: JobResearchAssistant
   groups:
   - GroupTankHarness
   - ResearchAssistantJumpsuit
-  - ScientistShoes # Moff - Expanded wardrobe
   - ScientistBackpack
   - Glasses
   - AssistiveItems
@@ -491,7 +402,6 @@
 - type: roleLoadout
   id: JobHeadOfSecurity
   groups:
-  - HeadofSecurityPDA #Moffstation - New PDAs
   - HeadofSecurityHead
   - HeadofSecurityNeck
   - HeadofSecurityJumpsuit
@@ -499,20 +409,15 @@
   - SecurityBelt
   - HeadofSecurityOuterClothing
   - SecurityShoes
-  - MoffWardrobeGlovesCombat # Moff - Expanded wardrobe
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
   - SurvivalSecurity
   - Trinkets
   - HeadofSecurityJobTrinkets
   - GroupSpeciesBreathToolSecurity
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobWarden
   groups:
-  - WardenPDA # Moffstation - Additional job title loadouts
   - WardenHead
   - WardenJumpsuit
   - SecurityBackpack
@@ -520,61 +425,46 @@
   - WardenOuterClothing
   - SecurityShoes
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
   - SurvivalSecurity
   - Trinkets
   - WardenJobTrinkets
   - GroupSpeciesBreathToolSecurity
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobSecurityOfficer
   groups:
-  - SecurityPDA # Moffstation - Additional job title loadouts
   - SecurityHead
   - SecurityJumpsuit
   - SecurityBackpack
   - SecurityOuterClothing
   - SecurityShoes
-# - SecurityPDA # Moffstation - Moved up in list
+  - SecurityPDA
   - SecurityBelt
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
   - SurvivalSecurity
   - Trinkets
   - SecurityJobTrinkets
   - GroupSpeciesBreathToolSecurity
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: MoffWardrobeGlovesOptional # Moff - Expanded wardrobe
   id: JobDetective
   groups:
-  - DetectivePDA # Moffstation - Additional job title loadouts
   - DetectiveHead
   - DetectiveNeck
   - DetectiveJumpsuit
   - SecurityBackpack
   - DetectiveOuterClothing
-  - DetectiveBelt # Moffstation - Detective loadout changes
   - SecurityShoes
   - AssistiveItems
-  - Glasses # Moffstation - Modular Eyewear
-  - DetectiveSidearm # Moffstation - (PM Pistol) - With the new PM, detective needs a loadout to select which sidearm they want.
   - SurvivalSecurity
   - Trinkets
   - DetectiveJobTrinkets
   - GroupSpeciesBreathToolSecurity
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobSecurityCadet
   groups:
   - SecurityCadetJumpsuit
-  - SecurityShoes # Moff - Expanded wardrobe
-  - SecurityOuterClothing # Moff - Expanded wardrobe
   - SecurityBackpack
   - AssistiveItems
   - SurvivalSecurity
@@ -584,15 +474,12 @@
 
 # Wildcards
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobReporter
   groups:
   - GroupTankHarness
-  - ReporterPDA # Moffstation - Additional job title loadouts
   - ReporterJumpsuit
   - ReporterHead
   - ReporterOuterClothing
-  - MoffWardrobeShoesLaceup # Moff - Expanded wardrobe
   - CommonBackpack
   - Glasses
   - AssistiveItems
@@ -600,16 +487,12 @@
   - Trinkets
   #- ReporterJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ] # Moff - Expanded wardrobe
   id: JobPsychologist
   groups:
   - GroupTankHarness
-  - PsychologistPDA # Moffstation - Additional job title loadouts
   - PsychologistJumpsuit
-  - MoffWardrobeShoesLeather # Moff - Expanded wardrobe
   - MedicalBackpack
   - Glasses
   - AssistiveItems
@@ -617,10 +500,8 @@
   - Trinkets
   #- PsychologistJobTrinkets
   - GroupSpeciesBreathTool
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeShoesOptional ] # Moff - Expanded wardrobe
   id: JobTramDriver
   groups:
   - GroupTankHarness

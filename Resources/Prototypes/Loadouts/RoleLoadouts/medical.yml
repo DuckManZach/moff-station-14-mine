@@ -1,15 +1,13 @@
 ## Role Loadouts
 
 - type: roleLoadout
-  parent: MoffWardrobeGlovesOptional # Moff - Expanded wardrobe
   id: JobChiefMedicalOfficer
   groups:
   - GroupTankHarness
-  - ChiefMedicalOfficerPDA #Moffstation - New PDAs
   - ChiefMedicalOfficerHead
   - MedicalMask
   - ChiefMedicalOfficerJumpsuit
-  - ChiefMedicalOfficerBackpack # Moffstation - Department Heads can wear any bag from their department
+  - MedicalBackpack
   - ChiefMedicalOfficerOuterClothing
   - ChiefMedicalOfficerNeck
   - ChiefMedicalOfficerShoes
@@ -17,71 +15,60 @@
   - AssistiveItems
   - SurvivalMedical
   - Trinkets
-  #  - ChiefMedicalOfficerJobTrinkets
+#  - ChiefMedicalOfficerJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobMedicalDoctor
   groups:
   - GroupTankHarness
-  - MedicalDoctorPDA # Moffstation - Additional job title loadouts
   - MedicalDoctorHead
   - MedicalMask
   - MedicalDoctorJumpsuit
   - MedicalBackpack
   - MedicalDoctorOuterClothing
   - MedicalShoes
-  # - MedicalDoctorPDA # Moffstation - Moved up in list for title loadouts
+  - MedicalDoctorPDA
   - Glasses
   - AssistiveItems
   - SurvivalMedical
   - Trinkets
-  #  - MedicalDoctorJobTrinkets
+#  - MedicalDoctorJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ] # Moff - Expanded wardrobe
   id: JobMedicalIntern
   groups:
   - GroupTankHarness
   - MedicalInternJumpsuit
-  - MedicalShoes # Moff - Expanded wardrobe
   - MedicalBackpack
   - Glasses
   - AssistiveItems
   - SurvivalMedical
   - Trinkets
-  #  - MedicalInternJobTrinkets
+#  - MedicalInternJobTrinkets
   - GroupSpeciesBreathToolMedical
 
 - type: roleLoadout
-  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobChemist
   groups:
   - GroupTankHarness
-  - ChemistryPDA # Moffstation - Additional job title loadouts
   - MedicalMask
   - ChemistJumpsuit
   - ChemistBackpack
   - ChemistOuterClothing
-  - ChemistShoes
+  - MedicalShoes
   - Glasses
   - AssistiveItems
   - SurvivalMedical
   - Trinkets
-  #  - ChemistJobTrinkets
+#  - ChemistJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - PersonalItemsJobAgnostic # Umbra
 
 - type: roleLoadout
-  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ] # Moff - Expanded wardrobe
   id: JobParamedic
   groups:
   - GroupTankHarness
-  - ParamedicPDA # Moffstation - Additional job title loadouts
   - ParamedicHead
   - MedicalMask
   - ParamedicJumpsuit
@@ -92,6 +79,5 @@
   - AssistiveItems
   - SurvivalMedical
   - Trinkets
-  #  - ParamedicJobTrinkets
+#  - ParamedicJobTrinkets
   - GroupSpeciesBreathToolMedical
-  - PersonalItemsJobAgnostic # Umbra

@@ -1,0 +1,7 @@
+- type: startingGear
+  id: CaptainGear
+  equipment:
+    shoes: !Remove
+    eyes: !Remove
+    gloves: !Remove
+    id: !Remove

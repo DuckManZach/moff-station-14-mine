@@ -26,10 +26,8 @@
   id: TramDriverGlovesWhite
   equipment:
     gloves: ClothingHandsGlovesColorWhite
-  groupBy: "color gloves" # Moff - Expanded wardrobe
 
 - type: loadout
   id: TramDriverGlovesBlack
   equipment:
     gloves: ClothingHandsGlovesColorBlack
-  groupBy: "color gloves" # Moff - Expanded wardrobe

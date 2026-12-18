@@ -32,4 +32,3 @@
   id: BlueShoes
   equipment:
     shoes: ClothingShoesColorBlue
-  groupBy: "color shoes" # Moff - Expanded wardrobe
