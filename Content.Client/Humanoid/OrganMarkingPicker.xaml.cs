@@ -1,3 +1,4 @@
+using Content.Client._Moffstation.Humanoid;
 using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -71,7 +72,7 @@ public sealed partial class OrganMarkingPicker : Control
             if (allMarkings.Count == 0)
                 continue;
 
-            var control = new LayerMarkingPicker(_markingsModel, _organ, layer, allMarkings);
+            var control = new MoffLayerMarkingPicker(_markingsModel, _organ, layer, allMarkings); // Moff - Marking cards
             LayerTabs.AddChild(control);
             if (_loc.TryGetString($"markings-layer-{layer}-{_group.Id}", out var layerTitle))
                 LayerTabs.SetTabTitle(i, layerTitle);

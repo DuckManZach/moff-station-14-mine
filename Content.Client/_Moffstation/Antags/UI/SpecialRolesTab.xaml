@@ -4,12 +4,12 @@
               VerticalExpand="True">
 
     <!-- Header Panel with Global Stats -->
-    <PanelContainer StyleClasses="TraitsHeaderPanel" Margin="0 0 0 8">
+    <PanelContainer StyleClasses="StarfallProfileHeader" Margin="0 0 0 8">
         <BoxContainer Orientation="Vertical" Margin="12 10">
             <!-- Title Row -->
             <BoxContainer Orientation="Horizontal" Margin="0 0 0 8">
                 <Label Text="{Loc 'moff-special-roles-tab'}"
-                       StyleClasses="TraitsTitleLabel"/>
+                       StyleClasses="StarfallProfileTitle"/>
                 <Control HorizontalExpand="True"/>
                 <Label Name="GlobalTraitCountLabel"
                        StyleClasses="TraitsStatLabel"/>
@@ -18,7 +18,7 @@
     </PanelContainer>
 
     <!-- Search Bar -->
-    <PanelContainer StyleClasses="TraitsSearchBar" Margin="0 0 0 8">
+    <PanelContainer StyleClasses="StarfallProfileCard" Margin="0 0 0 8">
         <LineEdit Name="SearchBar"
                   PlaceHolder="{Loc 'moff-antag-search-placeholder'}"
                   HorizontalExpand="True"
@@ -36,7 +36,7 @@
     </ScrollContainer>
 
     <!-- Footer Info -->
-    <PanelContainer StyleClasses="TraitsFooterPanel" Margin="0 8 0 0">
+    <PanelContainer StyleClasses="StarfallProfileCard" Margin="0 8 0 0">
         <BoxContainer Orientation="Horizontal" Margin="10 6">
             <Label Name="FooterHintLabel"
                    Text="{Loc 'moff-antag-footer-hint'}"

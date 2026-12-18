@@ -38,6 +38,7 @@ public sealed class MagicMirrorBoundUserInterface : BoundUserInterface
         if (state is not MagicMirrorUiState data)
             return;
 
+        _markingsModel.MoffTarget = EntMan.GetEntity(data.Target); // Moff - Marking cards
         _markingsModel.OrganData = data.OrganMarkingData;
         _markingsModel.OrganProfileData = data.OrganProfileData;
         _markingsModel.Markings = data.AppliedMarkings;

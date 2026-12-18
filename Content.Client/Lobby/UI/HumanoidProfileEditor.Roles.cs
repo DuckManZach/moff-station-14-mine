@@ -1,3 +1,4 @@
+#if false // Moff - Starfall lobby UI: replaced by StarfallRolesEditor
 using System.Linq;
 using System.Numerics;
 using Content.Client.Lobby.UI.Loadouts;
@@ -419,3 +420,4 @@ public sealed partial class HumanoidProfileEditor
     }
     */ // Moffstation - End
 }
+#endif // Moff - Starfall lobby UI

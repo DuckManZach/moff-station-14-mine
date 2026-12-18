@@ -207,6 +207,7 @@ public sealed partial class HumanoidProfileEditor
     public void RefreshSpecies()
     {
         SpeciesButton.Clear();
+        AppearanceSpeciesButton.Clear(); // Moff - Starfall lobby UI
         _species.Clear();
 
         _species.AddRange(_prototypeManager.EnumeratePrototypes<SpeciesPrototype>().Where(o => o.RoundStart));
@@ -217,10 +218,12 @@ public sealed partial class HumanoidProfileEditor
         {
             var name = Loc.GetString(_species[i].Name);
             SpeciesButton.AddItem(name, i);
+            AppearanceSpeciesButton.AddItem(name, i); // Moff - Starfall lobby UI
 
             if (Profile?.Species.Equals(_species[i].ID) == true)
             {
                 SpeciesButton.SelectId(i);
+                AppearanceSpeciesButton.SelectId(i); // Moff - Starfall lobby UI
             }
         }
 
@@ -238,6 +241,7 @@ public sealed partial class HumanoidProfileEditor
     {
         Profile = Profile?.WithSpecies(newSpecies);
         OnSkinColorOnValueChanged(); // Species may have special color prefs, make sure to update it.
+        _markingsModel.MoffSpecies = newSpecies; // Moff - Marking cards
         _markingsModel.OrganData = _markingManager.GetMarkingData(newSpecies);
         _markingsModel.ValidateMarkings();
         // In case there's job restrictions for the species

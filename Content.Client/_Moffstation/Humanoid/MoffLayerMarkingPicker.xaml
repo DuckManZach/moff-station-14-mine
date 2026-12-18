@@ -1,0 +1,29 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    Orientation="Vertical"
+    SeparationOverride="6">
+
+    <Label Name="MarkingsStatus" />
+
+    <WrapContainer Name="PickedList"
+                   SeparationOverride="4"
+                   CrossSeparationOverride="4" />
+
+    <BoxContainer Name="ColorsContainer"
+                  Orientation="Vertical"
+                  Visible="False" />
+
+    <LineEdit Name="SearchBar"
+              PlaceHolder="{Loc 'markings-search'}"
+              HorizontalExpand="True" />
+
+    <ScrollContainer HorizontalExpand="True"
+                     VerticalExpand="True"
+                     HScrollEnabled="False">
+
+        <WrapContainer Name="AvailableGrid"
+                       SeparationOverride="4"
+                       CrossSeparationOverride="4"
+                       Margin="4" />
+    </ScrollContainer>
+</BoxContainer>

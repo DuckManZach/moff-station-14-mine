@@ -19,3 +19,5 @@ gender-display = ({$gender ->
     [neuter] It / Its
     *[other] They / Them
 })
+
+moff-marking-card-remove = Remove

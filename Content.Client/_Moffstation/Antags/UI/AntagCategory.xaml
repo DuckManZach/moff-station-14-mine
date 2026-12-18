@@ -4,7 +4,7 @@
               Margin="0 0 0 8">
 
     <!-- Category Header -->
-    <PanelContainer Name="HeaderPanel" StyleClasses="TraitsCategoryHeader">
+    <PanelContainer Name="HeaderPanel" StyleClasses="StarfallProfileHeader">
         <Button Name="HeaderButton"
                 StyleClasses="TraitsCategoryHeaderButton"
                 HorizontalExpand="True">
@@ -41,7 +41,7 @@
                     Margin="0 0 0 0"/>
 
     <!-- Antags Container -->
-    <PanelContainer Name="ContentPanel" StyleClasses="TraitsCategoryContent">
+    <PanelContainer Name="ContentPanel" StyleClasses="StarfallProfileCard">
         <BoxContainer Orientation="Vertical"
                       HorizontalExpand="True"
                       Margin="8 8">

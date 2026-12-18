@@ -362,13 +362,24 @@ public sealed partial class StationSpawningSystem : EntitySystem
     {
         ProtoMan.Resolve(job, out var prototype);
         RoleLoadout? loadout = null;
+        // Moff Start - Starfall lobby UI
+        const string universalLoadoutId = "StarfallUniversal"; // _Starfall: Universal loadout ID for all characters, regardless of job.
+        RoleLoadout? universalLoadout = null; // _Starfall
+        RoleLoadoutPrototype? universalLoadoutPrototype = null; // _Starfall
+        // Moff end
 
         // Need to get the loadout up-front to handle names if we use an entity spawn override.
         var jobLoadout = LoadoutSystem.GetJobPrototype(prototype?.ID);
 
         if (ProtoMan.TryIndex(jobLoadout, out RoleLoadoutPrototype? roleProto))
         {
-            profile?.Loadouts.TryGetValue(jobLoadout, out loadout);
+            // Moff Start - Starfall lobby UI
+            // _Starfall: Load the character-wide job loadout.
+            if (profile?.Loadouts.TryGetValue(jobLoadout, out var savedJobLoadout) == true)
+            {
+                loadout = savedJobLoadout.Clone();
+            }
+            // Moff end
 
             // Set to default if not present
             if (loadout == null)
@@ -377,6 +388,36 @@ public sealed partial class StationSpawningSystem : EntitySystem
                 loadout.SetDefault(profile, _actors.GetSession(entity), ProtoMan);
             }
         }
+
+        // Moff Start - Starfall lobby UI
+        // _Starfall: Load the character-wide Universal loadout.
+        if (profile != null &&
+            ProtoMan.TryIndex<RoleLoadoutPrototype>(
+                universalLoadoutId,
+                out universalLoadoutPrototype))
+        {
+            if (profile.Loadouts.TryGetValue(
+                    universalLoadoutId,
+                    out var savedUniversalLoadout))
+            {
+                universalLoadout =
+                    savedUniversalLoadout.Clone();
+            }
+
+            // Create the default Universal loadout when the character
+            // does not have any saved Universal selections yet.
+            if (universalLoadout == null)
+            {
+                universalLoadout =
+                    new RoleLoadout(universalLoadoutId);
+
+                universalLoadout.SetDefault(
+                    profile,
+                    _actors.GetSession(entity),
+                    ProtoMan);
+            }
+        }
+        // Moff end
 
         // If we're not spawning a humanoid, we're gonna exit early without doing all the humanoid stuff.
         if (prototype?.JobEntity != null)
@@ -419,6 +460,26 @@ public sealed partial class StationSpawningSystem : EntitySystem
             //Moffstation - End
         }
 
+        // Moff Start - Starfall lobby UI
+        // _Starfall: Validate the job-specific loadout.
+        if (profile != null && loadout != null)
+        {
+            loadout.EnsureValid(
+                profile,
+                _actors.GetSession(entity)!,
+                IoCManager.Instance!);
+        }
+
+        // _Starfall: Validate the Universal loadout.
+        if (profile != null && universalLoadout != null)
+        {
+            universalLoadout.EnsureValid(
+                profile,
+                _actors.GetSession(entity)!,
+                IoCManager.Instance!);
+        }
+        // Moff end
+
         if (loadout != null)
         {
             EquipRoleLoadout(entity.Value, loadout, roleProto!);
@@ -429,6 +490,36 @@ public sealed partial class StationSpawningSystem : EntitySystem
             var startingGear = ProtoMan.Index<StartingGearPrototype>(prototype.StartingGear);
             EquipStartingGear(entity.Value, startingGear, raiseEvent: false);
         }
+
+        // Moff Start - Starfall lobby UI
+        // _Starfall: Apply Universal selections after job equipment.
+        //
+        // Matching non-empty job categories have already overridden
+        // and removed their corresponding Universal categories.
+        if (universalLoadout != null &&
+            universalLoadoutPrototype != null)
+        {
+            var effectiveUniversal =
+                universalLoadout.Clone();
+
+            if (loadout != null)
+            {
+                foreach (var group in loadout.SelectedLoadouts)
+                {
+                    if (group.Value.Count == 0)
+                        continue;
+
+                    effectiveUniversal.SelectedLoadouts.Remove(
+                        group.Key);
+                }
+            }
+
+            EquipRoleLoadout(
+                entity.Value,
+                effectiveUniversal,
+                universalLoadoutPrototype);
+        }
+        // Moff end
 
         var gearEquippedEv = new StartingGearEquippedEvent(entity.Value);
         RaiseLocalEvent(entity.Value, ref gearEquippedEv);

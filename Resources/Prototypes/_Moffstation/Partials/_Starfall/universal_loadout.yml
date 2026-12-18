@@ -1,0 +1,5 @@
+# Personal items are picked once for every job; a job's own pick still overrides it.
+- type: roleLoadout
+  id: StarfallUniversal
+  groups:
+  - PersonalItemsJobAgnostic

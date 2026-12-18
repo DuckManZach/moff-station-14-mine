@@ -1,0 +1,35 @@
+<moffLobby:MoffLoadoutOptions
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:moffLobby="clr-namespace:Content.Client._Moffstation.Lobby.UI"
+    StyleClasses="StarfallProfileCard"
+    HorizontalExpand="True">
+
+    <BoxContainer Orientation="Vertical"
+                  HorizontalExpand="True"
+                  SeparationOverride="6">
+
+        <BoxContainer Orientation="Horizontal"
+                      SeparationOverride="8">
+
+            <Label Text="{Loc 'loadout-show-all'}"
+                   VerticalAlignment="Center" />
+
+            <controls:SwitchButton Name="ShowUnavailableButton"
+                                   OffStateText=""
+                                   OnStateText=""
+                                   VerticalAlignment="Center" />
+        </BoxContainer>
+
+        <BoxContainer Name="RoleNameBox"
+                      Orientation="Vertical"
+                      HorizontalExpand="True"
+                      Visible="False">
+
+            <Label Name="RoleNameLabel" />
+
+            <LineEdit Name="RoleNameEdit"
+                      HorizontalExpand="True" />
+        </BoxContainer>
+    </BoxContainer>
+</moffLobby:MoffLoadoutOptions>

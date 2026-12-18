@@ -1,0 +1,23 @@
+<moffHumanoid:MarkingCard
+    xmlns="https://spacestation14.io"
+    xmlns:moffHumanoid="clr-namespace:Content.Client._Moffstation.Humanoid"
+    StyleClasses="StarfallLoadoutItemCard"
+    ToggleMode="True"
+    SetSize="128 128">
+
+    <PanelContainer StyleClasses="StarfallLoadoutCard"
+                    MouseFilter="Ignore">
+
+        <moffHumanoid:MarkingPreview Name="Preview"
+                                     MouseFilter="Ignore"
+                                     Margin="4" />
+    </PanelContainer>
+
+    <Button Name="RemoveButton"
+            Text="×"
+            StyleClasses="ButtonSmall"
+            ToolTip="{Loc 'moff-marking-card-remove'}"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Visible="False" />
+</moffHumanoid:MarkingCard>

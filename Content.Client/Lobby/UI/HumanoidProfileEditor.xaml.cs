@@ -158,7 +158,14 @@ namespace Content.Client.Lobby.UI
 
             Traits.OnTraitsChanged += OnTraitsSelectionChanged; // DeltaV
             Antags.OnAntagsChanged += OnAntagsSelectionChanged; // Moffstation
-            Antags.OnLoadoutPressed += OnAntagLoadoutPressed; // Moffstation
+            // Moff Start - Starfall lobby UI
+            Antags.OnLoadoutPressed += antag =>
+            {
+                LoadoutEditor.SyncProfile(Profile);
+                LoadoutEditor.SelectJob(antag);
+                TabContainer.CurrentTab = 2;
+            };
+            // Moff end
 
             #region Left
 
@@ -167,14 +174,11 @@ namespace Content.Client.Lobby.UI
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
             RandomizeUnlockedButton.OnPressed += args => { RandomizeProfile(); };
-            WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
-            WarningLabel.Visible = false; // Moff - Fix the randomize box in
 
             #endregion Name
 
             #region Appearance
 
-            TabContainer.SetTabTitle(0, Loc.GetString("humanoid-profile-editor-appearance-tab"));
 
             #region Sex
 
@@ -228,13 +232,11 @@ namespace Content.Client.Lobby.UI
 
             RefreshSpecies();
 
-            SpeciesButton.OnItemSelected += args =>
-            {
-                SpeciesButton.SelectId(args.Id);
-                SetSpecies(_species[args.Id].ID);
-                Traits.RefreshTraits(); // DeltaV - Allows for hiding traits
-                OnSkinColorOnValueChanged();
-            };
+            // Moff Start - Starfall lobby UI
+            // _Starfall: We show species in both identity and appearance, so we need to handle this differently
+            SpeciesButton.OnItemSelected += OnSpeciesSelected;
+            AppearanceSpeciesButton.OnItemSelected += OnSpeciesSelected;
+            // Moff end
 
             // Umbra re-added this.
             #endregion Species
@@ -321,39 +323,13 @@ namespace Content.Client.Lobby.UI
 
             #endregion Appearance
 
-            #region Jobs
-
-            TabContainer.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-jobs-tab"));
-
-            PreferenceUnavailableButton.AddItem(
-                Loc.GetString("humanoid-profile-editor-preference-unavailable-stay-in-lobby-button"),
-                (int)PreferenceUnavailableMode.StayInLobby);
-            PreferenceUnavailableButton.AddItem(
-                Loc.GetString("humanoid-profile-editor-preference-unavailable-spawn-as-overflow-button",
-                              ("overflowJob", Loc.GetString(GameTicker.FallbackOverflowJobName))),
-                (int)PreferenceUnavailableMode.SpawnAsOverflow);
-
-            PreferenceUnavailableButton.OnItemSelected += args =>
-            {
-                PreferenceUnavailableButton.SelectId(args.Id);
-                Profile = Profile?.WithPreferenceUnavailable((PreferenceUnavailableMode)args.Id);
-                SetDirty();
-            };
-
-            _jobCategories = new Dictionary<string, BoxContainer>();
-
             Antags.RefreshAntags(Profile); // Moffstation - Antags
-            RefreshJobs();
 
-            #endregion Jobs
-
-            TabContainer.SetTabTitle(2, Loc.GetString("moff-special-roles-tab")); // Moffstation - Expanded non-crew roles
+            TabContainer.SetTabTitle(4, Loc.GetString("moff-special-roles-tab")); // Moff - Starfall lobby UI
 
             // RefreshTraits(); // DeltaV
 
             #region Markings
-
-            TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-markings-tab"));
 
             _markingsModel.MarkingsChanged += (_, _) => OnMarkingChange();
             _markingsModel.MarkingsReset += OnMarkingChange;
@@ -386,6 +362,12 @@ namespace Content.Client.Lobby.UI
             #endregion Dummy
 
             #endregion Left
+
+            // Moff Start - Starfall lobby UI
+            // _Starfall: Connects the new Roles, Loadout, and Traits editors.
+            InitializeStarfallEditors();
+            HideMoffPreferenceUnavailable();
+            // Moff end
 
             ShowClothes.OnToggled += args =>
             {
@@ -599,6 +581,26 @@ namespace Content.Client.Lobby.UI
             IsDirty = true;
         }
 
+        // Moff Start - Starfall lobby UI
+        /// _Starfall: Keeps the Identity and Appearance species selectors in sync because we cant use the same button for both tabs
+        private void OnSpeciesSelected(
+            OptionButton.ItemSelectedEventArgs args)
+        {
+            if (args.Id < 0 ||
+                args.Id >= _species.Count)
+            {
+                return;
+            }
+
+            SpeciesButton.SelectId(args.Id);
+            AppearanceSpeciesButton.SelectId(args.Id);
+
+            SetSpecies(_species[args.Id].ID);
+            Traits.RefreshTraits(); // DeltaV - Allows for hiding traits
+            OnSkinColorOnValueChanged();
+        }
+        // Moff end
+
         /// <summary>
         /// Reloads the entire dummy entity for preview.
         /// </summary>
@@ -680,16 +682,6 @@ namespace Content.Client.Lobby.UI
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
             SetDirty();
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-            if (!disposing)
-                return;
-
-            _loadoutWindow?.Dispose();
-            _loadoutWindow = null;
         }
 
         protected override void EnteredTree()
