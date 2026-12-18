@@ -23,7 +23,7 @@
   id: BotanistGear
   equipment:
     shoes: ClothingShoesColorBrown
-#    id: BotanistPDA # Moffstation - PDA loadouts
+    id: BotanistPDA
     ears: ClothingHeadsetService
     belt: ClothingBeltPlantFilled
   #storage:

@@ -1,3 +1,4 @@
+using Content.Shared._Moffstation.Extensions;
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
@@ -33,10 +34,11 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
         _groupProto = groupProto;
 
         // Moffstation - Personal Item Filters
-        ShowAllLoadouts.OnToggled += _ => { 
+        ShowAllLoadouts.OnToggled += _ => {
             RefreshLoadouts(profile, loadout, session, collection);
         };
         // Moffstation - End
+        LoadoutSearch.OnTextChanged += _ => RefreshLoadouts(profile, loadout, session, collection); // Moff - Loadout search
 
         RefreshLoadouts(profile, loadout, session, collection);
     }
@@ -80,12 +82,18 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
         LoadoutsContainer.RemoveAllChildren();
 
         // Get all loadout prototypes for this group.
-        var validProtos = _groupProto.Loadouts.Select(id => protoMan.Index(id));
-        
+        var validProtos = protoMan.ResolveAll(_groupProto.Loadouts.Distinct()); // Moff - Loadout Search
+
         // MOFFSTATION - Personal Item Filters
         if (!ShowAllLoadouts.Pressed)
             validProtos = validProtos.Where((proto) => loadout.IsValid(profile, session, proto.ID, collection, out var reason));
         // MOFFSTATION - End
+
+        // Moff Start - Loadout search
+        var search = LoadoutSearch.Text.Trim();
+        if (search.Length != 0)
+            validProtos = validProtos.Where(proto => loadoutSystem.GetName(proto).Contains(search, StringComparison.CurrentCultureIgnoreCase));
+        // Moff end
 
         /*
          * Group the prototypes based on their GroupBy field.
@@ -97,7 +105,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
          * This allows grouping loadouts into sub-categories within the group.
          */
         var groups = validProtos
-        .GroupBy(p => string.IsNullOrEmpty(p.GroupBy)
+        .GroupBy(p => string.IsNullOrEmpty(p.GroupBy) || search.Length != 0 // Moff - Loadout search
                          ? p.ID
                          : p.GroupBy)
         .ToDictionary(g => g.Key, g => g.ToList());

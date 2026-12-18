@@ -1,0 +1,7 @@
+- type: startingGear
+  id: HoPGear
+  equipment:
+    shoes: !Remove
+    id: !Remove
+    gloves: !Remove
+    eyes: !Remove

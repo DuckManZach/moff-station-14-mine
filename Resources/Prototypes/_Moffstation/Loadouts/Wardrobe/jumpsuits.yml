@@ -1,0 +1,322 @@
+# Color jumpsuits
+- type: loadout
+  id: !type:CreateVariants
+    values: &ColorJumpsuits
+    - ClothingUniformJumpsuitColorBlack
+    - ClothingUniformJumpsuitColorBlue
+    - ClothingUniformJumpsuitColorDarkBlue
+    - ClothingUniformJumpsuitColorTeal
+    - ClothingUniformJumpsuitColorGreen
+    - ClothingUniformJumpsuitColorDarkGreen
+    - ClothingUniformJumpsuitColorOrange
+    - ClothingUniformJumpsuitColorMaroon
+    - ClothingUniformJumpsuitColorPink
+    - ClothingUniformJumpsuitColorPurple
+    - ClothingUniformJumpsuitColorLightBrown
+    - ClothingUniformJumpsuitColorBrown
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *ColorJumpsuits
+  groupBy: "color jumpsuits"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeColorJumpsuits
+  loadouts: *ColorJumpsuits
+
+# Color jumpskirts
+- type: loadout
+  id: !type:CreateVariants
+    values: &ColorJumpskirts
+    - ClothingUniformJumpskirtColorBlack
+    - ClothingUniformJumpskirtColorBlue
+    - ClothingUniformJumpskirtColorDarkBlue
+    - ClothingUniformJumpskirtColorTeal
+    - ClothingUniformJumpskirtColorGreen
+    - ClothingUniformJumpskirtColorDarkGreen
+    - ClothingUniformJumpskirtColorOrange
+    - ClothingUniformJumpskirtColorMaroon
+    - ClothingUniformJumpskirtColorPink
+    - ClothingUniformJumpskirtColorPurple
+    - ClothingUniformJumpskirtColorLightBrown
+    - ClothingUniformJumpskirtColorBrown
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *ColorJumpskirts
+  groupBy: "color jumpskirts"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeColorJumpskirts
+  loadouts: *ColorJumpskirts
+
+# Casual jumpsuits
+- type: loadout
+  id: !type:CreateVariants
+    values: &CasualJumpsuits
+    - ClothingUniformJumpsuitCasualBlue
+    - ClothingUniformJumpsuitCasualGreen
+    - ClothingUniformJumpsuitCasualPurple
+    - ClothingUniformJumpsuitCasualRed
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *CasualJumpsuits
+  groupBy: "casual jumpsuits"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeCasualJumpsuits
+  loadouts: *CasualJumpsuits
+
+# Casual jumpskirts
+- type: loadout
+  id: !type:CreateVariants
+    values: &CasualJumpskirts
+    - ClothingUniformJumpskirtCasualBlue
+    - ClothingUniformJumpskirtCasualGreen
+    - ClothingUniformJumpskirtCasualPurple
+    - ClothingUniformJumpskirtCasualRed
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *CasualJumpskirts
+  groupBy: "casual jumpskirts"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeCasualJumpskirts
+  loadouts: *CasualJumpskirts
+
+# Turtlenecks
+- type: loadout
+  id: !type:CreateVariants
+    values: &Turtlenecks
+    - ClothingUniformTurtleneckColorWhite
+    - ClothingUniformTurtleneckColorGrey
+    - ClothingUniformTurtleneckColorBlack
+    - ClothingUniformTurtleneckColorBlue
+    - ClothingUniformTurtleneckColorDarkBlue
+    - ClothingUniformTurtleneckColorTeal
+    - ClothingUniformTurtleneckColorGreen
+    - ClothingUniformTurtleneckColorDarkGreen
+    - ClothingUniformTurtleneckColorYellow
+    - ClothingUniformTurtleneckColorOrange
+    - ClothingUniformTurtleneckColorRed
+    - ClothingUniformTurtleneckColorMaroon
+    - ClothingUniformTurtleneckColorPink
+    - ClothingUniformTurtleneckColorPurple
+    - ClothingUniformTurtleneckColorLightBrown
+    - ClothingUniformTurtleneckColorBrown
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *Turtlenecks
+  groupBy: "turtlenecks"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeTurtlenecks
+  loadouts: *Turtlenecks
+
+# Turtleneck skirts
+- type: loadout
+  id: !type:CreateVariants
+    values: &TurtleneckSkirts
+    - ClothingUniformTurtleneckSkirtColorWhite
+    - ClothingUniformTurtleneckSkirtColorGrey
+    - ClothingUniformTurtleneckSkirtColorBlack
+    - ClothingUniformTurtleneckSkirtColorBlue
+    - ClothingUniformTurtleneckSkirtColorDarkBlue
+    - ClothingUniformTurtleneckSkirtColorTeal
+    - ClothingUniformTurtleneckSkirtColorGreen
+    - ClothingUniformTurtleneckSkirtColorDarkGreen
+    - ClothingUniformTurtleneckSkirtColorYellow
+    - ClothingUniformTurtleneckSkirtColorOrange
+    - ClothingUniformTurtleneckSkirtColorRed
+    - ClothingUniformTurtleneckSkirtColorMaroon
+    - ClothingUniformTurtleneckSkirtColorPink
+    - ClothingUniformTurtleneckSkirtColorPurple
+    - ClothingUniformTurtleneckSkirtColorLightBrown
+    - ClothingUniformTurtleneckSkirtColorBrown
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *TurtleneckSkirts
+  groupBy: "turtleneck skirts"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeTurtleneckSkirts
+  loadouts: *TurtleneckSkirts
+
+# Hawaiian shirts
+- type: loadout
+  id: !type:CreateVariants
+    values: &HawaiianShirts
+    - ClothingUniformJumpsuitHawaiBlack
+    - ClothingUniformJumpsuitHawaiBlue
+    - ClothingUniformJumpsuitHawaiRed
+    - ClothingUniformJumpsuitHawaiYellow
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *HawaiianShirts
+  groupBy: "hawaiian shirts"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeHawaiianShirts
+  loadouts: *HawaiianShirts
+
+# Bikinis
+- type: loadout
+  id: !type:CreateVariants
+    values: &Bikinis
+    - ClothingUniformBikiniWhite
+    - ClothingUniformBikiniBlack
+    - ClothingUniformBikiniBlue
+    - ClothingUniformBikiniRed
+    - ClothingUniformBikiniGreen
+    - ClothingUniformBikiniYellow
+    - ClothingUniformBikiniPink
+    - ClothingUniformNtBikini
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *Bikinis
+  groupBy: "bikinis"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeBikinis
+  loadouts: *Bikinis
+
+# One-pieces
+- type: loadout
+  id: !type:CreateVariants
+    values: &OnePieces
+    - ClothingUniformOnepieceWhite
+    - ClothingUniformOnepieceBlack
+    - ClothingUniformOnepieceBlue
+    - ClothingUniformOnepieceRed
+    - ClothingUniformOnepieceGreen
+    - ClothingUniformOnepieceYellow
+    - ClothingUniformOnepiecePink
+    - ClothingUniformHeartOnepiece
+    - ClothingUniformOldtimeyOnepiece
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *OnePieces
+  groupBy: "one-pieces"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeOnePieces
+  loadouts: *OnePieces
+
+# Swim shorts
+- type: loadout
+  id: !type:CreateVariants
+    values: &SwimShorts
+    - ClothingUniformShortsWhite
+    - ClothingUniformShortsBlack
+    - ClothingUniformShortsBlue
+    - ClothingUniformShortsRed
+    - ClothingUniformShortsGreen
+    - ClothingUniformShortsYellow
+    - ClothingUniformShortsPink
+    - ClothingUniformMedShorts
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *SwimShorts
+  groupBy: "swim shorts"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeSwimShorts
+  loadouts: *SwimShorts
+
+# Swimwear
+- type: loadout
+  id: !type:CreateVariants
+    values: &Swimwear
+    - ClothingUniformSpeedo
+    - ClothingUniformShirtkini
+    - ClothingUniformMedkini
+    - ClothingUniformHonkini
+    - ClothingUniformSundress
+    - ClothingUniformMermaid
+    - ClothingUniformFishsuit
+    - ClothingUniformWetsuitOrange
+    - ClothingUniformCoconutSkirt
+    - ClothingUniformGrassSkirt
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *Swimwear
+  groupBy: "swimwear"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeSwimwear
+  loadouts: *Swimwear
+
+# Costume outfits
+- type: loadout
+  id: !type:CreateVariants
+    values: &CostumeOutfits
+    - ClothingUniformJumpsuitKimono
+    - ClothingUniformJumpskirtSerafuku
+    - ClothingUniformJumpskirtMaid
+    - ClothingUniformJumpskirtDressWitch
+    - ClothingUniformJumpsuitSgtPepperBlue
+    - ClothingUniformJumpsuitDameDane
+    - ClothingUniformJumpsuitGladiator
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *CostumeOutfits
+  groupBy: "costume outfits"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeCostumeOutfits
+  loadouts: *CostumeOutfits
+
+# Other
+- type: loadout
+  id: !type:CreateVariants
+    values: &OtherJumpsuits
+    - ClothingUniformJumpsuitFlannel
+    - ClothingUniformJumpsuitTacticool
+    - ClothingUniformJumpskirtTacticool
+  equipment:
+    jumpsuit: !type:CreateVariants
+      values: *OtherJumpsuits
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeOtherJumpsuits
+  loadouts: *OtherJumpsuits
+
+- type: loadoutGroup
+  abstract: true
+  parent:
+  - MoffWardrobeColorJumpsuits
+  - MoffWardrobeColorJumpskirts
+  - MoffWardrobeCasualJumpsuits
+  - MoffWardrobeCasualJumpskirts
+  - MoffWardrobeTurtlenecks
+  - MoffWardrobeTurtleneckSkirts
+  - MoffWardrobeHawaiianShirts
+  - MoffWardrobeBikinis
+  - MoffWardrobeOnePieces
+  - MoffWardrobeSwimShorts
+  - MoffWardrobeSwimwear
+  - MoffWardrobeCostumeOutfits
+  - MoffWardrobeOtherJumpsuits
+  id: MoffWardrobeJumpsuit
+  loadouts:
+  - GreyJumpsuit
+  - WhiteJumpsuit
+  - YellowJumpsuit
+  - RedJumpsuit
+  - GreyJumpskirt
+  - WhiteJumpskirt
+  - YellowJumpskirt
+  - RedJumpskirt
+  - RainbowJumpsuit
+  - RainbowJumpskirt

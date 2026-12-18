@@ -17,7 +17,7 @@
   id: PsychologistGear
   equipment:
     shoes: ClothingShoesLeather
-#    id: PsychologistPDA # Moffstation - PDA loadouts
+    id: PsychologistPDA
     ears: ClothingHeadsetMedical
   storage:
     back:

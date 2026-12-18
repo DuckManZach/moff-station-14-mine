@@ -67,11 +67,11 @@
   id: HoPGear
   equipment:
     shoes: ClothingShoesColorBrown
-    #id: HoPPDA # Moffstation - New PDAs
+    id: HoPPDA
     gloves: ClothingHandsGlovesHop
     ears: ClothingHeadsetAltCommand
     belt: BoxFolderClipboardThreePapers
-  # eyes: ClothingEyesHudCommand # Moffstation - Eyepatches!
+    eyes: ClothingEyesHudCommand
   storage:
     back:
     - Flash

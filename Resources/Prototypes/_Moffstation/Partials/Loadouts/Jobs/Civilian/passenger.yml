@@ -1,0 +1,11 @@
+- type: loadout
+  id: GreyJumpsuit
+  groupBy: "color jumpsuits"
+
+- type: loadout
+  id: GreyJumpskirt
+  groupBy: "color jumpskirts"
+
+- type: loadout
+  id: BlackShoes
+  groupBy: "color shoes"

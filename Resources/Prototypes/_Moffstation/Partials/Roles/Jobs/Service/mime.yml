@@ -1,0 +1,9 @@
+- type: startingGear
+  id: MimeGear
+  equipment:
+    gloves: !Remove
+    shoes: !Remove
+    id: !Remove
+  storage:
+    back:
+    - FoodBreadBaguette

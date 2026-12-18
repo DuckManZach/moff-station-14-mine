@@ -25,7 +25,7 @@
   id: BartenderGear
   equipment:
     shoes: ClothingShoesColorBlack
-    #id: BartenderPDA # Moffstation - pda loadouts
+    id: BartenderPDA
     ears: ClothingHeadsetService
   #storage:
     #back:

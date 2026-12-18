@@ -1,0 +1,11 @@
+- type: loadout
+  id: ChaplainPlagueSuit
+  groupBy: "costume robes"
+
+- type: loadout
+  id: BlackSandals
+  groupBy: sandals
+
+- type: loadout
+  id: ChaplainWitchHatAlt
+  groupBy: "costume hats"

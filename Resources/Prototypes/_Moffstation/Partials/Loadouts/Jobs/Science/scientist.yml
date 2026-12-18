@@ -1,0 +1,7 @@
+- type: loadout
+  id: RoboticistCap
+  groupBy: softcaps
+
+- type: loadout
+  id: SkullBandana
+  groupBy: bandanas

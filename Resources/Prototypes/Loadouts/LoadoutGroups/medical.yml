@@ -30,7 +30,6 @@
   loadouts:
   - WhiteShoes
   - MedicalWinterBoots
-  - NurseHeels # Moffstation
 
 - type: loadoutGroup
   id: SurvivalMedical
@@ -61,13 +60,6 @@
   - ChiefMedicalOfficerJumpskirt
   - ChiefMedicalOfficerTurtleneckJumpsuit
   - ChiefMedicalOfficerTurtleneckJumpskirt
-  # Moffstation - Start - New drip
-  - CMOJumpsuitShell
-  - CMOJumpskirtShell
-  - CMOJumpsuitFormal
-  - CMOJumpsuitFlowing
-  - CMOJumpskirtFlowing
-  # Moffstation - End
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerOuterClothing
@@ -76,7 +68,6 @@
   loadouts:
   - ChiefMedicalOfficerLabCoat
   - ChiefMedicalOfficerWintercoat
-  - CmoFestivecoat # Moffstation
 
 # Moffstation - Start - Department Heads can use any department Bag
 - type: loadoutGroup
@@ -105,7 +96,6 @@
   loadouts:
   - ChiefMedicalOfficerCloak
   - ChiefMedicalOfficerMantle
-  - ChiefMedicalOfficerScarf  # Moffstation - CMO scarf
 
 - type: loadoutGroup
   id: ChiefMedicalOfficerShoes
@@ -133,10 +123,6 @@
   - BlueSurgeryCap
   - GreenSurgeryCap
   - PurpleSurgeryCap
-  #Moffstation - Start
-  - BurgundySurgeryCap
-  - BlackSurgeryCap
-  #Moffstation - End
   - NurseHat
 
 - type: loadoutGroup
@@ -150,15 +136,6 @@
   - MedicalBlueScrubs
   - MedicalGreenScrubs
   - MedicalPurpleScrubs
-  # Moffstation - Start
-  - MedicalBurgundyScrubs
-  - MedicalBlackScrubs
-  - MedicalDoctorJumpskirtNurse
-  - MedicalDoctorJumpsuitGenetics
-  - MedicalDoctorJumpsuitVirology
-  - MedicalDoctorJumpskirtGenetics
-  - MedicalDoctorJumpskirtVirology
-  # Moffstation - End
 
 - type: loadoutGroup
   id: MedicalDoctorOuterClothing
@@ -168,10 +145,6 @@
   - RegularLabCoat
   - MedicalDoctorWintercoat
   - SeniorPhysicianLabCoat
-  # Moffstation - Start
-  - LabCoatGene
-  - LabCoatViro
-  # Moffstation - End
 
 - type: loadoutGroup
   id: MedicalDoctorPDA
@@ -229,7 +202,6 @@
   loadouts:
   - ChemistJumpsuit
   - ChemistJumpskirt
-  - ChemistSweater # Moffstation - Chemist outfits
 
 - type: loadoutGroup
   id: ChemistOuterClothing
@@ -239,7 +211,6 @@
   - RegularLabCoat
   - ChemistLabCoat
   - ChemistWintercoat
-  - ChemistApron # Moffstation - Chemist outfits
 
 # Moffstation - Begin - Chemist Outfits
 #- type: loadoutGroup
@@ -252,6 +223,7 @@
   #- ChemistGloves
 
 - type: loadoutGroup
+  parent: MoffWardrobeShoes # Moff - Expanded wardrobe
   id: ChemistShoes
   name: loadout-group-chemist-shoes
   loadouts:
@@ -289,7 +261,6 @@
   loadouts:
   - ParamedicJumpsuit
   - ParamedicJumpskirt
-  - ParamedicSpeedsuit # Moffstation
 
 - type: loadoutGroup
   id: ParamedicOuterClothing

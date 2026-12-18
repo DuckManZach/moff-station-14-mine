@@ -20,7 +20,7 @@
   id: JanitorGear
   equipment:
     shoes: ClothingShoesGaloshes
-#    id: JanitorPDA # Moffstation - PDA loadouts
+    id: JanitorPDA
     ears: ClothingHeadsetService
     belt: ClothingBeltJanitorFilled
   #storage:

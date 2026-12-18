@@ -1,0 +1,81 @@
+# Striped scarves
+- type: loadout
+  id: !type:CreateVariants
+    values: &StripedScarves
+    - ClothingNeckScarfStripedBlack
+    - ClothingNeckScarfStripedRed
+    - ClothingNeckScarfStripedGreen
+    - ClothingNeckScarfStripedBlue
+    - ClothingNeckScarfStripedLightBlue
+    - ClothingNeckScarfStripedBrown
+    - ClothingNeckScarfStripedOrange
+    - ClothingNeckScarfStripedPurple
+  equipment:
+    neck: !type:CreateVariants
+      values: *StripedScarves
+  groupBy: "striped scarves"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeStripedScarves
+  loadouts: *StripedScarves
+
+# Pride scarves
+- type: loadout
+  id: !type:CreateVariants
+    values: &PrideScarves
+    - ClothingNeckScarfStripedRainbow
+    - ClothingNeckScarfStripedAce
+    - ClothingNeckScarfStripedAro
+    - ClothingNeckScarfStripedAroace
+    - ClothingNeckScarfStripedBiSexual
+    - ClothingNeckScarfStripedGay
+    - ClothingNeckScarfStripedInter
+    - ClothingNeckScarfStripedLesbian
+    - ClothingNeckScarfStripedNonBinary
+    - ClothingNeckScarfStripedPan
+    - ClothingNeckScarfStripedTrans
+    - ClothingNeckScarfStripedLesbianLong
+  equipment:
+    neck: !type:CreateVariants
+      values: *PrideScarves
+  groupBy: "pride scarves"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobePrideScarves
+  loadouts: *PrideScarves
+
+# Other
+- type: loadout
+  id: !type:CreateVariants
+    values: &OtherNeck
+    - ClothingNeckLifeguardWhistle
+  equipment:
+    neck: !type:CreateVariants
+      values: *OtherNeck
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeOtherNeck
+  loadouts: *OtherNeck
+
+- type: loadoutGroup
+  abstract: true
+  parent:
+  - MoffWardrobeStripedScarves
+  - MoffWardrobePrideScarves
+  - MoffWardrobeOtherNeck
+  id: MoffWardrobeNeck
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: MoffWardrobeNeckOptional
+  name: loadout-group-wardrobe-neck
+  minLimit: 0
+
+- type: roleLoadout
+  abstract: true
+  id: MoffWardrobeNeckOptional
+  groups:
+  - MoffWardrobeNeckOptional

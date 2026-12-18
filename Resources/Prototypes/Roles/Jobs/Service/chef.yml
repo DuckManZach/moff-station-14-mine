@@ -25,7 +25,7 @@
   id: ChefGear
   equipment:
     shoes: ClothingShoesChef
-#    id: ChefPDA # Moffstation - PDA loadouts
+    id: ChefPDA
     ears: ClothingHeadsetService
     belt: ClothingBeltChefFilled
   #storage:

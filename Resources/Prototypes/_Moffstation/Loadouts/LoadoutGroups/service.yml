@@ -8,6 +8,13 @@
   - HoPPDA # Keep default PDA on top of the list
   - HRAdministratorPDA
 
+- type: loadoutGroup
+  parent: MoffWardrobeGloves
+  id: MoffWardrobeGlovesHop
+  name: loadout-group-wardrobe-gloves
+  loadouts:
+  - ClothingHandsGlovesHop
+
 # Bartender
 - type: loadoutGroup
   id: BartenderPDA
@@ -17,6 +24,12 @@
   - BaristaPDA
   - BarkeeperPDA
   - MixologistPDA
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeBartenderJumpsuit
+  loadouts:
+  - ClothingUniformJumpsuitJacketMonkey
 
 # Botanist
 - type: loadoutGroup
@@ -54,6 +67,13 @@
   - ButcherPDA
   - PizzaioloPDA
 
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: MoffWardrobeShoesChef
+  name: loadout-group-wardrobe-shoes
+  loadouts:
+  - ClothingShoesChef
+
 # Clown
 - type: loadoutGroup
   id: ClownPDA
@@ -75,6 +95,7 @@
   - ClownMaskBanana
 
 - type: loadoutGroup
+  parent: MoffWardrobeNeck
   id: TheatreNeck
   name: loadout-group-theatre-neck
   minLimit: 0
@@ -91,6 +112,13 @@
   - HygieneTechnicianPDA
   - MaidPDA
   - SanitationsWorkerPDA
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: MoffWardrobeShoesGaloshes
+  name: loadout-group-wardrobe-shoes
+  loadouts:
+  - ClothingShoesGaloshes
 
 # Lawyer
 - type: loadoutGroup
@@ -123,6 +151,7 @@
   - PierrotPDA
 
 - type: loadoutGroup
+  parent: MoffWardrobeShoes
   id: MimeShoes
   name: loadout-group-mime-shoes
   loadouts:
@@ -130,6 +159,13 @@
   - BlackShoes
   - LaceupShoes
   - CowboyShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeGloves
+  id: MoffWardrobeGlovesWhite
+  name: loadout-group-wardrobe-gloves
+  loadouts:
+  - TramDriverGlovesWhite
 
 # Musician
 - type: loadoutGroup
@@ -141,6 +177,7 @@
   - RockStarPDA
 
 - type: loadoutGroup
+  parent: MoffWardrobeHead
   id: MusicianHead
   name: loadout-group-musician-head
   minLimit: 0
@@ -151,6 +188,7 @@
   - RockstarWig
 
 - type: loadoutGroup
+  parent: MoffWardrobeShoes
   id: MusicianShoes
   name: loadout-group-musician-shoes
   loadouts:
@@ -159,6 +197,13 @@
   - PerformerShoesRed
   - PerformerShoesYellow
   - CowboyShoes
+
+- type: loadoutGroup
+  parent: Glasses
+  id: MusicianGlasses
+  minLimit: 1
+  loadouts:
+  - ClothingEyesGlassesSunglasses
 
 # Reporter
 - type: loadoutGroup

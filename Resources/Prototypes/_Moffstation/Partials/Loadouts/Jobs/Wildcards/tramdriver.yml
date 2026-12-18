@@ -1,0 +1,7 @@
+- type: loadout
+  id: TramDriverGlovesWhite
+  groupBy: "color gloves"
+
+- type: loadout
+  id: TramDriverGlovesBlack
+  groupBy: "color gloves"

@@ -1,0 +1,38 @@
+- type: roleLoadout
+  parent: MoffWardrobeGlovesOptional
+  id: JobChiefMedicalOfficer
+  groups:
+  - !Index:1 ChiefMedicalOfficerPDA
+  - ChiefMedicalOfficerBackpack
+  - PersonalItemsJobAgnostic
+  - !Remove MedicalBackpack
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobMedicalDoctor
+  groups:
+  - !Index:1 MedicalDoctorPDA
+  - PersonalItemsJobAgnostic
+  - !Remove MedicalDoctorPDA
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional, MoffWardrobeOuterClothingOptional ]
+  id: JobMedicalIntern
+  groups:
+  - MedicalShoes
+
+- type: roleLoadout
+  parent: [ MoffWardrobeHeadOptional, MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobChemist
+  groups:
+  - !Index:1 ChemistryPDA
+  - ChemistShoes
+  - PersonalItemsJobAgnostic
+  - !Remove MedicalShoes
+
+- type: roleLoadout
+  parent: [ MoffWardrobeNeckOptional, MoffWardrobeGlovesOptional ]
+  id: JobParamedic
+  groups:
+  - !Index:1 ParamedicPDA
+  - PersonalItemsJobAgnostic

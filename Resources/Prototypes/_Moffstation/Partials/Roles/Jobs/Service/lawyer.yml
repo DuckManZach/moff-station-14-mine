@@ -1,0 +1,11 @@
+- type: startingGear
+  id: LawyerGear
+  equipment:
+    ears: ClothingHeadsetService
+    shoes: !Remove
+    id: !Remove
+  storage:
+    back:
+    - TapeRecorder
+    - CassetteTape
+    - CassetteTape

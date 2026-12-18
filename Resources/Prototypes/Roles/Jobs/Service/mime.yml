@@ -26,13 +26,12 @@
   id: MimeGear
   equipment:
     gloves: ClothingHandsGlovesColorWhite
-#    shoes: ClothingShoesColorWhite # Moffstation - Mime Loadouts
-#    id: MimePDA # Moffstation - PDA loadouts
+    shoes: ClothingShoesColorWhite
+    id: MimePDA
     ears: ClothingHeadsetService
   storage:
     back:
     - RubberStampMime
-    - FoodBreadBaguette # Moffstation - (Survival Box Improvements)
 
 - type: entity
   parent: BaseAction

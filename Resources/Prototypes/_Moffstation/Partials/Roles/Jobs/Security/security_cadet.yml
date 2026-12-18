@@ -1,0 +1,5 @@
+- type: startingGear
+  id: SecurityCadetGear
+  equipment:
+    shoes: !Remove
+    outerClothing: !Remove

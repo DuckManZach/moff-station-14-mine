@@ -1,0 +1,204 @@
+# Softcaps
+- type: loadout
+  id: !type:CreateVariants
+    values: &Softcaps
+    - ClothingHeadHatBlacksoft
+    - ClothingHeadHatGreysoft
+    - ClothingHeadHatBluesoft
+    - ClothingHeadHatGreensoft
+    - ClothingHeadHatRedsoft
+  equipment:
+    head: !type:CreateVariants
+      values: *Softcaps
+  groupBy: "softcaps"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeSoftcaps
+  loadouts: *Softcaps
+
+# Flatcaps
+- type: loadout
+  id: !type:CreateVariants
+    values: &Flatcaps
+    - ClothingHeadHatGreyFlatcap
+    - ClothingHeadHatBrownFlatcap
+  equipment:
+    head: !type:CreateVariants
+      values: *Flatcaps
+  groupBy: "flatcaps"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeFlatcaps
+  loadouts: *Flatcaps
+
+# Bandanas
+- type: loadout
+  id: !type:CreateVariants
+    values: &Bandanas
+    - ClothingHeadBandBlue
+    - ClothingHeadBandGreen
+  equipment:
+    head: !type:CreateVariants
+      values: *Bandanas
+  groupBy: "bandanas"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeBandanas
+  loadouts: *Bandanas
+
+# Cowboy hats
+- type: loadout
+  id: !type:CreateVariants
+    values: &CowboyHats
+    - ClothingHeadHatCowboyBrown
+    - ClothingHeadHatCowboyBlack
+    - ClothingHeadHatCowboyWhite
+    - ClothingHeadHatCowboyGrey
+    - ClothingHeadHatCowboyBountyHunter
+  equipment:
+    head: !type:CreateVariants
+      values: *CowboyHats
+  groupBy: "cowboy hats"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeCowboyHats
+  loadouts: *CowboyHats
+
+# Paper sacks
+- type: loadout
+  id: !type:CreateVariants
+    values: &PaperSacks
+    - ClothingHeadPaperSack
+    - ClothingHeadPaperSackSmile
+  equipment:
+    head: !type:CreateVariants
+      values: *PaperSacks
+  groupBy: "paper sacks"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobePaperSacks
+  loadouts: *PaperSacks
+
+# Winter hats
+- type: loadout
+  id: !type:CreateVariants
+    values: &WinterHats
+    - ClothingHeadHatCanadaBeanie
+    - ClothingHeadHatSantahat
+    - ClothingHeadHatXmasCrown
+  equipment:
+    head: !type:CreateVariants
+      values: *WinterHats
+  groupBy: "winter hats"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeWinterHats
+  loadouts: *WinterHats
+
+# Sunhats
+- type: loadout
+  id: !type:CreateVariants
+    values: &Sunhats
+    - ClothingHeadHatSunhat
+    - ClothingHeadHatClownSunhat
+  equipment:
+    head: !type:CreateVariants
+      values: *Sunhats
+  groupBy: "sunhats"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeSunhats
+  loadouts: *Sunhats
+
+# Novelty hats
+- type: loadout
+  id: !type:CreateVariants
+    values: &NoveltyHats
+    - ClothingHeadFishCap
+    - ClothingHeadRastaHat
+    - ClothingHeadPropellerHat
+    - ClothingHeadHatSombrero
+    - ClothingHeadHatCasa
+    - ClothingHeadHatSolidHeadband
+    - ClothingHeadHatRichard
+    - ClothingHeadHatFlowerWreath
+    - ClothingMultipleHeadphones
+  equipment:
+    head: !type:CreateVariants
+      values: *NoveltyHats
+  groupBy: "novelty hats"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeNoveltyHats
+  loadouts: *NoveltyHats
+
+# Costume hats
+- type: loadout
+  id: !type:CreateVariants
+    values: &CostumeHats
+    - ClothingHeadHatCatEars
+    - ClothingHeadHatMaid
+    - ClothingHeadHatPwig
+    - ClothingHeadHatShrineMaidenWig
+    - ClothingHeadHatGladiator
+    - MoffClothingHeadGhostHeadband
+    - ClothingHeadHatCardborg
+    - ClothingHeadHatSkub
+    - ClothingHeadHatChickenhead
+    - ClothingHeadHatPumpkin
+    - ClothingHeadHatRedRacoon
+    - ClothingHeadFreddyFazbear
+    - ClothingHeadHatWizardFake
+  equipment:
+    head: !type:CreateVariants
+      values: *CostumeHats
+  groupBy: "costume hats"
+
+- type: loadoutGroup
+  abstract: true
+  id: MoffWardrobeCostumeHats
+  loadouts: *CostumeHats
+
+- type: loadoutGroup
+  abstract: true
+  parent:
+  - MoffWardrobeSoftcaps
+  - MoffWardrobeFlatcaps
+  - MoffWardrobeBandanas
+  - MoffWardrobeCowboyHats
+  - MoffWardrobePaperSacks
+  - MoffWardrobeWinterHats
+  - MoffWardrobeSunhats
+  - MoffWardrobeNoveltyHats
+  - MoffWardrobeCostumeHats
+  id: MoffWardrobeHead
+  loadouts:
+  - AtmosphericTechnicianYellowCap
+  - StationEngineerOrangeCap
+  - JanitorHead
+  - RoboticistCap
+  - HatHeadBandBlack
+  - HatHeadBandRed
+  - SkullBandana
+  - MimeHead
+  - ChaplainWitchHatAlt
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: MoffWardrobeHeadOptional
+  name: loadout-group-wardrobe-head
+  minLimit: 0
+
+- type: roleLoadout
+  abstract: true
+  id: MoffWardrobeHeadOptional
+  groups:
+  - MoffWardrobeHeadOptional

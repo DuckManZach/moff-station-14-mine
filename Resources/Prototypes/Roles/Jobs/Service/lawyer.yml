@@ -22,19 +22,14 @@
   id: LawyerGear
   equipment:
     shoes: ClothingShoesBootsLaceup
-#    id: LawyerPDA # Moffstation - PDA loadouts
-    ears: ClothingHeadsetService # Moffstation
+    id: LawyerPDA
+    ears: ClothingHeadsetSecurity
   inhand:
     - BriefcaseBrownFilled
   storage:
     back:
     - RubberStampLawyer
     - BookSpaceLaw
-    # Moffstation - Start
-    - TapeRecorder
-    - CassetteTape
-    - CassetteTape
-    # Moffstation - End
 
 - type: chameleonOutfit
   id: LawyerChameleonOutfit

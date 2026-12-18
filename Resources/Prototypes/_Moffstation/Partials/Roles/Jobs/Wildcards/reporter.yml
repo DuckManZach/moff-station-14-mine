@@ -1,0 +1,10 @@
+- type: startingGear
+  id: ReporterGear
+  equipment:
+    shoes: !Remove
+    id: !Remove
+  storage:
+    back:
+    - TapeRecorder
+    - CassetteTape
+    - CassetteTape

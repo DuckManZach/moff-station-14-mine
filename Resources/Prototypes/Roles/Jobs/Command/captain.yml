@@ -41,9 +41,9 @@
   id: CaptainGear
   equipment:
     shoes: ClothingShoesBootsLaceup
-  # eyes: ClothingEyesGlassesCommand  # Moffstation - Eyepatches!
+    eyes: ClothingEyesGlassesCommand
     gloves: ClothingHandsGlovesCaptain
-    #id: CaptainPDA # Moffstation - New PDAs
+    id: CaptainPDA
     ears: ClothingHeadsetAltCommand
   storage:
     back:

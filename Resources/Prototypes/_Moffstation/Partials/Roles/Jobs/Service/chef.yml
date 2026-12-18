@@ -1,0 +1,5 @@
+- type: startingGear
+  id: ChefGear
+  equipment:
+    shoes: !Remove
+    id: !Remove

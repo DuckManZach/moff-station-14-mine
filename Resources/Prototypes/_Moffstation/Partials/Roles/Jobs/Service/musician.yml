@@ -1,0 +1,6 @@
+- type: startingGear
+  id: MusicianGear
+  equipment:
+    eyes: !Remove
+    shoes: !Remove
+    id: !Remove

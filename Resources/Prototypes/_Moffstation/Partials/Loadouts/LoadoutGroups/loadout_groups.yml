@@ -1,0 +1,610 @@
+- type: loadoutGroup
+  id: Glasses
+  loadouts:
+  - EyePatch
+  - ClothingEyesGlassesCheapSunglasses
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: CaptainHead
+  loadouts:
+  - CaptainConductor
+  - CaptainTricorn
+  - CaptainBeret
+  - CaptainCrown
+  - CaptainCirclet
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: CaptainJumpsuit
+  loadouts:
+  - CaptainJumpsuitConductor
+  - CaptainJumpskirtConductor
+  - CaptainJumpsuitNaval
+  - CaptainJumpskirtNaval
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: CaptainNeck
+  loadouts:
+  - CaptainCapeFormal
+  - CaptainScarf
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: CaptainOuterClothing
+  loadouts:
+  - CaptainTrenchcoat
+  - CaptainLongcoat
+  - CaptainFestivecoat
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: HoPHead
+  loadouts:
+  - HoPBeret
+  - Ushanka
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: HoPJumpsuit
+  loadouts:
+  - HoPJumpsuitFormal
+  - HoPJumpskirtFormal
+  - HoPJumpsuitFestive
+  - HoPJumpskirtFestive
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: HoPNeck
+  loadouts:
+  - HoPScarf
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: HoPOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: PassengerJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeGloves
+  id: PassengerGloves
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: PassengerNeck
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: PassengerOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: PassengerShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: BartenderHead
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeBartenderJumpsuit, MoffWardrobeJumpsuit ]
+  id: BartenderJumpsuit
+  loadouts:
+  - BartenderJumpsuitRed
+  - BartenderJumpskirtRed
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: BartenderOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ChefHead
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ChefJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: ChefOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: LibrarianJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: LawyerJumpsuit
+  loadouts:
+  - ProsecutorJumpsuitKarmic
+  - ProsecutorJumpskirtKarmic
+  - ProsecutorJumpsuitRed
+  - LawyerJumpskirtPsyched
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: LawyerNeck
+  loadouts:
+  - ProsecutorNeck
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ChaplainHead
+  loadouts:
+  - ClownMitre
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ChaplainJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: ChaplainOuterClothing
+  loadouts:
+  - ClownRobes
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: ChaplainNeck
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: ChaplainShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: JanitorHead
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: JanitorJumpsuit
+  loadouts:
+  - JanitorOveralls
+  - CustodianJumpsuit
+  - CustodianJumpskirt
+
+- type: loadoutGroup
+  parent: MoffWardrobeGloves
+  id: JanitorGloves
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: JanitorOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: BotanistHead
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: BotanistJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: BotanistOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ClownHead
+  loadouts:
+  - HarlequinHat
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ClownJumpsuit
+  loadouts:
+  - HarlequinSuit
+  - BananaSuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: ClownOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: ClownShoes
+  loadouts:
+  - JesterAltShoes
+  - HarlequinShoes
+  - LargeClownShoes
+  - ClownSandals
+  - ClownSlippers
+  - BananaShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: MimeHead
+  loadouts:
+  - PierrotCone
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: MimeJumpsuit
+  loadouts:
+  - PierrotSuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: MimeOuterClothing
+  loadouts:
+  - PierrotCoat
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: MusicianJumpsuit
+  loadouts:
+  - PerformerSkirt
+  - PerformerSkirtRed
+  - PerformerSkirtYellow
+  - RockstarSuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: MusicianOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: QuartermasterHead
+  loadouts:
+  - CargonianUshanka
+  - QMCruiser
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: QuartermasterJumpsuit
+  loadouts:
+  - QMJumpsuitCruiser
+  - QMJumpskirtCruiser
+  - QMJumpsuitVista
+  - QMJumpskirtVista
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: QuartermasterNeck
+  loadouts:
+  - QuartermasterScarf
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: QuartermasterOuterClothing
+  loadouts:
+  - QMFestivecoat
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: QuartermasterShoes
+  loadouts:
+  - SalvageBoots
+  - WorkBoots
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: CargoTechnicianHead
+  loadouts:
+  - CourierHat
+  - CargonianUshanka
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: CargoTechnicianJumpsuit
+  loadouts:
+  - CourierJumpsuit
+  - CourierJumpskirt
+  - SeniorCargoTechnicianJumpsuit
+  - SeniorCargoTechnicianJumpskirt
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: CargoTechnicianOuterClothing
+  loadouts:
+  - CourierWintercoat
+  - CargoTechnicianWindbreaker
+  - SeniorCargoWintercoat
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: CargoTechnicianShoes
+  loadouts:
+  - WorkBoots
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: SalvageSpecialistOuterClothing
+  loadouts:
+  - SeniorCargoWintercoat
+  - SalvageSpecialistWindbreaker
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: SalvageSpecialistShoes
+  loadouts:
+  - WorkBoots
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ChiefEngineerHead
+  loadouts:
+  - ChiefBeanie
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ChiefEngineerJumpsuit
+  loadouts:
+  - CEFormal
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: ChiefEngineerNeck
+  loadouts:
+  - CeScarf
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: ChiefEngineerOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: ChiefEngineerShoes
+  loadouts:
+  - WorkBoots
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: TechnicalAssistantJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: StationEngineerHead
+  loadouts:
+  - StationEngineerOrangeCap
+  - !Remove StationEngineerHardhatYellow
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: StationEngineerJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: StationEngineerOuterClothing
+  loadouts:
+  - StationEngineerWindbreaker
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: StationEngineerShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: AtmosphericTechnicianJumpsuit
+  loadouts:
+  - AtmosphericTechnicianTurtleneck
+  - AtmosphericTechnicianSeniorJumpsuit
+  - AtmosphericTechnicianSeniorJumpskirt
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: AtmosphericTechnicianOuterClothing
+  loadouts:
+  - AtmosphericTechnicianOuterVest
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: AtmosphericTechnicianShoes
+  loadouts:
+  - !Index:0 WorkBoots
+  - !Remove WhiteShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ResearchDirectorHead
+  loadouts:
+  - RDBeret
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: ResearchDirectorNeck
+  loadouts:
+  - RdScarf
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ResearchDirectorJumpsuit
+  loadouts:
+  - FormalScientistJumpsuit
+  - ScientistFormalJumpskirt
+  - ResearchDirectorRoboJumpsuit
+  - ResearchDirectorRoboJumpskirt
+  - ResearchDirectorFestiveJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: ResearchDirectorOuterClothing
+  loadouts:
+  - ResearchDirectorVisionary
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: ResearchDirectorShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ScientistHead
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: ScientistNeck
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ScientistJumpsuit
+  loadouts:
+  - FormalScientistJumpsuit
+  - ScientistFormalJumpskirt
+  - MachinistJumpsuit
+  - MachinistJumpskirt
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: ScientistOuterClothing
+  loadouts:
+  - MachinistLabCoat
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: ScientistShoes
+
+- type: loadoutGroup
+  parent: MoffWardrobeGloves
+  id: ScientistGloves
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ResearchAssistantJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: HeadofSecurityHead
+  loadouts:
+  - SecurityHelmet
+  - MilitaryHelmet
+  - HunterHat
+  - FestiveHat
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ]
+  id: HeadofSecurityJumpsuit
+  loadouts:
+  - HeadofSecurityWestern
+  - HeadofSecurityFestive
+  - HeadofSecuritySummer
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: HeadofSecurityNeck
+  loadouts:
+  - HOSScarf
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: HeadofSecurityOuterClothing
+  loadouts:
+  - HeadofSecurityCarapace
+  - HeadofSecurityWintercoatSmall
+  - HeadofSecuritySummerCoat
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: WardenHead
+  loadouts:
+  - SecurityHelmet
+  - MilitaryHelmet
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ]
+  id: WardenJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: WardenOuterClothing
+  loadouts:
+  - WardenWintercoatSmall
+  - ArmorVest
+  - ArmorVestSlim
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: SecurityHead
+  loadouts:
+  - MilitaryHelmet
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ]
+  id: SecurityJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: SecurityOuterClothing
+  loadouts:
+  - SecurityOfficerWintercoatArmored
+
+- type: loadoutGroup
+  parent: MoffWardrobeShoes
+  id: SecurityShoes
+  loadouts:
+  - JackHeels
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: DetectiveHead
+  loadouts:
+  - DetectiveFedoraSleuth
+  - SecurityBeret
+  - SecurityHat
+
+- type: loadoutGroup
+  parent: MoffWardrobeNeck
+  id: DetectiveNeck
+  loadouts:
+  - DetectiveHorrendousTie
+  - DetectiveBadge
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: DetectiveJumpsuit
+  loadouts:
+  - SleuthSuit
+  - SleuthSkirt
+  - InvestigatorJumpsuit
+  - InvestigatorJumpskirt
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: DetectiveOuterClothing
+  loadouts:
+  - DetectiveCoatSleuth
+
+- type: loadoutGroup
+  parent: [ MoffWardrobeSecurityJumpsuit, MoffWardrobeJumpsuit ]
+  id: SecurityCadetJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: ReporterJumpsuit
+  loadouts:
+  - ReporterJumpskirt
+  - JournalistJumpskirt
+  - MeteorologistJumpsuit
+  - MeteorologistJumpskirt
+  - NewsAnchorJumpsuit
+  - NewsAnchorJumpskirt
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: ReporterHead
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: ReporterOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: PsychologistJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeJumpsuit
+  id: TramDriverJumpsuit
+
+- type: loadoutGroup
+  parent: MoffWardrobeOuterClothing
+  id: TramDriverOuterClothing
+
+- type: loadoutGroup
+  parent: MoffWardrobeHead
+  id: TramDriverHat
+
+- type: loadoutGroup
+  parent: MoffWardrobeGloves
+  id: TramDriverGloves

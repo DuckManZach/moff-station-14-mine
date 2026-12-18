@@ -1,0 +1,4 @@
+- type: startingGear
+  id: ResearchAssistantGear
+  equipment:
+    shoes: !Remove

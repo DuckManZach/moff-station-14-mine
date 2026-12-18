@@ -1,0 +1,5 @@
+- type: startingGear
+  id: LibrarianGear
+  equipment:
+    shoes: !Remove
+    id: !Remove
