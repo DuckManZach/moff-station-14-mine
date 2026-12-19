@@ -225,136 +225,10 @@
             </ScrollContainer>
 
             <!-- 1: Appearance -->
-            <ScrollContainer HorizontalExpand="True"
-                             VerticalExpand="True"
-                             HScrollEnabled="False">
-
-                <BoxContainer Orientation="Vertical"
-                              HorizontalExpand="True"
-                              Margin="12"
-                              SeparationOverride="10">
-
-                    <PanelContainer StyleClasses="StarfallProfileCard"
-                                    HorizontalExpand="True">
-
-                        <BoxContainer Orientation="Vertical"
-                                      HorizontalExpand="True"
-                                      SeparationOverride="8">
-
-                            <PanelContainer StyleClasses="StarfallProfileHeader">
-
-                                <Label Text="Body"
-                                       StyleClasses="StarfallProfileTitle" />
-                            </PanelContainer>
-
-                            <!-- Species  -->
-                            <BoxContainer Orientation="Horizontal"
-                                          HorizontalExpand="True"
-                                          SeparationOverride="6">
-
-                                <Label Text="{Loc 'humanoid-profile-editor-species-label'}"
-                                       VAlign="Center"
-                                       MinWidth="150" />
-
-                                <OptionButton Name="AppearanceSpeciesButton"
-                                              MinWidth="220"
-                                              MaxWidth="320" />
-                            </BoxContainer>
-
-                            <!-- Sex -->
-                            <BoxContainer Orientation="Horizontal"
-                                          HorizontalExpand="True"
-                                          SeparationOverride="6">
-
-                                <Label Text="{Loc 'humanoid-profile-editor-sex-label'}"
-                                       VAlign="Center"
-                                       MinWidth="150" />
-
-                                <OptionButton Name="SexButton"
-                                              MinWidth="220" />
-
-                                <Control HorizontalExpand="True" />
-                            </BoxContainer>
-
-                            <!-- CD Height -->
-                            <BoxContainer Orientation="Horizontal"
-                                          HorizontalExpand="True"
-                                          SeparationOverride="6">
-
-                                <Label Text="{Loc 'humanoid-profile-editor-height-label'}"
-                                       VAlign="Center"
-                                       MinWidth="150" />
-
-                                <Slider Name="CDHeightSlider"
-                                        SetWidth="300"
-                                        MinValue="0.0"
-                                        MaxValue="1.0" />
-
-                                <LineEdit Name="CDHeight"
-                                          MinSize="60 0"
-                                          Text="1.0" />
-
-                                <Button Name="CDHeightReset"
-                                        Text="{Loc 'humanoid-profile-editor-reset-height-button'}" />
-
-                                <Control HorizontalExpand="True" />
-                            </BoxContainer>
-
-                            <controls:Separator StyleClasses="LowDivider" Margin="0 4" />
-
-                            <!-- Skin color -->
-                            <BoxContainer Orientation="Vertical"
-                                          HorizontalExpand="True"
-                                          SeparationOverride="4">
-
-                                <Label Text="{Loc 'humanoid-profile-editor-skin-color-label'}" />
-
-                                <Slider Name="Skin"
-                                        HorizontalExpand="True"
-                                        MinValue="0"
-                                        MaxValue="100"
-                                        Value="20" />
-
-                                <BoxContainer Name="RgbSkinColorContainer"
-                                              Visible="False"
-                                              Orientation="Vertical"
-                                              HorizontalExpand="True" />
-                            </BoxContainer>
-
-                            <!-- Eye color -->
-                            <BoxContainer Orientation="Vertical"
-                                          HorizontalExpand="True"
-                                          SeparationOverride="4">
-
-                                <Label Text="{Loc 'humanoid-profile-editor-eyes-label'}" />
-
-                                <humanoid:EyeColorPicker Name="EyeColorPicker"
-                                                         HorizontalExpand="True" />
-                            </BoxContainer>
-                        </BoxContainer>
-                    </PanelContainer>
-
-                    <!-- Markings -->
-                    <PanelContainer StyleClasses="StarfallProfileCard"
-                                    HorizontalExpand="True">
-
-                        <BoxContainer Orientation="Vertical"
-                                      HorizontalExpand="True"
-                                      SeparationOverride="7">
-
-                            <PanelContainer StyleClasses="StarfallProfileHeader">
-
-                                <Label Text="Markings"
-                                       StyleClasses="StarfallProfileTitle" />
-                            </PanelContainer>
-
-                            <humanoid:MarkingPicker Name="Markings"
-                                                    HorizontalExpand="True"
-                                                    MinHeight="600" />
-                        </BoxContainer>
-                    </PanelContainer>
-                </BoxContainer>
-            </ScrollContainer>
+            <humanoid:MarkingPicker Name="Markings"
+                                    HorizontalExpand="True"
+                                    VerticalExpand="True"
+                                    Margin="12" />
 
             <!-- 2: Loadout -->
             <starfallLoadouts:StarfallLoadoutEditor
@@ -374,6 +248,99 @@
             <!-- 5: Traits -->
             <dvTraitUi:TraitsTab Name="Traits"/>
         </TabContainer>
+
+        <!-- Appearance nav pages, moved into the nav by HumanoidProfileEditor.AppearanceNav.Moff.cs -->
+        <Control Visible="False">
+            <ScrollContainer Name="BodyPage"
+                             HScrollEnabled="False">
+
+                <BoxContainer Orientation="Vertical"
+                              HorizontalExpand="True"
+                              SeparationOverride="8">
+
+                    <!-- Species  -->
+                    <BoxContainer Orientation="Horizontal"
+                                  HorizontalExpand="True"
+                                  SeparationOverride="6">
+
+                        <Label Text="{Loc 'humanoid-profile-editor-species-label'}"
+                               VAlign="Center"
+                               MinWidth="150" />
+
+                        <OptionButton Name="AppearanceSpeciesButton"
+                                      MinWidth="220"
+                                      MaxWidth="320" />
+                    </BoxContainer>
+
+                    <!-- Sex -->
+                    <BoxContainer Orientation="Horizontal"
+                                  HorizontalExpand="True"
+                                  SeparationOverride="6">
+
+                        <Label Text="{Loc 'humanoid-profile-editor-sex-label'}"
+                               VAlign="Center"
+                               MinWidth="150" />
+
+                        <OptionButton Name="SexButton"
+                                      MinWidth="220" />
+
+                        <Control HorizontalExpand="True" />
+                    </BoxContainer>
+
+                    <!-- CD Height -->
+                    <BoxContainer Orientation="Horizontal"
+                                  HorizontalExpand="True"
+                                  SeparationOverride="6">
+
+                        <Label Text="{Loc 'humanoid-profile-editor-height-label'}"
+                               VAlign="Center"
+                               MinWidth="150" />
+
+                        <Slider Name="CDHeightSlider"
+                                SetWidth="300"
+                                MinValue="0.0"
+                                MaxValue="1.0" />
+
+                        <LineEdit Name="CDHeight"
+                                  MinSize="60 0"
+                                  Text="1.0" />
+
+                        <Button Name="CDHeightReset"
+                                Text="{Loc 'humanoid-profile-editor-reset-height-button'}" />
+
+                        <Control HorizontalExpand="True" />
+                    </BoxContainer>
+
+                    <controls:Separator StyleClasses="LowDivider" Margin="0 4" />
+
+                    <!-- Skin color -->
+                    <BoxContainer Orientation="Vertical"
+                                  HorizontalExpand="True"
+                                  SeparationOverride="4">
+
+                        <Label Text="{Loc 'humanoid-profile-editor-skin-color-label'}" />
+
+                        <Slider Name="Skin"
+                                HorizontalExpand="True"
+                                MinValue="0"
+                                MaxValue="100"
+                                Value="20" />
+
+                        <BoxContainer Name="RgbSkinColorContainer"
+                                      Visible="False"
+                                      Orientation="Vertical"
+                                      HorizontalExpand="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </ScrollContainer>
+
+            <BoxContainer Name="EyeColorPage"
+                          Orientation="Vertical">
+
+                <humanoid:EyeColorPicker Name="EyeColorPicker"
+                                         HorizontalExpand="True" />
+            </BoxContainer>
+        </Control>
     </BoxContainer>
 
     <!-- Character preview -->

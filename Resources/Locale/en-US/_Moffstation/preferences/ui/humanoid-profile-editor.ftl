@@ -21,3 +21,14 @@ gender-display = ({$gender ->
 })
 
 moff-marking-card-remove = Remove
+
+moff-appearance-category-body = Body
+moff-appearance-category-hair = Hair
+moff-appearance-category-head = Head
+moff-appearance-category-eyes = Eyes
+moff-appearance-category-torso = Torso
+moff-appearance-category-underwear = Underwear
+moff-appearance-category-arms = Arms
+moff-appearance-category-legs = Legs
+moff-appearance-page-body = Body
+moff-appearance-page-eye-color = Eye Color

@@ -1,0 +1,44 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    Orientation="Horizontal"
+    HorizontalExpand="True"
+    VerticalExpand="True"
+    SeparationOverride="8">
+
+    <!-- Categories, with the open one's pages indented below it -->
+    <PanelContainer StyleClasses="StarfallProfileCard"
+                    MinWidth="180"
+                    VerticalExpand="True">
+
+        <ScrollContainer VerticalExpand="True"
+                         HScrollEnabled="False">
+
+            <BoxContainer Name="CategoryList"
+                          Orientation="Vertical"
+                          HorizontalExpand="True"
+                          SeparationOverride="4" />
+        </ScrollContainer>
+    </PanelContainer>
+
+    <!-- Selected page -->
+    <PanelContainer StyleClasses="StarfallProfileCard"
+                    HorizontalExpand="True"
+                    VerticalExpand="True">
+
+        <BoxContainer Orientation="Vertical"
+                      HorizontalExpand="True"
+                      VerticalExpand="True"
+                      SeparationOverride="6">
+
+            <PanelContainer StyleClasses="StarfallProfileHeader">
+                <Label Name="PageTitle"
+                       StyleClasses="StarfallProfileTitle" />
+            </PanelContainer>
+
+            <BoxContainer Name="PageHost"
+                          Orientation="Vertical"
+                          HorizontalExpand="True"
+                          VerticalExpand="True" />
+        </BoxContainer>
+    </PanelContainer>
+</BoxContainer>

@@ -24,6 +24,8 @@ public sealed partial class MarkingPicker : Control
 
         _markingsModel.OrganDataChanged += UpdateMarkings;
         _markingsModel.EnforcementsChanged += UpdateMarkings;
+        if (IsInsideTree) // Moff - Appearance nav
+            _markingsModel.OrganProfileDataChanged += OnMoffOrganProfileDataChanged; // Moff - Appearance nav
     }
 
     protected override void EnteredTree()
@@ -32,6 +34,7 @@ public sealed partial class MarkingPicker : Control
 
         _markingsModel?.OrganDataChanged += UpdateMarkings;
         _markingsModel?.EnforcementsChanged += UpdateMarkings;
+        _markingsModel?.OrganProfileDataChanged += OnMoffOrganProfileDataChanged; // Moff - Appearance nav
     }
 
     protected override void ExitedTree()
@@ -40,29 +43,11 @@ public sealed partial class MarkingPicker : Control
 
         _markingsModel?.OrganDataChanged -= UpdateMarkings;
         _markingsModel?.EnforcementsChanged -= UpdateMarkings;
+        _markingsModel?.OrganProfileDataChanged -= OnMoffOrganProfileDataChanged; // Moff - Appearance nav
     }
 
     private void UpdateMarkings()
     {
-        if (_markingsModel is null)
-            return;
-
-        OrganTabs.RemoveAllChildren();
-
-        var i = 0;
-        foreach (var (organ, organData) in _markingsModel.OrganData)
-        {
-            var control = new OrganMarkingPicker(_markingsModel, organ, organData.Layers, organData.Group);
-            if (control.Empty)
-                continue;
-
-            OrganTabs.AddChild(control);
-            OrganTabs.SetTabTitle(i, Loc.GetString($"markings-organ-{organ.Id}"));
-            i++;
-        }
-
-        if (i > 0)
-            OrganTabs.CurrentTab = 0;
-        OrganTabs.TabsVisible = i > 1;
+        UpdateMoffNav(); // Moff - Appearance nav
     }
 }

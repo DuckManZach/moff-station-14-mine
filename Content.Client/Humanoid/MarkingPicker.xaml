@@ -1,3 +1,3 @@
-<Control xmlns="https://spacestation14.io">
-    <TabContainer Name="OrganTabs" />
+<Control xmlns="https://spacestation14.io" xmlns:moffHumanoid="clr-namespace:Content.Client._Moffstation.Humanoid"> <!-- Moff - Appearance nav -->
+    <moffHumanoid:MoffAppearanceNav Name="Nav" /> <!-- Moff - Appearance nav -->
 </Control>

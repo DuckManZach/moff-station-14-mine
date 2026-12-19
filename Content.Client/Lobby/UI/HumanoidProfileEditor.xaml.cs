@@ -125,6 +125,7 @@ namespace Content.Client.Lobby.UI
             _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText);
 
             Markings.SetModel(_markingsModel);
+            InitializeAppearanceNav(); // Moff - Appearance nav
 
             ImportButton.OnPressed += args =>
             {
