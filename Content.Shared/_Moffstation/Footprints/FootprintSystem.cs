@@ -2,9 +2,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared._Moffstation.Fluids;
-using Content.Shared.Decals;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
+using Content.Shared.Fluids.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
@@ -25,19 +25,17 @@ public sealed partial class FootprintSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedDecalSystem _decals = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPuddleSystem _puddle = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private StandingStateSystem _standing = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
 
+    [Dependency] private EntityQuery<FootprintComponent> _footprintQuery;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery;
     [Dependency] private EntityQuery<NoFootprintsComponent> _noFootprintsQuery;
-
-    private const string FootprintDecalTag = "footprint";
 
     /// A move longer than this many strides is a teleport, not a step.
     private const float MaxStridesPerMove = 4f;
@@ -78,11 +76,23 @@ public sealed partial class FootprintSystem : EntitySystem
         var isStanding = !_standing.IsDown(ent.Owner);
         if (enteredTile && _puddle.GetTilePuddle(newCoords).FirstOrNull() is { } puddle)
         {
-            if (_solutionContainer.ResolveSolution(puddle.Owner, puddle.Comp.SolutionName, ref puddle.Comp.Solution, out var solution))
+            // Water and other absorbents never color a print; a puddle of only those leaves the feet as they were.
+            if (_solutionContainer.ResolveSolution(puddle.Owner,
+                    puddle.Comp.SolutionName,
+                    ref puddle.Comp.Solution,
+                    out var solution) &&
+                _puddle.GetAbsorbentReagents(solution) is var absorbents &&
+                solution.GetTotalPrototypeQuantity(absorbents) < solution.Volume)
             {
-                ent.Comp.PrintColor = solution.GetColor(ProtoMan);
-                ent.Comp.PrintsLeft = isStanding ? ent.Comp.MaxFootprints : ent.Comp.MaxBodyprints;
-                ent.Comp.PrintsFromPuddle = ent.Comp.PrintsLeft;
+                var refill = isStanding ? ent.Comp.MaxFootprints : ent.Comp.MaxBodyprints;
+
+                // Prints still on the feet keep their share of the color.
+                var oldShare = (float) ent.Comp.PrintsLeft / (ent.Comp.PrintsLeft + refill);
+                ent.Comp.PrintColor = Color.InterpolateBetween(solution.GetColorWithout(ProtoMan, absorbents),
+                    ent.Comp.PrintColor,
+                    oldShare);
+                ent.Comp.PrintsLeft = refill;
+                ent.Comp.PrintsFromPuddle = refill;
                 ent.Comp.LastPrintPosition = newCoords;
                 Dirty(ent);
             }
@@ -124,16 +134,24 @@ public sealed partial class FootprintSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnPuddleMapInit(Entity<PuddleComponent> ent, ref MapInitEvent args)
+    {
+        // A puddle covers the footprints under it.
+        var xform = Transform(ent);
+        if (xform.GridUid is not { } gridUid || !_gridQuery.TryComp(gridUid, out var grid))
+            return;
+
+        if (GetTileFootprint((gridUid, grid), _map.CoordinatesToTile(gridUid, grid, xform.Coordinates)) is { } print)
+            QueueDel(print);
+    }
+
+    [SubscribeLocalEvent]
     private void OnAbsorbentFloorInteract(Entity<AbsorbentComponent> ent, ref AbsorbentFloorInteractEvent args)
     {
         if (TryComp<UseDelayComponent>(ent, out var useDelay) && _useDelay.IsDelayed((ent.Owner, useDelay)))
             return;
 
-        if (_transform.GetGrid(args.ClickLocation) is not { } gridUid)
-            return;
-
-        var position = _transform.WithEntityId(args.ClickLocation, gridUid).Position;
-        var prints = _decals.GetDecalsInRange(gridUid, position, ent.Comp.FootprintCleaningRange, IsFootprint);
+        var prints = _lookup.GetEntitiesInRange<FootprintComponent>(args.ClickLocation, ent.Comp.FootprintCleaningRange);
         if (prints.Count == 0)
             return;
 
@@ -147,14 +165,9 @@ public sealed partial class FootprintSystem : EntitySystem
             return;
         }
 
-        var cleaned = 0;
-        foreach (var (index, _) in prints)
+        foreach (var print in prints.Take(ent.Comp.MaxCleanedFootprints))
         {
-            if (cleaned >= ent.Comp.MaxCleanedFootprints)
-                break;
-
-            _decals.RemoveDecal(gridUid, index);
-            cleaned++;
+            QueueDel(print);
         }
 
         _audio.PlayPredicted(ent.Comp.PickupSound, args.User, args.User);
@@ -172,42 +185,33 @@ public sealed partial class FootprintSystem : EntitySystem
         var alpha = Math.Clamp((float) ent.Comp.PrintsLeft / ent.Comp.PrintsFromPuddle, 0f, 1f);
         ent.Comp.PrintsLeft--;
 
-        // Decals sit at their bottom-left corner, so this tile's prints lie within half a tile of its origin.
-        var tile = (Vector2) _map.CoordinatesToTile(grid, grid, coords) * grid.Comp.TileSize;
-        var tileBounds = new Box2(tile - new Vector2(0.5f), tile + new Vector2(0.5f));
+        var tile = _map.CoordinatesToTile(grid, grid, coords);
+        var tileCenter = _map.GridTileToLocal(grid, grid, tile);
+        if (GetTileFootprint(grid, tile) is not { } print)
+        {
+            var uid = PredictedSpawnAtPosition(ent.Comp.FootprintPrototype, tileCenter);
+            print = (uid, Comp<FootprintComponent>(uid));
+        }
+
+        if (print.Comp.Prints.Count >= print.Comp.MaxPrints)
+            print.Comp.Prints.RemoveAt(0);
+
         var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(ent));
-        var printsOnTile = new List<DecalIndex>();
-        foreach (var (index, decal) in _decals.GetDecalsIntersecting(grid, tileBounds))
-        {
-            if (IsFootprint(decal))
-                printsOnTile.Add(index);
-        }
-
-        // Decals carry no age, so a full tile replaces a random print. Sorted so client and server pick the same one.
-        if (printsOnTile.Count >= ent.Comp.MaxPrintsPerTile)
-        {
-            printsOnTile.Sort(CompareDecalIndex);
-            _decals.RemoveDecal(grid, printsOnTile[random.Next(printsOnTile.Count)]);
-        }
-
-        var decalId = isStanding ? ent.Comp.FootDecal : random.Pick(ent.Comp.DragDecals);
-        var decalPos = coords.Position - new Vector2(0.5f);
+        var state = isStanding ? ent.Comp.FootState : random.Pick(ent.Comp.DragStates);
         var color = ent.Comp.PrintColor.WithAlpha(alpha);
-        _decals.TryAddDecal(new Decal(decalPos, decalId.Id, color, rotation, 0, true), coords, out _);
+        print.Comp.Prints.Add(new FootprintData(coords.Position - tileCenter.Position, rotation, color, state));
+        Dirty(print);
     }
 
-    private static int CompareDecalIndex(DecalIndex a, DecalIndex b)
+    private Entity<FootprintComponent>? GetTileFootprint(Entity<MapGridComponent> grid, Vector2i tile)
     {
-        var x = a.Chunk.X.CompareTo(b.Chunk.X);
-        if (x != 0)
-            return x;
+        var anchored = _map.GetAnchoredEntities(grid, tile);
+        while (anchored.MoveNext(out var uid))
+        {
+            if (_footprintQuery.TryComp(uid, out var footprint))
+                return (uid.Value, footprint);
+        }
 
-        var y = a.Chunk.Y.CompareTo(b.Chunk.Y);
-        return y != 0 ? y : a.Id.CompareTo(b.Id);
-    }
-
-    private bool IsFootprint(Decal decal)
-    {
-        return ProtoMan.TryIndex<DecalPrototype>(decal.Id, out var proto) && proto.Tags.Contains(FootprintDecalTag);
+        return null;
     }
 }

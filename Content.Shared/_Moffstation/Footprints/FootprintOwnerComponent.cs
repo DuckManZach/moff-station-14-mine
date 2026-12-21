@@ -1,5 +1,4 @@
-﻿using Content.Shared.Decals;
-using Robust.Shared.GameStates;
+﻿using Robust.Shared.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -16,21 +15,23 @@ public sealed partial class FootprintOwnerComponent : Component
     [DataField]
     public int MaxBodyprints = 6;
 
-    /// Stepping on a tile holding this many footprint decals replaces one of them.
+    /// Spawned on a tile to hold its prints.
     [DataField]
-    public int MaxPrintsPerTile = 4;
+    public EntProtoId<FootprintComponent> FootprintPrototype = "Footprint";
 
+    /// Sprite state of a footprint, in the footprint entity's RSI.
     [DataField]
-    public ProtoId<DecalPrototype> FootDecal = "FootprintFoot";
+    public string FootState = "foot";
 
+    /// Sprite states a dragged body picks from at random.
     [DataField]
-    public List<ProtoId<DecalPrototype>> DragDecals = new()
+    public List<string> DragStates = new()
     {
-        "FootprintDragging1",
-        "FootprintDragging2",
-        "FootprintDragging3",
-        "FootprintDragging4",
-        "FootprintDragging5",
+        "dragging-1",
+        "dragging-2",
+        "dragging-3",
+        "dragging-4",
+        "dragging-5",
     };
 
     [DataField, AutoNetworkedField]

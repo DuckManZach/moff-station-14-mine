@@ -1,0 +1,14 @@
+- type: entity
+  id: Footprint
+  categories: [ HideSpawnMenu ]
+  name: footprint
+  description: Huh? Whose footprints are these?
+  save: false
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    drawdepth: FloorObjects
+  - type: Footprint
