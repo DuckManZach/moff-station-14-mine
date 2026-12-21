@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Shared._Funkystation.Footprints;
+using Content.Shared._Moffstation.Fluids;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -62,6 +62,14 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
             foreach (var puddle in puddles)
             {
                 Mop(ent, args.User, puddle.Owner);
+                args.Handled = true;
+                return;
+            }
+
+            var floorEv = new AbsorbentFloorInteractEvent(args.User, args.ClickLocation);
+            RaiseLocalEvent(ent, ref floorEv);
+            if (floorEv.Handled)
+            {
                 args.Handled = true;
                 return;
             }
@@ -381,18 +389,6 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         localPos = userXform.LocalRotation.RotateVec(localPos);
 
         _melee.DoLunge(user, absorbEnt, Angle.Zero, localPos, null);
-
-        // Funky start - Footprints
-        var ev = new FootprintCleanEvent();
-        RaiseLocalEvent(target, ref ev);
-        // Funky end
-
-        // Moff start - Footprint cleaning sounds
-        if (ev.Handled)
-        {
-            _audio.PlayPredicted(absorber.PickupSound, user, user);
-        }
-        // Moff end
 
         return true;
     }
