@@ -33,10 +33,12 @@ public sealed partial class StowDelaySystem : EntitySystem
 
     private const SlotFlags MovementBreakSlots = SlotFlags.OUTERCLOTHING
                                                        | SlotFlags.INNERCLOTHING
-                                                       | SlotFlags.HEAD
                                                        | SlotFlags.FEET
                                                        | SlotFlags.BACK
                                                        | SlotFlags.BELT;
+
+    // Slots that show the interaction particle when taking an item out, instead of when putting it in
+    private const SlotFlags InverseParticleSlots = SlotFlags.SUITSTORAGE | SlotFlags.POCKET;
 
     // If a stow's doafter duration (with modifiers) is less than or equal to this time it will instead be instant
     private static readonly TimeSpan InstantThreshold = TimeSpan.FromSeconds(0.1);
@@ -200,7 +202,8 @@ public sealed partial class StowDelaySystem : EntitySystem
             delay += GetSlotDelay((occupant.Value, occupantComp), slotDefinition, unequip: true);
         }
 
-        return TryStartDoAfter(user, delay, new StowEquipDoAfterEvent(slot), item, target, item, BreakOnMove(item, slotDefinition), interactionParticles: true);
+        var displayParticles = (slotDefinition.SlotFlags & InverseParticleSlots) == 0;
+        return TryStartDoAfter(user, delay, new StowEquipDoAfterEvent(slot), item, target, item, BreakOnMove(item, slotDefinition), interactionParticles: displayParticles);
     }
 
     public bool TryStartUnequipDelay(EntityUid user, EntityUid target, string slot)
@@ -212,8 +215,7 @@ public sealed partial class StowDelaySystem : EntitySystem
             return false;
 
         var delay = GetSlotDelay((item.Value, itemComp), slotDefinition, unequip: true);
-        // Only on the suitstorage should it pop up, since you can put weapons and stuff on it
-        var displayParticles = (slotDefinition.SlotFlags & SlotFlags.SUITSTORAGE) != 0;
+        var displayParticles = (slotDefinition.SlotFlags & InverseParticleSlots) != 0;
         return TryStartDoAfter(user, delay, new UnstowEquipDoAfterEvent(slot), item.Value, target, item.Value, BreakOnMove(item.Value, slotDefinition), interactionParticles: displayParticles);
     }
 

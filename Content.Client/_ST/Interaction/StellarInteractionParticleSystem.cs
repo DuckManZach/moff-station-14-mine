@@ -31,13 +31,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
 
     private static readonly Vector2 InHandOffset = new(0, 0.85f); // Moff - Stow delay
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeAllEvent<StellarInteractionParticleEvent>(OnInteractionParticle);
-    }
-
+    [EventSubscription]
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
     {
         var performer = GetEntity(ev.Performer);
@@ -75,7 +69,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
 
         var performerTargetDelta = inHand ? InHandOffset : targetXform.LocalPosition - performerXform.LocalPosition;
         // Moff end
-        var particle = Spawn(InteractionParticleId, performerXform.Coordinates);
+        var particle = SpawnAtPosition(InteractionParticleId, performerXform.Coordinates);
 
         // Moff Start - Stow delay
         if (inHand)
@@ -88,6 +82,7 @@ public sealed partial class StellarInteractionParticleSystem : EntitySystem
         if (used is { } usedEntity && Exists(usedEntity) && TryComp<SpriteComponent>(usedEntity, out var usedSprite))
         {
             _sprite.CopySprite((usedEntity, usedSprite), particle);
+            _sprite.SetVisible(particle, true); // Moff
             // ES START
             _sprite.SetDrawDepth(particle, (int) Shared.DrawDepth.DrawDepth.Effects);
             // ES END
