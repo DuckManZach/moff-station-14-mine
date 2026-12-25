@@ -1,0 +1,477 @@
+- type: roomType
+  id: Command
+  beacons:
+  - DefaultStationBeaconCommand
+  access:
+  - Command
+
+- type: roomType
+  id: Bridge
+  beacons:
+  - DefaultStationBeaconBridge
+
+- type: roomType
+  id: Vault
+  beacons:
+  - DefaultStationBeaconVault
+
+- type: roomType
+  id: Gateway
+  beacons:
+  - DefaultStationBeaconGateway
+
+- type: roomType
+  id: CaptainsQuarters
+  beacons:
+  - DefaultStationBeaconCaptainsQuarters
+  access:
+  - Captain
+
+- type: roomType
+  id: HOPOffice
+  beacons:
+  - DefaultStationBeaconHOPOffice
+  access:
+  - HeadOfPersonnel
+
+- type: roomType
+  id: Security
+  beacons:
+  - DefaultStationBeaconSecurity
+  access:
+  - Security
+
+- type: roomType
+  id: Brig
+  beacons:
+  - DefaultStationBeaconBrig
+  access:
+  - Brig
+
+- type: roomType
+  id: BrigMed
+  beacons:
+  - DefaultStationBeaconBrigMed
+
+- type: roomType
+  id: WardensOffice
+  beacons:
+  - DefaultStationBeaconWardensOffice
+
+- type: roomType
+  id: HOSRoom
+  beacons:
+  - DefaultStationBeaconHOSRoom
+  access:
+  - HeadOfSecurity
+
+- type: roomType
+  id: Armory
+  beacons:
+  - DefaultStationBeaconArmory
+  access:
+  - Armory
+
+- type: roomType
+  id: PermaBrig
+  beacons:
+  - DefaultStationBeaconPermaBrig
+  access:
+  - GenpopEnter
+  - GenpopLeave
+
+- type: roomType
+  id: DetectiveRoom
+  beacons:
+  - DefaultStationBeaconDetectiveRoom
+  access:
+  - Detective
+
+- type: roomType
+  id: Courtroom
+  beacons:
+  - DefaultStationBeaconCourtroom
+
+- type: roomType
+  id: LawOffice
+  beacons:
+  - DefaultStationBeaconLawOffice
+  access:
+  - Lawyer
+
+- type: roomType
+  id: SecurityCheckpoint
+  beacons:
+  - DefaultStationBeaconSecurityCheckpoint
+
+- type: roomType
+  id: Medical
+  beacons:
+  - DefaultStationBeaconMedical
+  access:
+  - Medical
+  - Paramedic
+
+- type: roomType
+  id: Medbay
+  beacons:
+  - DefaultStationBeaconMedbay
+
+- type: roomType
+  id: Chemistry
+  beacons:
+  - DefaultStationBeaconChemistry
+  access:
+  - Chemistry
+
+- type: roomType
+  id: Cryonics
+  beacons:
+  - DefaultStationBeaconCryonics
+
+- type: roomType
+  id: CMORoom
+  beacons:
+  - DefaultStationBeaconCMORoom
+  access:
+  - ChiefMedicalOfficer
+
+- type: roomType
+  id: Morgue
+  beacons:
+  - DefaultStationBeaconMorgue
+
+- type: roomType
+  id: Surgery
+  beacons:
+  - DefaultStationBeaconSurgery
+
+- type: roomType
+  id: Psychology
+  beacons:
+  - DefaultStationBeaconPsychology
+
+- type: roomType
+  id: Clinic
+  beacons:
+  - DefaultStationBeaconClinic
+
+- type: roomType
+  id: Science
+  beacons:
+  - DefaultStationBeaconScience
+  access:
+  - Research
+
+- type: roomType
+  id: RND
+  beacons:
+  - DefaultStationBeaconRND
+
+- type: roomType
+  id: ServerRoom
+  beacons:
+  - DefaultStationBeaconServerRoom
+
+- type: roomType
+  id: RDRoom
+  beacons:
+  - DefaultStationBeaconRDRoom
+  access:
+  - ResearchDirector
+
+- type: roomType
+  id: Robotics
+  beacons:
+  - DefaultStationBeaconRobotics
+
+- type: roomType
+  id: ArtifactLab
+  beacons:
+  - DefaultStationBeaconArtifactLab
+
+- type: roomType
+  id: AnomalyGenerator
+  beacons:
+  - DefaultStationBeaconAnomalyGenerator
+
+- type: roomType
+  id: Supply
+  beacons:
+  - DefaultStationBeaconSupply
+  access:
+  - Cargo
+
+- type: roomType
+  id: CargoReception
+  beacons:
+  - DefaultStationBeaconCargoReception
+
+- type: roomType
+  id: CargoBay
+  beacons:
+  - DefaultStationBeaconCargoBay
+
+- type: roomType
+  id: QMRoom
+  beacons:
+  - DefaultStationBeaconQMRoom
+  access:
+  - Quartermaster
+
+- type: roomType
+  id: Salvage
+  beacons:
+  - DefaultStationBeaconSalvage
+  access:
+  - Salvage
+
+- type: roomType
+  id: Engineering
+  beacons:
+  - DefaultStationBeaconEngineering
+  access:
+  - Engineering
+
+- type: roomType
+  id: CERoom
+  beacons:
+  - DefaultStationBeaconCERoom
+  access:
+  - ChiefEngineer
+
+- type: roomType
+  id: AME
+  beacons:
+  - DefaultStationBeaconAME
+
+- type: roomType
+  id: Solars
+  beacons:
+  - DefaultStationBeaconSolars
+  - DefaultStationBeaconSolarsN
+  - DefaultStationBeaconSolarsNE
+  - DefaultStationBeaconSolarsE
+  - DefaultStationBeaconSolarsSE
+  - DefaultStationBeaconSolarsS
+  - DefaultStationBeaconSolarsSW
+  - DefaultStationBeaconSolarsW
+  - DefaultStationBeaconSolarsNW
+
+- type: roomType
+  id: GravGen
+  beacons:
+  - DefaultStationBeaconGravGen
+
+- type: roomType
+  id: Anchor
+  beacons:
+  - DefaultStationBeaconAnchor
+
+- type: roomType
+  id: Singularity
+  beacons:
+  - DefaultStationBeaconSingularity
+
+- type: roomType
+  id: PowerBank
+  beacons:
+  - DefaultStationBeaconPowerBank
+
+- type: roomType
+  id: Telecoms
+  beacons:
+  - DefaultStationBeaconTelecoms
+
+- type: roomType
+  id: Atmospherics
+  beacons:
+  - DefaultStationBeaconAtmospherics
+  access:
+  - Atmospherics
+
+- type: roomType
+  id: TEG
+  beacons:
+  - DefaultStationBeaconTEG
+
+- type: roomType
+  id: TechVault
+  beacons:
+  - DefaultStationBeaconTechVault
+
+- type: roomType
+  id: Service
+  beacons:
+  - DefaultStationBeaconService
+  access:
+  - Service
+
+- type: roomType
+  id: Kitchen
+  beacons:
+  - DefaultStationBeaconKitchen
+  access:
+  - Kitchen
+
+- type: roomType
+  id: Bar
+  beacons:
+  - DefaultStationBeaconBar
+  access:
+  - Bar
+
+- type: roomType
+  id: Botany
+  beacons:
+  - DefaultStationBeaconBotany
+  access:
+  - Hydroponics
+
+- type: roomType
+  id: JanitorsCloset
+  beacons:
+  - DefaultStationBeaconJanitorsCloset
+  access:
+  - Janitor
+
+- type: roomType
+  id: AI
+  beacons:
+  - DefaultStationBeaconAI
+
+- type: roomType
+  id: AISatellite
+  beacons:
+  - DefaultStationBeaconAISatellite
+
+- type: roomType
+  id: AICore
+  beacons:
+  - DefaultStationBeaconAICore
+
+- type: roomType
+  id: AIUpload
+  beacons:
+  - DefaultStationBeaconAIUpload
+
+- type: roomType
+  id: AIPower
+  beacons:
+  - DefaultStationBeaconAIPower
+
+- type: roomType
+  id: Arrivals
+  beacons:
+  - DefaultStationBeaconArrivals
+
+- type: roomType
+  id: Evac
+  beacons:
+  - DefaultStationBeaconEvac
+
+- type: roomType
+  id: DockingArm
+  beacons:
+  - DefaultStationBeaconDockingArm
+
+- type: roomType
+  id: EVAStorage
+  beacons:
+  - DefaultStationBeaconEVAStorage
+
+- type: roomType
+  id: Chapel
+  beacons:
+  - DefaultStationBeaconChapel
+  access:
+  - Chapel
+
+- type: roomType
+  id: Library
+  beacons:
+  - DefaultStationBeaconLibrary
+
+- type: roomType
+  id: Reporter
+  beacons:
+  - DefaultStationBeaconReporter
+
+- type: roomType
+  id: Theater
+  beacons:
+  - DefaultStationBeaconTheater
+  access:
+  - Theatre
+
+- type: roomType
+  id: Dorms
+  beacons:
+  - DefaultStationBeaconDorms
+
+- type: roomType
+  id: ToolRoom
+  beacons:
+  - DefaultStationBeaconToolRoom
+
+- type: roomType
+  id: Disposals
+  beacons:
+  - DefaultStationBeaconDisposals
+
+- type: roomType
+  id: Cryosleep
+  beacons:
+  - DefaultStationBeaconCryosleep
+
+- type: roomType
+  id: EscapePod
+  beacons:
+  - DefaultStationBeaconEscapePod
+  - DefaultStationBeaconEscapePodN
+  - DefaultStationBeaconEscapePodNE
+  - DefaultStationBeaconEscapePodE
+  - DefaultStationBeaconEscapePodSE
+  - DefaultStationBeaconEscapePodS
+  - DefaultStationBeaconEscapePodSW
+  - DefaultStationBeaconEscapePodW
+  - DefaultStationBeaconEscapePodNW
+
+- type: roomType
+  id: Vox
+  beacons:
+  - DefaultStationBeaconVox
+
+- type: roomType
+  id: CentComm
+  beacons:
+  - DefaultStationBeaconCentComm
+  access:
+  - CentralCommand
+
+- type: roomType
+  id: CentCommAfterhours
+  beacons:
+  - DefaultStationBeaconCentCommAfterhours
+
+- type: roomType
+  id: CentCommThunderdome
+  beacons:
+  - DefaultStationBeaconCentCommThunderdome
+
+- type: roomType
+  id: CentCommERT
+  beacons:
+  - DefaultStationBeaconCentCommERT
+
+- type: roomType
+  id: PirateCove
+  beacons:
+  - DefaultStationBeaconPirateCove
+  access:
+  - Pirate
+
+- type: roomType
+  id: Laundromat
+  beacons:
+  - DefaultStationBeaconLaundromat
