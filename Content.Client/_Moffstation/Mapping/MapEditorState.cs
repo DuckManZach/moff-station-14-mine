@@ -5,6 +5,7 @@ using Content.Client.Construction;
 using Content.Client.ContextMenu.UI;
 using Content.Client.Decals;
 using Content.Client.Gameplay;
+using Content.Client._ES.Mapping;
 using Content.Client.Mapping;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Gameplay;
@@ -121,6 +122,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         _map = _entityManager.System<MapSystem>();
         _placement = _entityManager.System<PlacementSystem>();
         _turf = _entityManager.System<TurfSystem>();
+        _selection = _entityManager.System<ESSelectionSystem>();
+        _inputSystem = _entityManager.System<InputSystem>();
 
         UserInterfaceManager.LoadScreen<MapEditorScreen>();
         _loadController.LoadScreen();
@@ -134,6 +137,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         context.AddFunction(ContentKeyFunctions.SaveMap);
         context.AddFunction(ContentKeyFunctions.MappingEnablePick);
         context.AddFunction(ContentKeyFunctions.MappingEnableDelete);
+        context.AddFunction(ContentKeyFunctions.MappingSelect);
+        context.AddFunction(ContentKeyFunctions.MappingPlaceSelection);
         context.AddFunction(ContentKeyFunctions.MappingPick);
         context.AddFunction(ContentKeyFunctions.MappingRemoveDecal);
         context.AddFunction(ContentKeyFunctions.MappingOpenContextMenu);
@@ -162,6 +167,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
             .Bind(ContentKeyFunctions.SaveMap, new PointerInputCmdHandler(HandleSaveMap, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingEnablePick, new PointerStateInputCmdHandler(HandleEnablePick, HandleDisablePick, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingEnableDelete, new PointerInputCmdHandler(HandleToggleDelete, outsidePrediction: true))
+            .Bind(ContentKeyFunctions.MappingSelect, new PointerInputCmdHandler(HandleToggleSelect, outsidePrediction: true))
+            .Bind(ContentKeyFunctions.MappingPlaceSelection, new PointerInputCmdHandler(HandlePlaceSelection, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingPick, new PointerInputCmdHandler(HandlePick, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingRemoveDecal, new PointerInputCmdHandler(HandleEraseDecal, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingOpenContextMenu, new PointerInputCmdHandler(HandleOpenContextMenu, outsidePrediction: true))
@@ -175,6 +182,9 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         _input.SetInputCommand(ContentKeyFunctions.OpenTileSpawnWindow, InputCmdHandler.FromDelegate(_ => Screen.ShowList(Screen.Tiles)));
         _input.SetInputCommand(ContentKeyFunctions.OpenDecalSpawnWindow, InputCmdHandler.FromDelegate(_ => Screen.ShowList(Screen.Decals)));
 
+        _escapeCommand = _input.GetInputCommand(ContentKeyFunctions.EscapeContext);
+        _input.SetInputCommand(ContentKeyFunctions.EscapeContext, InputCmdHandler.FromDelegate(HandleEscape));
+
         _overlay = new MapEditorOverlay(this);
         _overlays.AddOverlay(_overlay);
 
@@ -184,6 +194,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         _input.OnKeyBindingAdded += OnKeyBindingChanged;
         _input.OnKeyBindingRemoved += OnKeyBindingChanged;
 
+        _selection.OnMapperDetach += StopSelecting;
         StartHotkeys();
         StartTools();
         ReloadPrototypes();
@@ -211,6 +222,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
             list.FavoritesChanged -= SaveFavorites;
         }
 
+        _input.SetInputCommand(ContentKeyFunctions.EscapeContext, _escapeCommand);
+        _selection.OnMapperDetach -= StopSelecting;
         StopHotkeys();
         StopTools();
         Screen.Pick.OnPressed -= OnPickPressed;
@@ -237,6 +250,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         context.RemoveFunction(ContentKeyFunctions.SaveMap);
         context.RemoveFunction(ContentKeyFunctions.MappingEnablePick);
         context.RemoveFunction(ContentKeyFunctions.MappingEnableDelete);
+        context.RemoveFunction(ContentKeyFunctions.MappingSelect);
+        context.RemoveFunction(ContentKeyFunctions.MappingPlaceSelection);
         context.RemoveFunction(ContentKeyFunctions.MappingPick);
         context.RemoveFunction(ContentKeyFunctions.MappingRemoveDecal);
         context.RemoveFunction(ContentKeyFunctions.MappingOpenContextMenu);
@@ -430,6 +445,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
 
     private void Deselect()
     {
+        StopSelecting();
+
         foreach (var list in Lists)
         {
             if (list.Selected is not { } selected)
@@ -638,6 +655,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         if (Lists.Any(other => other.Selected != null && other.Selected != button))
             Deselect();
 
+        StopSelecting();
         Meta.State = CursorState.None;
         Screen.UnPressActionsExcept(null);
 
@@ -719,9 +737,9 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
 
     private void OnEraseTilePressed(ButtonEventArgs args)
     {
+        Deselect();
         Meta.State = CursorState.None;
         _placement.Clear();
-        Deselect();
 
         if (!args.Button.Pressed)
         {
@@ -745,12 +763,12 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     {
         if (args.Button.Pressed)
         {
+            Deselect();
+            _placement.Clear();
+            Screen.UnPressActionsExcept(Screen.EraseDecalButton);
+
             Meta.State = CursorState.Tile;
             Meta.Color = EraseDecalColor;
-
-            Screen.UnPressActionsExcept(Screen.EraseDecalButton);
-            _placement.Clear();
-            Deselect();
         }
         else
         {
@@ -793,7 +811,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     #region Handle Bindings
     private bool HandleOpenContextMenu(in PointerInputCmdArgs args)
     {
-        if (CancelTool())
+        if (CancelSelectionOrTool())
             return true;
 
         var coords = _transform.ToMapCoordinates(args.Coordinates);
@@ -805,7 +823,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
 
     private bool HandleMappingUnselect(in PointerInputCmdArgs args)
     {
-        return CancelTool();
+        return CancelSelectionOrTool();
     }
 
     private bool HandleSaveMap(in PointerInputCmdArgs args)
@@ -988,7 +1006,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
             if (!_placement.IsActive)
             {
                 Screen.EraseTileButton.Pressed = false;
-                if (_decal.GetActiveDecal().Decal == null)
+                if (_decal.GetActiveDecal().Decal == null && Meta.State != CursorState.Select)
                     Deselect();
             }
 
@@ -1024,6 +1042,9 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
 
         /// An entity to use with something in the Tools tab.
         EntityForTool,
+
+        /// Drawn by the selection's own overlays.
+        Select,
     }
 
     public sealed class CursorMeta

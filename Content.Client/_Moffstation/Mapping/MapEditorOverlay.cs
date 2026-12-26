@@ -66,6 +66,7 @@ public sealed partial class MapEditorOverlay : Robust.Client.Graphics.Overlay
         switch (_state.Meta.State)
         {
             case CursorState.None:
+            case CursorState.Select:
                 break;
             case CursorState.Tile:
                 if (_state.GetHoveredTileBox2() is { } tile)

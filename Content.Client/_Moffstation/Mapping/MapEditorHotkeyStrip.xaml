@@ -9,6 +9,8 @@
         <mapping:MapEditorHotkey Name="Flip" Access="Public" Label="{Loc 'map-editor-hotkey-flip'}" />
         <mapping:MapEditorHotkey Name="Cancel" Access="Public" Label="{Loc 'map-editor-hotkey-cancel'}" />
         <mapping:MapEditorHotkey Name="Delete" Access="Public" Label="{Loc 'map-editor-hotkey-delete'}" />
+        <mapping:MapEditorHotkey Name="Select" Access="Public" Label="{Loc 'map-editor-hotkey-select'}" />
+        <mapping:MapEditorHotkey Name="Place" Access="Public" Label="{Loc 'map-editor-hotkey-place'}" />
         <mapping:MapEditorHotkey Name="Save" Access="Public" Label="{Loc 'map-editor-hotkey-save'}" />
     </WrapContainer>
 </mapping:MapEditorHotkeyStrip>

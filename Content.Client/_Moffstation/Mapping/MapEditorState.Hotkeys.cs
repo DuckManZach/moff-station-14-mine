@@ -1,3 +1,4 @@
+using Content.Shared.Administration;
 using Content.Shared.Input;
 using Robust.Client.Input;
 using Robust.Client.Placement;
@@ -16,6 +17,8 @@ public sealed partial class MapEditorState
         hotkeys.Flip.OnPressed += OnFlipHotkey;
         hotkeys.Cancel.OnPressed += OnCancelHotkey;
         hotkeys.Delete.OnPressed += OnDeleteHotkey;
+        hotkeys.Select.OnPressed += OnSelectHotkey;
+        hotkeys.Place.OnPressed += OnPlaceHotkey;
         hotkeys.Save.OnPressed += OnSaveHotkey;
     }
 
@@ -27,6 +30,8 @@ public sealed partial class MapEditorState
         hotkeys.Flip.OnPressed -= OnFlipHotkey;
         hotkeys.Cancel.OnPressed -= OnCancelHotkey;
         hotkeys.Delete.OnPressed -= OnDeleteHotkey;
+        hotkeys.Select.OnPressed -= OnSelectHotkey;
+        hotkeys.Place.OnPressed -= OnPlaceHotkey;
         hotkeys.Save.OnPressed -= OnSaveHotkey;
     }
 
@@ -54,12 +59,22 @@ public sealed partial class MapEditorState
 
     private void OnCancelHotkey(ButtonEventArgs args)
     {
-        CancelTool();
+        CancelSelectionOrTool();
     }
 
     private void OnDeleteHotkey(ButtonEventArgs args)
     {
         ToggleEntityEraser();
+    }
+
+    private void OnSelectHotkey(ButtonEventArgs args)
+    {
+        ToggleSelect();
+    }
+
+    private void OnPlaceHotkey(ButtonEventArgs args)
+    {
+        _selection.PlaceSelection();
     }
 
     private void OnSaveHotkey(ButtonEventArgs args)
@@ -77,6 +92,8 @@ public sealed partial class MapEditorState
         hotkeys.Flip.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.EditorFlipObject);
         hotkeys.Cancel.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingUnselect);
         hotkeys.Delete.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingEnableDelete);
+        hotkeys.Select.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingSelect);
+        hotkeys.Place.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingPlaceSelection);
         hotkeys.Save.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.SaveMap);
     }
 
@@ -104,6 +121,8 @@ public sealed partial class MapEditorState
             CanFlip() && _placement.Mirrored);
         hotkeys.Cancel.SetState(_placement.IsActive || placingDecal || Meta.State != CursorState.None, false, false);
         hotkeys.Delete.SetState(true, false, erasing);
+        hotkeys.Select.SetState(_admin.HasFlag(AdminFlags.Mapping), false, Meta.State == CursorState.Select);
+        hotkeys.Place.SetState(_selection.CanPlaceSelection(), false, false);
         hotkeys.Save.SetState(true, IsModifierHeld(ContentKeyFunctions.SaveMap), false);
     }
 

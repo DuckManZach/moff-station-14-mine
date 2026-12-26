@@ -7,9 +7,11 @@ using Content.Client.Gameplay;
 using Content.Client.UserInterface.Screens;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.IntegrationTests.NUnit.Constraints;
 using Content.IntegrationTests.Utility;
 using Content.Server._Moffstation.Mapping;
 using Content.Server.Administration.Managers;
+using Content.Shared._ES.Mapping;
 using Content.Shared._Moffstation.Mapping;
 using Content.Shared.Input;
 using Robust.Client.Input;
@@ -23,6 +25,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Maths;
 using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._Moffstation;
@@ -409,6 +412,59 @@ public sealed class MapEditorTest : GameTest
         await Pair.RunTicksSync(5);
 
         Assert.That(_sMap.IsPaused(map), Is.True);
+    }
+
+    [Test]
+    [Description("The select tool selects what is in the box but not the player, cancels one step at a time, and stops when any eraser starts.")]
+    public async Task SelectTool()
+    {
+        var testMap = await CreateTestMap();
+        var player = ServerSession!.AttachedEntity!.Value;
+        var center = testMap.GridCoords.Offset(new Vector2(0.5f));
+        EntityUid cable = default;
+        await Server.WaitPost(() =>
+        {
+            cable = SSpawnAtPosition("CableHV", center);
+            _sTransform.SetCoordinates(player, center);
+        });
+        await OpenEditor();
+        await Pair.RunTicksSync(5);
+
+        await Click(Screen.Hotkeys.Select);
+        await Pair.RunTicksSync(5);
+        Assert.That(player, Has.Comp<ESMapperComponent>(Server), "The tool didn't start.");
+
+        Assume.That(SComp<TransformComponent>(player).LocalPosition, Is.EqualTo(center.Position), "The player isn't in the box.");
+
+        // What the client sends while a box is dragged around the only tile.
+        await Client.WaitPost(() =>
+        {
+            var grid = CEntMan.GetNetEntity(testMap.CGridUid);
+            CEntMan.RaisePredictiveEvent(new ESMappingStartSelectionMessage(new NetCoordinates(grid, new Vector2(0.1f)), Angle.Zero));
+            CEntMan.RaisePredictiveEvent(new ESMappingMidSelectionMessage(new NetCoordinates(grid, new Vector2(0.9f))));
+            CEntMan.RaisePredictiveEvent(new ESMappingStopSelectionMessage());
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(SComp<ESMapperComponent>(player).ActiveEntitySelection, Is.EquivalentTo(new[] { cable }));
+
+        await Click(Screen.Hotkeys.Cancel);
+        await Pair.RunTicksSync(5);
+        Assert.That(SComp<ESMapperComponent>(player).ActiveEntitySelection, Is.Null, "The selection wasn't dropped.");
+
+        await Click(Screen.Hotkeys.Cancel);
+        await Pair.RunTicksSync(5);
+        Assert.That(player, Has.No.Comp<ESMapperComponent>(Server), "The tool is still on.");
+
+        foreach (var eraser in new[] { Screen.EraseEntityButton, Screen.EraseTileButton, Screen.EraseDecalButton })
+        {
+            await Click(Screen.Hotkeys.Select);
+            await Pair.RunTicksSync(5);
+            Assert.That(player, Has.Comp<ESMapperComponent>(Server), $"The tool didn't start before {eraser.Name}.");
+
+            await Click(eraser);
+            await Pair.RunTicksSync(5);
+            Assert.That(player, Has.No.Comp<ESMapperComponent>(Server), $"Clicking would also select while {eraser.Name} is on.");
+        }
     }
 
     private async Task<EntityUid> MovePlayerToNewMap(bool initialized)

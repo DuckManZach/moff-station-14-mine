@@ -16,6 +16,8 @@ map-editor-hotkey-rotate = Rotate
 map-editor-hotkey-flip = Flip
 map-editor-hotkey-cancel = Cancel
 map-editor-hotkey-delete = Delete
+map-editor-hotkey-select = Select
+map-editor-hotkey-place = Place
 map-editor-hotkey-save = Save
 
 map-editor-erase-entity-tooltip = Press {$key} to turn on or off

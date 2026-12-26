@@ -652,3 +652,16 @@ binds:
   key: MouseRight
   canFocus: true
   priority: 1 # Moff - Mapping editor
+# Moff Start - Mapping editor
+- function: MappingSelect
+  type: State
+  key: M
+- function: MappingPlaceSelection
+  type: State
+  key: Return
+  priority: 1 # Before TextSubmit, since sending a chat message unfocuses the chat
+- function: MappingPlaceSelection
+  type: State
+  key: NumpadEnter
+  priority: 1
+# Moff end

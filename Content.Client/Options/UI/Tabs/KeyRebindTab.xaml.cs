@@ -274,6 +274,8 @@ namespace Content.Client.Options.UI.Tabs
             // Moff Start - Mapping editor
             AddButton(ContentKeyFunctions.MappingEnablePick);
             AddButton(ContentKeyFunctions.MappingEnableDelete);
+            AddButton(ContentKeyFunctions.MappingSelect);
+            AddButton(ContentKeyFunctions.MappingPlaceSelection);
             // Moff end
 
             AddHeader("ui-options-header-dev");
