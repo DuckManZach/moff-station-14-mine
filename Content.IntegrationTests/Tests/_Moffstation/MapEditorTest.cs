@@ -10,6 +10,7 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.NUnit.Constraints;
 using Content.IntegrationTests.Utility;
 using Content.Server._Moffstation.Mapping;
+using Content.Server._Moffstation.Mapping.Checklist;
 using Content.Server.Administration.Managers;
 using Content.Shared._ES.Mapping;
 using Content.Shared._Moffstation.Mapping;
@@ -44,6 +45,7 @@ public sealed class MapEditorTest : GameTest
     [SidedDependency(Side.Client)] private IStateManager _cState = null!;
     [SidedDependency(Side.Client)] private IUserInterfaceManager _cUi = null!;
     [SidedDependency(Side.Client)] private IInputManager _cInput = null!;
+    [SidedDependency(Side.Client)] private ClientMapEditorChecklistSystem _cChecklist = null!;
     [SidedDependency(Side.Client)] private ClientMapEditorFileSystem _cFiles = null!;
     [SidedDependency(Side.Server)] private ServerMapEditorFileSystem _sFiles = null!;
     [SidedDependency(Side.Server)] private IAdminManager _sAdmin = null!;
@@ -412,6 +414,70 @@ public sealed class MapEditorTest : GameTest
         await Pair.RunTicksSync(5);
 
         Assert.That(_sMap.IsPaused(map), Is.True);
+    }
+
+    [Test]
+    [Description("The Checklist tab checks the grid the player is on, clicking a problem goes there, and none of it works without permission.")]
+    public async Task ChecklistTab()
+    {
+        await OpenEditor();
+        var map = await MovePlayerToNewMap(false);
+        await Client.WaitPost(() => _cFiles.LoadGrid(GridPath, Vector2.Zero));
+        await Pair.RunTicksSync(5);
+
+        var player = ServerSession!.AttachedEntity!.Value;
+        var grid = SEntMan.AllEntities<MapGridComponent>().Single(ent => SEntMan.GetComponent<TransformComponent>(ent).MapUid == map);
+        await Server.WaitPost(() =>
+        {
+            SSpawnAtPosition("NukeDisk", new EntityCoordinates(grid, 1.5f, 1.5f));
+            _sTransform.SetCoordinates(player, new EntityCoordinates(grid, 0.5f, 0.5f));
+        });
+        await Pair.RunTicksSync(10);
+
+        MapEditorCheckResultEvent? result = null;
+        MapEditorRoomEvent? room = null;
+        _cChecklist.Checked += args => result = args;
+        _cChecklist.RoomFound += args => room = args;
+
+        await Client.WaitPost(() => Screen.Checklist.Check(CEntMan.GetEntity(SEntMan.GetNetEntity(grid))));
+        await Pair.RunTicksSync(5);
+        Assert.That(result, Is.Not.Null, "The server didn't answer.");
+        Assert.That(Screen.Checklist.FindControl<BoxContainer>("Results").ChildCount, Is.EqualTo(result.Sections.Count));
+
+        var disk = result.Sections.SelectMany(section => section.Problems).Single(problem => problem.Text.Contains("disk"));
+        await Client.WaitPost(() =>
+        {
+            _cChecklist.GoTo(disk.Locations.Single());
+            _cChecklist.RequestRoom(result.Grid, Vector2i.Zero);
+        });
+        await Pair.RunTicksSync(5);
+        Assume.That(result.Sections.Select(section => section.Fix), Has.Some.EqualTo($"fixgridatmos {result.Grid}"));
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(SEntMan.GetComponent<TransformComponent>(player).LocalPosition, Is.EqualTo(disk.Locations.Single().Position));
+            Assert.That(room, Is.Not.Null, "The server didn't say what room it is.");
+        }
+
+        result = null;
+        room = null;
+        await Server.WaitPost(() => _sAdmin.DeAdmin(ServerSession));
+        await Pair.RunTicksSync(5);
+        await Client.WaitPost(() =>
+        {
+            var target = CEntMan.GetEntity(SEntMan.GetNetEntity(grid));
+            Screen.Checklist.Check(target);
+            _cChecklist.RequestRoom(SEntMan.GetNetEntity(grid), Vector2i.Zero);
+            _cChecklist.SetTask(SEntMan.GetNetEntity(grid), "Test", true);
+            _cChecklist.GoTo(new NetCoordinates(SEntMan.GetNetEntity(grid), Vector2.Zero));
+        });
+        await Pair.RunTicksSync(5);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(SEntMan.HasComponent<MapEditorTasksComponent>(grid), Is.False);
+            Assert.That(SEntMan.GetComponentOrNull<TransformComponent>(player)?.LocalPosition, Is.Not.EqualTo(Vector2.Zero));
+            Assert.That(result, Is.Null);
+            Assert.That(room, Is.Null);
+        }
     }
 
     [Test]

@@ -74,6 +74,7 @@
                     </BoxContainer>
                 </TabContainer>
                 <mapping:MapEditorToolsTab Name="Tools" Access="Public" TabContainer.TabTitle="{Loc 'map-editor-tab-tools'}" />
+                <mapping:MapEditorChecklistTab Name="Checklist" Access="Public" TabContainer.TabTitle="{Loc 'map-editor-tab-checklist'}" />
             </TabContainer>
         </PanelContainer>
         <LayoutContainer Name="ViewportContainer" HorizontalExpand="True" VerticalExpand="True">

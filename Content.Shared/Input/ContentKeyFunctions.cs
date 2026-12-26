@@ -135,5 +135,6 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction MappingOpenContextMenu = "MappingOpenContextMenu";
         public static readonly BoundKeyFunction MappingSelect = "MappingSelect"; // Moff - Mapping editor
         public static readonly BoundKeyFunction MappingPlaceSelection = "MappingPlaceSelection"; // Moff - Mapping editor
+        public static readonly BoundKeyFunction MappingShowRooms = "MappingShowRooms"; // Moff - Mapping editor
     }
 }

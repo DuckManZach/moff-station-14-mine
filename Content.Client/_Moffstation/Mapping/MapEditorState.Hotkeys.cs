@@ -19,6 +19,7 @@ public sealed partial class MapEditorState
         hotkeys.Delete.OnPressed += OnDeleteHotkey;
         hotkeys.Select.OnPressed += OnSelectHotkey;
         hotkeys.Place.OnPressed += OnPlaceHotkey;
+        hotkeys.Rooms.OnPressed += OnRoomsHotkey;
         hotkeys.Save.OnPressed += OnSaveHotkey;
     }
 
@@ -32,6 +33,7 @@ public sealed partial class MapEditorState
         hotkeys.Delete.OnPressed -= OnDeleteHotkey;
         hotkeys.Select.OnPressed -= OnSelectHotkey;
         hotkeys.Place.OnPressed -= OnPlaceHotkey;
+        hotkeys.Rooms.OnPressed -= OnRoomsHotkey;
         hotkeys.Save.OnPressed -= OnSaveHotkey;
     }
 
@@ -77,6 +79,11 @@ public sealed partial class MapEditorState
         _selection.PlaceSelection();
     }
 
+    private void OnRoomsHotkey(ButtonEventArgs args)
+    {
+        SetShowRooms(!_showRooms);
+    }
+
     private void OnSaveHotkey(ButtonEventArgs args)
     {
         OpenSaveWindow();
@@ -94,6 +101,7 @@ public sealed partial class MapEditorState
         hotkeys.Delete.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingEnableDelete);
         hotkeys.Select.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingSelect);
         hotkeys.Place.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingPlaceSelection);
+        hotkeys.Rooms.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingShowRooms);
         hotkeys.Save.Key = _input.GetKeyFunctionButtonString(ContentKeyFunctions.SaveMap);
     }
 
@@ -123,6 +131,7 @@ public sealed partial class MapEditorState
         hotkeys.Delete.SetState(true, false, erasing);
         hotkeys.Select.SetState(_admin.HasFlag(AdminFlags.Mapping), false, Meta.State == CursorState.Select);
         hotkeys.Place.SetState(_selection.CanPlaceSelection(), false, false);
+        hotkeys.Rooms.SetState(_admin.HasFlag(AdminFlags.Mapping), false, _showRooms);
         hotkeys.Save.SetState(true, IsModifierHeld(ContentKeyFunctions.SaveMap), false);
     }
 

@@ -259,7 +259,7 @@ public sealed partial class MapEditorToolsTab : Control
                 .ToArray());
     }
 
-    private static void FillOptions(OptionButton button, (string Id, string Name)[] options)
+    public static void FillOptions(OptionButton button, (string Id, string Name)[] options)
     {
         if (button.ItemCount == options.Length &&
             options.Select((option, i) => button.GetItemMetadata(i) as string == option.Id).All(same => same))
@@ -395,7 +395,7 @@ public sealed partial class MapEditorToolsTab : Control
         DockButton.ToolTip = DockButton.Disabled ? Loc.GetString("map-editor-tools-dock-needs-two") : null;
     }
 
-    private string GetName(EntityUid uid)
+    public string GetName(EntityUid uid)
     {
         var name = _entities.GetComponentOrNull<MetaDataComponent>(uid)?.EntityName;
         return $"{name} ({_entities.GetNetEntity(uid)})";

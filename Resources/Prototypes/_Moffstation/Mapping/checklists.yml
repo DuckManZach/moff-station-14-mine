@@ -1,0 +1,126 @@
+- type: mappingChecklist
+  abstract: true
+  id: BaseMappingChecklist
+  checks:
+  - !type:MapInitializedCheck
+    name: map-editor-check-initialized-name
+  - !type:MissingAtmosphereCheck
+    name: map-editor-check-no-atmosphere-name
+    fix: addatmos $grid
+  - !type:AirCheck
+    name: map-editor-check-air-name
+    fix: fixgridatmos $grid
+  - !type:WallPlatingCheck
+    name: map-editor-check-plating-name
+    fix: tilewalls $grid
+  - !type:WallSubFloorCheck
+    name: map-editor-check-wall-subfloor-name
+  - !type:RotationCheck
+    name: map-editor-check-rotation-name
+    fix: fixrotations $grid
+  - !type:AlignmentCheck
+    name: map-editor-check-alignment-name
+    fix: align $map
+  - !type:DuplicateCheck
+    name: map-editor-check-duplicate-name
+  - !type:LooseCheck
+    name: map-editor-check-loose-name
+  - !type:FloatingCheck
+    name: map-editor-check-floating-name
+  - !type:PowerCableCheck
+    name: map-editor-check-cable-name
+  - !type:PowerReceiverCheck
+    name: map-editor-check-power-name
+  - !type:DeviceLinkCheck
+    name: map-editor-check-links-name
+  - !type:AlarmCheck
+    name: map-editor-check-alarms-name
+  - !type:SpaceDoorCheck
+    name: map-editor-check-space-door-name
+    allowed:
+    - AirlockExternal
+    - AirlockShuttle
+  - !type:DoorAccessCheck
+    name: map-editor-check-access-name
+  - !type:OpenRoomCheck
+    name: map-editor-check-open-room-name
+
+- type: mappingChecklist
+  abstract: true
+  parent: BaseMappingChecklist
+  id: BaseMappingChecklistNanotrasen
+  checks:
+  - !type:ForbiddenEntityCheck
+    name: map-editor-check-forbidden-name
+    categories:
+    - DoNotMap
+    suffixes:
+    - DEBUG
+    - Admin
+    - Admeme
+    entities:
+    - DawInstrument
+    - DawInstrumentMachineCircuitboard
+    - GasDualPortVentPump
+    - GasDualPortVentPumpAlt1
+    - GasDualPortVentPumpAlt2
+    - NukeCodePaper
+    - NukeDisk
+    - PillRomerol
+    - SuperSynthesizerInstrument
+    - SuperSynthesizerNoLimitInstrument
+    - SyringeRomerol
+
+- type: mappingChecklist
+  parent: BaseMappingChecklistNanotrasen
+  id: Station
+  name: map-editor-checklist-station
+  checks:
+  - !type:StationCheck
+    name: map-editor-check-station-name
+  - !type:SpawnPointCheck
+    name: map-editor-check-spawns-name
+    ignoredJobs:
+    - Prisoner
+  - !type:DockCheck
+    name: map-editor-check-docks-name
+    docks:
+    - DockArrivals
+    - DockEmergency
+  - !type:CameraCheck
+    name: map-editor-check-cameras-name
+  - !type:BeaconCheck
+    name: map-editor-check-beacons-name
+  - !type:UnknownRoomCheck
+    name: map-editor-check-unknown-room-name
+
+- type: mappingChecklist
+  parent: BaseMappingChecklistNanotrasen
+  id: EvacShuttle
+  name: map-editor-checklist-evac-shuttle
+  order: 1
+
+- type: mappingChecklist
+  parent: BaseMappingChecklistNanotrasen
+  id: CargoShuttle
+  name: map-editor-checklist-cargo-shuttle
+  order: 2
+
+- type: mappingChecklist
+  parent: BaseMappingChecklistNanotrasen
+  id: Shuttle
+  name: map-editor-checklist-shuttle
+  order: 3
+
+# Central Command may have admin items on it.
+- type: mappingChecklist
+  parent: BaseMappingChecklist
+  id: CentralCommand
+  name: map-editor-checklist-central-command
+  order: 4
+
+- type: mappingChecklist
+  parent: BaseMappingChecklist
+  id: Other
+  name: map-editor-checklist-other
+  order: 5

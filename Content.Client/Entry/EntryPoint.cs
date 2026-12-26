@@ -129,6 +129,7 @@ namespace Content.Client.Entry
             _prototypeManager.RegisterIgnore("nukeopsRole");
             _prototypeManager.RegisterIgnore("ghostRoleRaffleDecider");
             _prototypeManager.RegisterIgnore("mapModification"); // Harmony - Map Patching
+            _prototypeManager.RegisterIgnore("mappingChecklist"); // Moff - Mapping editor
 
             _componentFactory.GenerateNetIds();
             _adminManager.Initialize();

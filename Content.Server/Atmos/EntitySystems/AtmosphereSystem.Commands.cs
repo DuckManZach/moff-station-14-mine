@@ -69,6 +69,14 @@ public sealed partial class AtmosphereSystem
     /// <remarks>Please be responsible with this method. Used only by tests and fixgridatmos.</remarks>
     public void RebuildGridAtmosphere(Entity<GridAtmosphereComponent, MapGridComponent> ent)
     {
+        // Moff Start - Mapping editor
+        RebuildGridAtmosphere(ent, GetRoundstartMixtures());
+    }
+
+    /// The gas mixes that atmos fix markers choose between, by their mode.
+    private static GasMixture[] GetRoundstartMixtures()
+    {
+        // Moff end
         var mixtures = new GasMixture[10]; /// Moffstation - Incremented by +1 for Hot Air Marker
         for (var i = 0; i < mixtures.Length; i++)
         {
@@ -111,7 +119,13 @@ public sealed partial class AtmosphereSystem
         mixtures[9].AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
         mixtures[9].AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
         mixtures[9].Temperature = 333.15f;
+        // Moff Start - Mapping editor
+        return mixtures;
+    }
 
+    private void RebuildGridAtmosphere(Entity<GridAtmosphereComponent, MapGridComponent> ent, GasMixture[] mixtures)
+    {
+        // Moff end
 
         // Force Invalidate & update air on all tiles
         Entity<GridAtmosphereComponent, GasTileOverlayComponent, MapGridComponent, TransformComponent> grid =
@@ -125,15 +139,7 @@ public sealed partial class AtmosphereSystem
                 continue;
 
             air.Clear();
-            var mixtureId = 0;
-            var enumerator = _mapSystem.GetAnchoredEntities(grid, grid, indices);
-            while (enumerator.MoveNext(out var entUid))
-            {
-                if (_atmosFixMarkerQuery.TryComp(entUid, out var marker))
-                    mixtureId = marker.Mode;
-            }
-
-            var mixture = mixtures[mixtureId];
+            var mixture = mixtures[GetAtmosFixMode((grid.Owner, grid.Comp3), indices)]; // Moff - Mapping editor
             Merge(air, mixture);
             air.Temperature = mixture.Temperature;
         }

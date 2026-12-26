@@ -1,6 +1,7 @@
 using Content.Server.Administration;
 using Content.Shared.Administration;
 using Content.Shared.Construction;
+using Content.Shared.Mapping;
 using Content.Shared.Power.Components;
 using Content.Shared.Tag;
 using Robust.Shared.Console;
@@ -68,7 +69,6 @@ public sealed partial class FixRotationsCommand : IConsoleCommand
         }
 
         var changed = 0;
-        var tagSystem = _entManager.EntitySysManager.GetEntitySystem<TagSystem>();
 
 
         var enumerator = xformQuery.GetComponent(gridId.Value).ChildEnumerator;
@@ -79,26 +79,7 @@ public sealed partial class FixRotationsCommand : IConsoleCommand
                 continue;
             }
 
-            var valid = false;
-
-            // Occluders should only count if the state of it right now is enabled.
-            // This prevents issues with edge firelocks.
-            if (_entManager.TryGetComponent<OccluderComponent>(child, out var occluder))
-            {
-                valid |= occluder.Enabled;
-            }
-            // low walls & grilles
-            valid |= _entManager.HasComponent<SharedCanBuildWindowOnTopComponent>(child);
-            // cables
-            valid |= _entManager.HasComponent<CableComponent>(child);
-            // anything else that might need this forced
-            valid |= tagSystem.HasTag(child, ForceFixRotationsTag);
-            // override
-            valid &= !tagSystem.HasTag(child, ForceNoFixRotationsTag);
-            // remove diagonal entities as well
-            valid &= !tagSystem.HasTag(child, DiagonalTag);
-
-            if (!valid)
+            if (!HasFixedRotation(child, _entManager)) // Moff - Mapping editor
                 continue;
 
             var childXform = xformQuery.GetComponent(child);
@@ -112,4 +93,34 @@ public sealed partial class FixRotationsCommand : IConsoleCommand
 
         shell.WriteLine($"Changed {changed} entities. If things seem wrong, reconnect.");
     }
+
+    // Moff Start - Mapping editor
+    /// Whether something should always face south.
+    public static bool HasFixedRotation(EntityUid child, IEntityManager entManager)
+    {
+        var tagSystem = entManager.System<TagSystem>();
+        var valid = false;
+
+        // Occluders should only count if the state of it right now is enabled.
+        // This prevents issues with edge firelocks.
+        if (entManager.TryGetComponent<OccluderComponent>(child, out var occluder))
+        {
+            valid |= occluder.Enabled;
+        }
+        // low walls & grilles
+        valid |= entManager.HasComponent<SharedCanBuildWindowOnTopComponent>(child);
+        // cables
+        valid |= entManager.HasComponent<CableComponent>(child);
+        // anything else that might need this forced
+        valid |= tagSystem.HasTag(child, ForceFixRotationsTag);
+        // override
+        valid &= !tagSystem.HasTag(child, ForceNoFixRotationsTag);
+        // remove diagonal entities as well
+        valid &= !tagSystem.HasTag(child, DiagonalTag);
+        // the align command turns these to match the walls next to them
+        valid &= !entManager.HasComponent<StructureAlignerComponent>(child);
+
+        return valid;
+    }
+    // Moff end
 }

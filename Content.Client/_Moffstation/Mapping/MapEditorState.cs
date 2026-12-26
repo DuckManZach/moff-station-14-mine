@@ -139,6 +139,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         context.AddFunction(ContentKeyFunctions.MappingEnableDelete);
         context.AddFunction(ContentKeyFunctions.MappingSelect);
         context.AddFunction(ContentKeyFunctions.MappingPlaceSelection);
+        context.AddFunction(ContentKeyFunctions.MappingShowRooms);
         context.AddFunction(ContentKeyFunctions.MappingPick);
         context.AddFunction(ContentKeyFunctions.MappingRemoveDecal);
         context.AddFunction(ContentKeyFunctions.MappingOpenContextMenu);
@@ -169,6 +170,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
             .Bind(ContentKeyFunctions.MappingEnableDelete, new PointerInputCmdHandler(HandleToggleDelete, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingSelect, new PointerInputCmdHandler(HandleToggleSelect, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingPlaceSelection, new PointerInputCmdHandler(HandlePlaceSelection, outsidePrediction: true))
+            .Bind(ContentKeyFunctions.MappingShowRooms, new PointerInputCmdHandler(HandleShowRooms, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingPick, new PointerInputCmdHandler(HandlePick, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingRemoveDecal, new PointerInputCmdHandler(HandleEraseDecal, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingOpenContextMenu, new PointerInputCmdHandler(HandleOpenContextMenu, outsidePrediction: true))
@@ -197,6 +199,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         _selection.OnMapperDetach += StopSelecting;
         StartHotkeys();
         StartTools();
+        StartChecklist();
         ReloadPrototypes();
         UpdateTooltips();
     }
@@ -226,6 +229,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         _selection.OnMapperDetach -= StopSelecting;
         StopHotkeys();
         StopTools();
+        StopChecklist();
         Screen.Pick.OnPressed -= OnPickPressed;
         Screen.Exit.OnPressed -= OnExitPressed;
         Screen.EntityReplaceButton.OnToggled -= OnEntityReplacePressed;
@@ -252,6 +256,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         context.RemoveFunction(ContentKeyFunctions.MappingEnableDelete);
         context.RemoveFunction(ContentKeyFunctions.MappingSelect);
         context.RemoveFunction(ContentKeyFunctions.MappingPlaceSelection);
+        context.RemoveFunction(ContentKeyFunctions.MappingShowRooms);
         context.RemoveFunction(ContentKeyFunctions.MappingPick);
         context.RemoveFunction(ContentKeyFunctions.MappingRemoveDecal);
         context.RemoveFunction(ContentKeyFunctions.MappingOpenContextMenu);
@@ -998,6 +1003,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     public override void FrameUpdate(FrameEventArgs e)
     {
         UpdateHotkeys();
+        UpdateChecklist();
 
         if (_updatePlacement)
         {

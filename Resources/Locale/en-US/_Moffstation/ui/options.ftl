@@ -6,3 +6,4 @@ ui-options-function-mapping-enable-pick = Pick (hold)
 ui-options-function-mapping-enable-delete = Toggle erasing entities
 ui-options-function-mapping-select = Toggle selecting
 ui-options-function-mapping-place-selection = Place moved selection
+ui-options-function-mapping-show-rooms = Toggle showing rooms

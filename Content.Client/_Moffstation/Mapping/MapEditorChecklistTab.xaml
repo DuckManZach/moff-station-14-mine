@@ -1,0 +1,35 @@
+<mapping:MapEditorChecklistTab
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:mapping="clr-namespace:Content.Client._Moffstation.Mapping">
+    <BoxContainer Orientation="Vertical">
+        <BoxContainer Orientation="Vertical" Margin="5">
+            <OptionButton Name="Kind" Prefix="{Loc 'map-editor-checklist-kind'}" />
+            <OptionButton Name="MapPrototype" Prefix="{Loc 'map-editor-checklist-map'}" Filterable="True" />
+            <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc 'map-editor-checklist-players'}" HorizontalExpand="True" />
+                <LineEdit Name="Players" PlaceHolder="{Loc 'map-editor-checklist-from-map'}" MinWidth="120" />
+            </BoxContainer>
+            <Collapsible Orientation="Vertical">
+                <CollapsibleHeading Title="{Loc 'map-editor-checklist-jobs'}" />
+                <CollapsibleBody>
+                    <BoxContainer Orientation="Vertical" Margin="10 0 0 5">
+                        <Label Text="{Loc 'map-editor-checklist-jobs-hint'}" StyleClasses="LabelSubText" />
+                        <ScrollContainer HScrollEnabled="False" ReserveScrollbarSpace="True" SetHeight="200">
+                            <BoxContainer Name="Jobs" Orientation="Vertical" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </CollapsibleBody>
+            </Collapsible>
+            <BoxContainer Orientation="Horizontal">
+                <Button Name="CheckButton" HorizontalExpand="True" ClipText="True" />
+                <Button Name="RoomsButton" Text="{Loc 'map-editor-checklist-rooms'}" ToggleMode="True" HorizontalExpand="True" />
+            </BoxContainer>
+        </BoxContainer>
+        <controls:Separator StyleClasses="LowDivider" />
+        <RichTextLabel Name="Summary" Margin="5" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False" ReserveScrollbarSpace="True">
+            <BoxContainer Name="Results" Orientation="Vertical" Margin="5" />
+        </ScrollContainer>
+    </BoxContainer>
+</mapping:MapEditorChecklistTab>

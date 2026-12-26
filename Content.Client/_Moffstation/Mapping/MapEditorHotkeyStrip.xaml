@@ -11,6 +11,7 @@
         <mapping:MapEditorHotkey Name="Delete" Access="Public" Label="{Loc 'map-editor-hotkey-delete'}" />
         <mapping:MapEditorHotkey Name="Select" Access="Public" Label="{Loc 'map-editor-hotkey-select'}" />
         <mapping:MapEditorHotkey Name="Place" Access="Public" Label="{Loc 'map-editor-hotkey-place'}" />
+        <mapping:MapEditorHotkey Name="Rooms" Access="Public" Label="{Loc 'map-editor-hotkey-rooms'}" />
         <mapping:MapEditorHotkey Name="Save" Access="Public" Label="{Loc 'map-editor-hotkey-save'}" />
     </WrapContainer>
 </mapping:MapEditorHotkeyStrip>

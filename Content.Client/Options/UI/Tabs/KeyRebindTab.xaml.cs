@@ -276,6 +276,7 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.MappingEnableDelete);
             AddButton(ContentKeyFunctions.MappingSelect);
             AddButton(ContentKeyFunctions.MappingPlaceSelection);
+            AddButton(ContentKeyFunctions.MappingShowRooms);
             // Moff end
 
             AddHeader("ui-options-header-dev");
