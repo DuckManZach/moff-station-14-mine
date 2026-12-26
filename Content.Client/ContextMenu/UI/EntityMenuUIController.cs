@@ -67,6 +67,13 @@ namespace Content.Client.ContextMenu.UI
 
         public void OnStateEntered(GameplayState state)
         {
+            // Moff Start - Mapping editor
+            SetupMenu();
+        }
+
+        private void SetupMenu()
+        {
+            // Moff end
             _updating = true;
             _cfg.OnValueChanged(CCVars.EntityMenuGroupingType, OnGroupingChanged, true);
             _context.OnContextKeyEvent += OnKeyBindDown;
@@ -81,6 +88,13 @@ namespace Content.Client.ContextMenu.UI
 
         public void OnStateExited(GameplayState state)
         {
+            // Moff Start - Mapping editor
+            ShutdownMenu();
+        }
+
+        private void ShutdownMenu()
+        {
+            // Moff end
             _updating = false;
             Elements.Clear();
             _cfg.UnsubValueChanged(CCVars.EntityMenuGroupingType, OnGroupingChanged);

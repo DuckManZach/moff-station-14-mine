@@ -1,0 +1,68 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinBox
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinCornerNe
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinCornerSe
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinCornerNw
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinCornerSw
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinInnerNe
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinInnerSe
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinInnerNw
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinInnerSw
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinEndN
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinEndE
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinEndS
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinEndW
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinLineN
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinLineE
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinLineS
+
+- type: decal
+  parent: WoodTrimThin
+  id: WoodTrimThinLineW

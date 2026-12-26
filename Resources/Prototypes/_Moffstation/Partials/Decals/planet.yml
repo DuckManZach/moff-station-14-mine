@@ -1,0 +1,48 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Flower
+  id: FlowersBROne
+
+- type: decal
+  parent: Flower
+  id: FlowersBRTwo
+
+- type: decal
+  parent: Flower
+  id: FlowersBRThree
+
+- type: decal
+  parent: Bush
+  id: BushAOne
+
+- type: decal
+  parent: Bush
+  id: BushATwo
+
+- type: decal
+  parent: Bush
+  id: BushAThree
+
+- type: decal
+  parent: Bush
+  id: BushCOne
+
+- type: decal
+  parent: Bush
+  id: BushCTwo
+
+- type: decal
+  parent: Bush
+  id: BushCThree
+
+- type: decal
+  parent: Bush
+  id: BushDOne
+
+- type: decal
+  parent: Bush
+  id: BushDTwo
+
+- type: decal
+  parent: Bush
+  id: BushDThree

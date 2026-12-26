@@ -1,0 +1,340 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Overlays
+  id: FullTileOverlayGreyscale
+
+- type: decal
+  parent: Brick
+  id: BrickBoxOverlay
+
+- type: decal
+  parent: Brick
+  id: BrickCornerOverlayNE
+
+- type: decal
+  parent: Brick
+  id: BrickCornerOverlayNW
+
+- type: decal
+  parent: Brick
+  id: BrickCornerOverlaySE
+
+- type: decal
+  parent: Brick
+  id: BrickCornerOverlaySW
+
+- type: decal
+  parent: Brick
+  id: BrickEndOverlayE
+
+- type: decal
+  parent: Brick
+  id: BrickEndOverlayN
+
+- type: decal
+  parent: Brick
+  id: BrickEndOverlayS
+
+- type: decal
+  parent: Brick
+  id: BrickEndOverlayW
+
+- type: decal
+  parent: Brick
+  id: BrickLineOverlayE
+
+- type: decal
+  parent: Brick
+  id: BrickLineOverlayN
+
+- type: decal
+  parent: Brick
+  id: BrickLineOverlayS
+
+- type: decal
+  parent: Brick
+  id: BrickLineOverlayW
+
+- type: decal
+  parent: HalfTile
+  id: HalfTileOverlayGreyscale
+
+- type: decal
+  parent: HalfTile
+  id: HalfTileOverlayGreyscale90
+
+- type: decal
+  parent: HalfTile
+  id: HalfTileOverlayGreyscale180
+
+- type: decal
+  parent: HalfTile
+  id: HalfTileOverlayGreyscale270
+
+- type: decal
+  parent: QuarterTile
+  id: QuarterTileOverlayGreyscale
+
+- type: decal
+  parent: QuarterTile
+  id: QuarterTileOverlayGreyscale90
+
+- type: decal
+  parent: QuarterTile
+  id: QuarterTileOverlayGreyscale180
+
+- type: decal
+  parent: QuarterTile
+  id: QuarterTileOverlayGreyscale270
+
+- type: decal
+  parent: ThreeQuarterTile
+  id: ThreeQuarterTileOverlayGreyscale
+
+- type: decal
+  parent: ThreeQuarterTile
+  id: ThreeQuarterTileOverlayGreyscale90
+
+- type: decal
+  parent: ThreeQuarterTile
+  id: ThreeQuarterTileOverlayGreyscale180
+
+- type: decal
+  parent: ThreeQuarterTile
+  id: ThreeQuarterTileOverlayGreyscale270
+
+- type: decal
+  parent: Overlays
+  id: MonoOverlay
+
+- type: decal
+  parent: Checker
+  id: CheckerNESW
+
+- type: decal
+  parent: Checker
+  id: CheckerNWSE
+
+- type: decal
+  parent: Checker
+  id: DiagonalOverlay
+
+- type: decal
+  parent: Checker
+  id: DiagonalCheckerAOverlay
+
+- type: decal
+  parent: Checker
+  id: DiagonalCheckerBOverlay
+
+- type: decal
+  parent: Overlays
+  id: HerringboneOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileCheckerAOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileCheckerBOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileDiagonalOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileDiagonalCheckerAOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileDiagonalCheckerBOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileBoxOverlay
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileCornerOverlayNE
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileCornerOverlayNW
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileCornerOverlaySE
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileCornerOverlaySW
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileEndOverlayE
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileEndOverlayN
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileEndOverlayS
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileEndOverlayW
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileInnerOverlayNE
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileInnerOverlayNW
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileInnerOverlaySE
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileInnerOverlaySW
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileLineOverlayE
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileLineOverlayN
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileLineOverlayS
+
+- type: decal
+  parent: MiniTile
+  id: MiniTileLineOverlayW
+
+- type: decal
+  parent: Offset
+  id: OffsetOverlay
+
+- type: decal
+  parent: Offset
+  id: OffsetCheckerAOverlay
+
+- type: decal
+  parent: Offset
+  id: OffsetCheckerBOverlay
+
+- type: decal
+  parent: Pavement
+  id: PavementOverlay
+
+- type: decal
+  parent: Pavement
+  id: PavementCheckerAOverlay
+
+- type: decal
+  parent: Pavement
+  id: PavementCheckerBOverlay
+
+- type: decal
+  parent: Pavement
+  id: PavementVerticalOverlay
+
+- type: decal
+  parent: Pavement
+  id: PavementVerticalCheckerAOverlay
+
+- type: decal
+  parent: Pavement
+  id: PavementVerticalCheckerBOverlay
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatContinuousFullOverlay
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatContinuousInnerOverlayW
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatContinuousInnerOverlayE
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatContinuousOuterOverlayW
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatContinuousOuterOverlayE
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatBorderedFullOverlay
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatBorderedInnerOverlayW
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatBorderedInnerOverlayE
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatBorderedOuterOverlayW
+
+- type: decal
+  parent: Overlays
+  id: VerticalSlatBorderedOuterOverlayE
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatContinuousFullOverlay
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatContinuousOuterOverlayN
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatContinuousOuterOverlayS
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatContinuousInnerOverlayN
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatContinuousInnerOverlayS
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatBorderedFullOverlay
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatBorderedOuterOverlayN
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatBorderedOuterOverlayS
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatBorderedInnerOverlayN
+
+- type: decal
+  parent: Overlays
+  id: HorizontalSlatBorderedInnerOverlayS

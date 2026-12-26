@@ -1,0 +1,68 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkBox
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkCornerNe
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkCornerSe
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkCornerNw
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkCornerSw
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkInnerNe
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkInnerSe
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkInnerNw
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkInnerSw
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkEndN
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkEndE
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkEndS
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkEndW
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkLineN
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkLineE
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkLineS
+
+- type: decal
+  parent: MiniTileDark
+  id: MiniTileDarkLineW

@@ -1,0 +1,520 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Numbers
+  id: 0
+
+- type: decal
+  parent: Numbers
+  id: 1
+
+- type: decal
+  parent: Numbers
+  id: 2
+
+- type: decal
+  parent: Numbers
+  id: 3
+
+- type: decal
+  parent: Numbers
+  id: 4
+
+- type: decal
+  parent: Numbers
+  id: 5
+
+- type: decal
+  parent: Numbers
+  id: 6
+
+- type: decal
+  parent: Numbers
+  id: 7
+
+- type: decal
+  parent: Numbers
+  id: 8
+
+- type: decal
+  parent: Numbers
+  id: 9
+
+- type: decal
+  parent: Graffiti
+  id: Blasto
+
+- type: decal
+  parent: Graffiti
+  id: Clandestine
+
+- type: decal
+  parent: Graffiti
+  id: Cyber
+
+- type: decal
+  parent: Graffiti
+  id: Diablo
+
+- type: decal
+  parent: Graffiti
+  id: Donk
+
+- type: decal
+  parent: Graffiti
+  id: Gene
+
+- type: decal
+  parent: Graffiti
+  id: Gib
+
+- type: decal
+  parent: Graffiti
+  id: Max
+
+- type: decal
+  parent: Graffiti
+  id: Newton
+
+- type: decal
+  parent: Graffiti
+  id: North
+
+- type: decal
+  parent: Graffiti
+  id: Omni
+
+- type: decal
+  parent: Graffiti
+  id: Osiron
+
+- type: decal
+  parent: Graffiti
+  id: Prima
+
+- type: decal
+  parent: Graffiti
+  id: Psyke
+
+- type: decal
+  parent: Graffiti
+  id: Sirius
+
+- type: decal
+  parent: Graffiti
+  id: Tunnel
+
+- type: decal
+  parent: Graffiti
+  id: Waffle
+
+- type: decal
+  parent: Symbols
+  id: ampersand
+
+- type: decal
+  parent: Graffiti
+  id: amyjon
+
+- type: decal
+  parent: Symbols
+  id: arrow
+
+- type: decal
+  parent: Crayons
+  id: beepsky
+
+- type: decal
+  parent: Info
+  id: biohazard
+
+- type: decal
+  parent: Crayons
+  id: blueprint
+
+- type: decal
+  parent: Crayons
+  id: body
+
+- type: decal
+  parent: Crayons
+  id: bottle
+
+- type: decal
+  parent: Brushes
+  id: brush
+
+- type: decal
+  parent: Crayons
+  id: carp
+
+- type: decal
+  parent: Crayons
+  id: cat
+
+- type: decal
+  parent: Symbols
+  id: chevron
+
+- type: decal
+  parent: Crayons
+  id: clawprint
+
+- type: decal
+  parent: Crayons
+  id: clown
+
+- type: decal
+  parent: Symbols
+  id: comma
+
+- type: decal
+  parent: Crayons
+  id: corgi
+
+- type: decal
+  parent: Symbols
+  id: credit
+
+- type: decal
+  parent: Graffiti
+  id: cyka
+
+- type: decal
+  parent: Info
+  id: danger
+
+- type: decal
+  parent: Crayons
+  id: disk
+
+- type: decal
+  parent: Symbols
+  id: dot
+
+- type: decal
+  parent: Crayons
+  id: dwarf
+
+- type: decal
+  parent: Info
+  id: electricdanger
+
+- type: decal
+  parent: Graffiti
+  id: end
+
+- type: decal
+  parent: Graffiti
+  id: engie
+
+- type: decal
+  parent: Symbols
+  id: equals
+
+- type: decal
+  parent: Info
+  id: evac
+
+- type: decal
+  parent: Symbols
+  id: exclamationmark
+
+- type: decal
+  parent: Crayons
+  id: face
+
+- type: decal
+  parent: Crayons
+  id: fireaxe
+
+- type: decal
+  parent: Info
+  id: firedanger
+
+- type: decal
+  parent: Info
+  id: food
+
+- type: decal
+  parent: Crayons
+  id: footprint
+
+- type: decal
+  parent: Crayons
+  id: ghost
+
+- type: decal
+  parent: Crayons
+  id: guy
+
+- type: decal
+  parent: Symbols
+  id: heart
+
+- type: decal
+  parent: Brushes
+  id: largebrush
+
+- type: decal
+  parent: Symbols
+  id: like
+
+- type: decal
+  parent: Brushes
+  id: line
+
+- type: decal
+  parent: Graffiti
+  id: matt
+
+- type: decal
+  parent: Info
+  id: med
+
+- type: decal
+  parent: Symbols
+  id: minus
+
+- type: decal
+  parent: Info
+  id: nay
+
+- type: decal
+  parent: Crayons
+  id: pawprint
+
+- type: decal
+  parent: Info
+  id: peace
+
+- type: decal
+  parent: Symbols
+  id: percent
+
+- type: decal
+  parent: Symbols
+  id: plus
+
+- type: decal
+  parent: Symbols
+  id: pound
+
+- type: decal
+  parent: Graffiti
+  id: prolizard
+
+- type: decal
+  parent: Symbols
+  id: questionmark
+
+- type: decal
+  parent: Info
+  id: radiation
+
+- type: decal
+  parent: Graffiti
+  id: revolution
+
+- type: decal
+  parent: Graffiti
+  id: rune1
+
+- type: decal
+  parent: Graffiti
+  id: rune2
+
+- type: decal
+  parent: Graffiti
+  id: rune3
+
+- type: decal
+  parent: Graffiti
+  id: rune4
+
+- type: decal
+  parent: Graffiti
+  id: rune5
+
+- type: decal
+  parent: Graffiti
+  id: rune6
+
+- type: decal
+  parent: Info
+  id: safe
+
+- type: decal
+  parent: Crayons
+  id: scroll
+
+- type: decal
+  parent: Info
+  id: shop
+
+- type: decal
+  parent: Brushes
+  id: shortline
+
+- type: decal
+  parent: Crayons
+  id: shotgun
+
+- type: decal
+  parent: Info
+  id: skull
+
+- type: decal
+  parent: Symbols
+  id: slash
+
+- type: decal
+  parent: Brushes
+  id: smallbrush
+
+- type: decal
+  parent: Crayons
+  id: snake
+
+- type: decal
+  parent: Info
+  id: space
+
+- type: decal
+  parent: Crayons
+  id: splatter
+
+- type: decal
+  parent: Symbols
+  id: star
+
+- type: decal
+  parent: Crayons
+  id: stickman
+
+- type: decal
+  parent: Crayons
+  id: taser
+
+- type: decal
+  parent: Brushes
+  id: thinline
+
+- type: decal
+  parent: Crayons
+  id: toilet
+
+- type: decal
+  parent: Crayons
+  id: toolbox
+
+- type: decal
+  parent: Info
+  id: trade
+
+- type: decal
+  parent: Crayons
+  id: uboa
+
+- type: decal
+  parent: Alphabet
+  id: a
+
+- type: decal
+  parent: Alphabet
+  id: b
+
+- type: decal
+  parent: Alphabet
+  id: c
+
+- type: decal
+  parent: Alphabet
+  id: d
+
+- type: decal
+  parent: Alphabet
+  id: e
+
+- type: decal
+  parent: Alphabet
+  id: f
+
+- type: decal
+  parent: Alphabet
+  id: g
+
+- type: decal
+  parent: Alphabet
+  id: h
+
+- type: decal
+  parent: Alphabet
+  id: i
+
+- type: decal
+  parent: Alphabet
+  id: j
+
+- type: decal
+  parent: Alphabet
+  id: k
+
+- type: decal
+  parent: Alphabet
+  id: l
+
+- type: decal
+  parent: Alphabet
+  id: m
+
+- type: decal
+  parent: Alphabet
+  id: n
+
+- type: decal
+  parent: Alphabet
+  id: o
+
+- type: decal
+  parent: Alphabet
+  id: p
+
+- type: decal
+  parent: Alphabet
+  id: q
+
+- type: decal
+  parent: Alphabet
+  id: r
+
+- type: decal
+  parent: Alphabet
+  id: s
+
+- type: decal
+  parent: Alphabet
+  id: t
+
+- type: decal
+  parent: Alphabet
+  id: u
+
+- type: decal
+  parent: Alphabet
+  id: v
+
+- type: decal
+  parent: Alphabet
+  id: w
+
+- type: decal
+  parent: Alphabet
+  id: x
+
+- type: decal
+  parent: Alphabet
+  id: y
+
+- type: decal
+  parent: Alphabet
+  id: z

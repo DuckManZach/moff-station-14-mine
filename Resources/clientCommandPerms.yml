@@ -81,6 +81,7 @@
   Commands:
     - mapping
     - mappingclientsidesetup
+    - mappingeditor # Moff - Mapping editor
     - showsubfloor
     - showsubfloorforever
     - toggleautosave

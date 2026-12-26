@@ -1,0 +1,25 @@
+<mapping:MapEditorPrototypeList
+    xmlns="https://spacestation14.io"
+    xmlns:mapping="clr-namespace:Content.Client._Moffstation.Mapping"
+    xmlns:upstream="clr-namespace:Content.Client.Mapping">
+    <BoxContainer Orientation="Vertical">
+        <BoxContainer Orientation="Horizontal" Margin="2 1 1 5">
+            <mapping:MapEditorActionsButton Name="CollapseAllButton" Access="Public"
+                                          ToolTip="{Loc 'map-editor-collapse-all-tooltip'}"
+                                          TooltipDelay="0" ToggleMode="False" />
+            <LineEdit Name="SearchBar" SetHeight="48" HorizontalExpand="True" Access="Public"
+                      PlaceHolder="{Loc 'map-editor-search'}" />
+            <mapping:MapEditorActionsButton Name="ClearSearchButton" Access="Public"
+                                          ToolTip="{Loc 'map-editor-clear-search-tooltip'}"
+                                          TooltipDelay="0" ToggleMode="False" />
+        </BoxContainer>
+        <ScrollContainer Name="ScrollContainer" Access="Public" VerticalExpand="True"
+                         HScrollEnabled="False" ReserveScrollbarSpace="True">
+            <BoxContainer Name="PrototypeList" Access="Public" Orientation="Vertical" />
+            <PrototypeListContainer Name="SearchList" Access="Public" Visible="False" />
+        </ScrollContainer>
+        <upstream:MappingDoNotMeasure Visible="False">
+            <mapping:MapEditorSpawnButton Name="MeasureButton" Access="Public" />
+        </upstream:MappingDoNotMeasure>
+    </BoxContainer>
+</mapping:MapEditorPrototypeList>

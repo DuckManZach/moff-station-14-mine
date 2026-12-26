@@ -59,6 +59,13 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
 
     public void OnStateEntered(GameplayState state)
     {
+        // Moff Start - Mapping editor
+        OpenSetup();
+    }
+
+    private void OpenSetup()
+    {
+        // Moff end
         DebugTools.Assert(_escapeWindow == null);
 
         _escapeWindow = UIManager.CreateWindow<Options.UI.EscapeMenu>();
@@ -131,6 +138,13 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
 
     public void OnStateExited(GameplayState state)
     {
+        // Moff Start - Mapping editor
+        CloseSetup();
+    }
+
+    private void CloseSetup()
+    {
+        // Moff end
         _cfg.UnsubValueChanged(CCVars.SeeOwnNotes, OnSeeOwnNotesChanged);
 
         if (_escapeWindow != null)

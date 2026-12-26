@@ -1,0 +1,52 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign1
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign2
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign3
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign4
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign5
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign6
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign7
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign8
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign9
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign10
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign11
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign12
+
+- type: decal
+  parent: OriginStationSign
+  id: OriginStationSign13

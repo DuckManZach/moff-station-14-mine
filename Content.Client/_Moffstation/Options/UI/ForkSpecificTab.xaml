@@ -7,6 +7,7 @@
                 <CheckBox Name="DisableScreenshakeCheckBox" Text="{Loc 'ui-options-es-screen-shake-toggle'}" />
                 <ui:OptionSlider Name="ScreenShakeIntensitySlider" Title="{Loc 'ui-options-screen-shake-intensity'}" />
                 <ui:OptionDropDown Name="DropDownParticleQuality" Title="{Loc 'ui-options-particles-label'}" /> <!-- _Starfall: Particles -->
+                <CheckBox Name="MappingEditorAutoOpenCheckBox" Text="{Loc 'ui-options-mapping-editor-auto-open'}" ToolTip="{Loc 'ui-options-mapping-editor-auto-open-tooltip'}" />
             </BoxContainer>
         </ScrollContainer>
         <ui:OptionsTabControlRow Name="Control" Access="Public" />

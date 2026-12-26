@@ -1,0 +1,76 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo1
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo2
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo3
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo4
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo5
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo6
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo7
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo8
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo9
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo10
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo11
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo12
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo13
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo14
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo15
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo16
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo17
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo18
+
+- type: decal
+  parent: SyndicateLogo
+  id: syndlogo19

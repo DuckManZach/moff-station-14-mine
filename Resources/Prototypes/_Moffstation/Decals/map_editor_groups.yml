@@ -1,0 +1,249 @@
+# Parents that only sort decals into groups in the map editor.
+- type: decal
+  abstract: true
+  id: Overlays
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: Brick
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: HalfTile
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: QuarterTile
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: ThreeQuarterTile
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: Checker
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: MiniTile
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: Offset
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: Pavement
+
+- type: decal
+  abstract: true
+  parent: Overlays
+  id: Markup
+
+- type: decal
+  abstract: true
+  id: BrickTile
+
+- type: decal
+  abstract: true
+  parent: BrickTile
+  id: BrickTileDark
+
+- type: decal
+  abstract: true
+  parent: BrickTile
+  id: BrickTileSteel
+
+- type: decal
+  abstract: true
+  parent: BrickTile
+  id: BrickTileWhite
+
+- type: decal
+  abstract: true
+  id: Burnt
+
+- type: decal
+  abstract: true
+  id: ConcreteTrim
+
+- type: decal
+  abstract: true
+  parent: ConcreteTrim
+  id: GrayConcreteTrim
+
+- type: decal
+  abstract: true
+  parent: ConcreteTrim
+  id: OldConcreteTrim
+
+- type: decal
+  abstract: true
+  id: Crayons
+
+- type: decal
+  abstract: true
+  parent: Crayons
+  id: Numbers
+
+- type: decal
+  abstract: true
+  parent: Crayons
+  id: Alphabet
+
+- type: decal
+  abstract: true
+  parent: Crayons
+  id: Graffiti
+
+- type: decal
+  abstract: true
+  parent: Crayons
+  id: Symbols
+
+- type: decal
+  abstract: true
+  parent: Crayons
+  id: Info
+
+- type: decal
+  abstract: true
+  parent: Crayons
+  id: Brushes
+
+- type: decal
+  abstract: true
+  id: DerelictSign
+
+- type: decal
+  abstract: true
+  id: Dirty
+
+- type: decal
+  abstract: true
+  id: Flora
+
+- type: decal
+  abstract: true
+  parent: Flora
+  id: Grass
+
+- type: decal
+  abstract: true
+  parent: Flora
+  id: GrassSnow
+
+- type: decal
+  abstract: true
+  parent: Flora
+  id: Bush
+
+- type: decal
+  abstract: true
+  parent: Flora
+  id: BushSnow
+
+- type: decal
+  abstract: true
+  parent: Flora
+  id: Rock
+
+- type: decal
+  abstract: true
+  parent: Flora
+  id: Flower
+
+- type: decal
+  abstract: true
+  id: Markings
+
+- type: decal
+  abstract: true
+  parent: Markings
+  id: Bots
+
+- type: decal
+  abstract: true
+  parent: Markings
+  id: Warn
+
+- type: decal
+  abstract: true
+  parent: MiniTile
+  id: MiniTileDark
+
+- type: decal
+  abstract: true
+  parent: MiniTile
+  id: MiniTileSteel
+
+- type: decal
+  abstract: true
+  parent: MiniTile
+  id: MiniTileWhite
+
+- type: decal
+  abstract: true
+  id: OriginStationSign
+
+- type: decal
+  abstract: true
+  id: SpaceStationSign
+
+- type: decal
+  abstract: true
+  id: Deprecated
+
+- type: decal
+  abstract: true
+  id: SyndicateLogo
+
+- type: decal
+  abstract: true
+  id: WoodTrimThin
+
+- type: decal
+  abstract: true
+  id: Stencils
+
+- type: decal
+  abstract: true
+  parent: Stencils
+  id: StencilNumbers
+
+- type: decal
+  abstract: true
+  parent: Stencils
+  id: StencilLetters
+
+- type: decal
+  abstract: true
+  parent: Stencils
+  id: StencilSymbols
+
+- type: decal
+  abstract: true
+  id: Slats
+
+- type: decal
+  abstract: true
+  parent: Slats
+  id: SteelSlats
+
+- type: decal
+  abstract: true
+  parent: Slats
+  id: DarkSlats
+
+- type: decal
+  abstract: true
+  parent: Slats
+  id: WhiteSlats

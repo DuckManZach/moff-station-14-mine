@@ -11,7 +11,7 @@ namespace Content.Client.Popups;
 /// <summary>
 /// Handles screens-space popups. World popups are handled via PopupOverlay.
 /// </summary>
-public sealed class PopupUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>
+public sealed partial class PopupUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState> // Moff - Mapping editor
 {
     [UISystemDependency] private readonly PopupSystem? _popup = default!;
 
@@ -33,6 +33,13 @@ public sealed class PopupUIController : UIController, IOnStateEntered<GameplaySt
 
     public void OnStateEntered(GameplayState state)
     {
+        // Moff Start - Mapping editor
+        AddPopupControl();
+    }
+
+    private void AddPopupControl()
+    {
+        // Moff end
         _popupControl = new PopupRootControl(_popup, this);
 
         UIManager.RootControl.AddChild(_popupControl);
@@ -40,6 +47,13 @@ public sealed class PopupUIController : UIController, IOnStateEntered<GameplaySt
 
     public void OnStateExited(GameplayState state)
     {
+        // Moff Start - Mapping editor
+        RemovePopupControl();
+    }
+
+    private void RemovePopupControl()
+    {
+        // Moff end
         if (_popupControl == null)
             return;
 

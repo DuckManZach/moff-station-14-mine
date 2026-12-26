@@ -1,0 +1,448 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Grass
+  id: Grassa1
+
+- type: decal
+  parent: Grass
+  id: Grassa2
+
+- type: decal
+  parent: Grass
+  id: Grassa3
+
+- type: decal
+  parent: Grass
+  id: Grassa4
+
+- type: decal
+  parent: Grass
+  id: Grassa5
+
+- type: decal
+  parent: Grass
+  id: Grassb1
+
+- type: decal
+  parent: Grass
+  id: Grassb2
+
+- type: decal
+  parent: Grass
+  id: Grassb3
+
+- type: decal
+  parent: Grass
+  id: Grassb4
+
+- type: decal
+  parent: Grass
+  id: Grassb5
+
+- type: decal
+  parent: Grass
+  id: Grassc1
+
+- type: decal
+  parent: Grass
+  id: Grassc2
+
+- type: decal
+  parent: Grass
+  id: Grassc3
+
+- type: decal
+  parent: Grass
+  id: Grassc4
+
+- type: decal
+  parent: Grass
+  id: Grassd1
+
+- type: decal
+  parent: Grass
+  id: Grassd2
+
+- type: decal
+  parent: Grass
+  id: Grassd3
+
+- type: decal
+  parent: Grass
+  id: Grasse1
+
+- type: decal
+  parent: Grass
+  id: Grasse2
+
+- type: decal
+  parent: Grass
+  id: Grasse3
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow01
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow02
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow03
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow04
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow05
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow06
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow07
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow08
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow09
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow10
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow11
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow12
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnow13
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowa1
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowa2
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowa3
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowb1
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowb2
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowb3
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowc1
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowc2
+
+- type: decal
+  parent: GrassSnow
+  id: grasssnowc3
+
+- type: decal
+  parent: Bush
+  id: Busha1
+
+- type: decal
+  parent: Bush
+  id: Busha2
+
+- type: decal
+  parent: Bush
+  id: Busha3
+
+- type: decal
+  parent: Bush
+  id: Bushb1
+
+- type: decal
+  parent: Bush
+  id: Bushb2
+
+- type: decal
+  parent: Bush
+  id: Bushb3
+
+- type: decal
+  parent: Bush
+  id: Bushc1
+
+- type: decal
+  parent: Bush
+  id: Bushc2
+
+- type: decal
+  parent: Bush
+  id: Bushc3
+
+- type: decal
+  parent: Bush
+  id: Bushd1
+
+- type: decal
+  parent: Bush
+  id: Bushd2
+
+- type: decal
+  parent: Bush
+  id: Bushd3
+
+- type: decal
+  parent: Bush
+  id: Bushd4
+
+- type: decal
+  parent: Bush
+  id: Bushe1
+
+- type: decal
+  parent: Bush
+  id: Bushe2
+
+- type: decal
+  parent: Bush
+  id: Bushe3
+
+- type: decal
+  parent: Bush
+  id: Bushe4
+
+- type: decal
+  parent: Bush
+  id: Bushf1
+
+- type: decal
+  parent: Bush
+  id: Bushf2
+
+- type: decal
+  parent: Bush
+  id: Bushf3
+
+- type: decal
+  parent: Bush
+  id: Bushg1
+
+- type: decal
+  parent: Bush
+  id: Bushg2
+
+- type: decal
+  parent: Bush
+  id: Bushg3
+
+- type: decal
+  parent: Bush
+  id: Bushg4
+
+- type: decal
+  parent: Bush
+  id: Bushh1
+
+- type: decal
+  parent: Bush
+  id: Bushh2
+
+- type: decal
+  parent: Bush
+  id: Bushh3
+
+- type: decal
+  parent: Bush
+  id: Bushi1
+
+- type: decal
+  parent: Bush
+  id: Bushi2
+
+- type: decal
+  parent: Bush
+  id: Bushi3
+
+- type: decal
+  parent: Bush
+  id: Bushi4
+
+- type: decal
+  parent: Bush
+  id: Bushj1
+
+- type: decal
+  parent: Bush
+  id: Bushj2
+
+- type: decal
+  parent: Bush
+  id: Bushj3
+
+- type: decal
+  parent: Bush
+  id: Bushk1
+
+- type: decal
+  parent: Bush
+  id: Bushk2
+
+- type: decal
+  parent: Bush
+  id: Bushk3
+
+- type: decal
+  parent: Bush
+  id: Bushl1
+
+- type: decal
+  parent: Bush
+  id: Bushl2
+
+- type: decal
+  parent: Bush
+  id: Bushl3
+
+- type: decal
+  parent: Bush
+  id: Bushl4
+
+- type: decal
+  parent: Bush
+  id: Bushm1
+
+- type: decal
+  parent: Bush
+  id: Bushm2
+
+- type: decal
+  parent: Bush
+  id: Bushm3
+
+- type: decal
+  parent: Bush
+  id: Bushm4
+
+- type: decal
+  parent: Bush
+  id: Bushn1
+
+- type: decal
+  parent: BushSnow
+  id: bushsnowa1
+
+- type: decal
+  parent: BushSnow
+  id: bushsnowa2
+
+- type: decal
+  parent: BushSnow
+  id: bushsnowa3
+
+- type: decal
+  parent: BushSnow
+  id: bushsnowb1
+
+- type: decal
+  parent: BushSnow
+  id: bushsnowb2
+
+- type: decal
+  parent: BushSnow
+  id: bushsnowb3
+
+- type: decal
+  parent: Rock
+  id: Rock01
+
+- type: decal
+  parent: Rock
+  id: Rock02
+
+- type: decal
+  parent: Rock
+  id: Rock03
+
+- type: decal
+  parent: Rock
+  id: Rock04
+
+- type: decal
+  parent: Rock
+  id: Rock05
+
+- type: decal
+  parent: Rock
+  id: Rock06
+
+- type: decal
+  parent: Rock
+  id: Rock07
+
+- type: decal
+  parent: Flower
+  id: Flowersbr1
+
+- type: decal
+  parent: Flower
+  id: Flowersbr2
+
+- type: decal
+  parent: Flower
+  id: Flowersbr3
+
+- type: decal
+  parent: Flower
+  id: Flowerspv1
+
+- type: decal
+  parent: Flower
+  id: Flowerspv2
+
+- type: decal
+  parent: Flower
+  id: Flowerspv3
+
+- type: decal
+  parent: Flower
+  id: Flowersy1
+
+- type: decal
+  parent: Flower
+  id: Flowersy2
+
+- type: decal
+  parent: Flower
+  id: Flowersy3
+
+- type: decal
+  parent: Flower
+  id: Flowersy4

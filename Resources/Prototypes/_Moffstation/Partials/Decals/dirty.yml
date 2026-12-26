@@ -1,0 +1,48 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Dirty
+  id: Dirt
+
+- type: decal
+  parent: Dirty
+  id: DirtLight
+
+- type: decal
+  parent: Dirty
+  id: DirtMedium
+
+- type: decal
+  parent: Dirty
+  id: DirtHeavy
+
+- type: decal
+  parent: Dirty
+  id: DirtHeavyMonotile
+
+- type: decal
+  parent: Dirty
+  id: Damaged
+
+- type: decal
+  parent: Dirty
+  id: Remains
+
+- type: decal
+  parent: Dirty
+  id: Rust
+
+- type: decal
+  parent: Dirty
+  id: DirtLightVerticalSlats
+
+- type: decal
+  parent: Dirty
+  id: DirtHeavyVerticalSlats
+
+- type: decal
+  parent: Dirty
+  id: DirtLightHorizontalSlats
+
+- type: decal
+  parent: Dirty
+  id: DirtHeavyHorizontalSlats

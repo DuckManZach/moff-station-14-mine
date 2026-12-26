@@ -162,6 +162,7 @@ namespace Content.Server.Mapping
 
             shell.ExecuteCommand($"tp 0 0 {mapId}");
             shell.RemoteExecuteCommand("mappingclientsidesetup");
+            shell.RemoteExecuteCommand("mappingeditor auto"); // Moff - Mapping editor
             DebugTools.Assert(_mapSystem.IsPaused(mapId));
 
             if (args.Length != 2)

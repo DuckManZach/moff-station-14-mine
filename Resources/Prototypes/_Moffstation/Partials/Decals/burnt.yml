@@ -1,0 +1,16 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Burnt
+  id: burnt1
+
+- type: decal
+  parent: Burnt
+  id: burnt2
+
+- type: decal
+  parent: Burnt
+  id: burnt3
+
+- type: decal
+  parent: Burnt
+  id: burnt4

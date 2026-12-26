@@ -109,6 +109,10 @@ public sealed class MoffCCVars
     public static readonly CVarDef<float> MoffScreenShakeIntensity =
         CVarDef.Create("moff.screenshake_intensity", 1.0f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    /// Whether the mapping command also opens the full-screen map editor.
+    public static readonly CVarDef<bool> MappingEditorAutoOpen =
+        CVarDef.Create("moff.mapping_editor_auto_open", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
     /// <summary>
     ///     Should lockable uplinks be forcefully locked while on the same map as the evac shuttle, while in FTL,
     ///     on CentComm and on the arrivals terminal?

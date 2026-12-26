@@ -22,6 +22,7 @@ public sealed partial class ForkSpecificTab : Control
         Control.AddOptionCheckBox(DCCVars.EsScreenshakeDisabled, DisableScreenshakeCheckBox);
         Control.AddOptionPercentSlider(MoffCCVars.MoffScreenShakeIntensity, ScreenShakeIntensitySlider, max: 1.5f);
         Control.AddOption(new OptionParticleQuality(Control, _cfg, DropDownParticleQuality)); // _Starfall: Particle quality.
+        Control.AddOptionCheckBox(MoffCCVars.MappingEditorAutoOpen, MappingEditorAutoOpenCheckBox);
     }
 
 

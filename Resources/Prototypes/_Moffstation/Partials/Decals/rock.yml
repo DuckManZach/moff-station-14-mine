@@ -1,0 +1,36 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Rock
+  id: Basalt1
+
+- type: decal
+  parent: Rock
+  id: Basalt2
+
+- type: decal
+  parent: Rock
+  id: Basalt3
+
+- type: decal
+  parent: Rock
+  id: Basalt4
+
+- type: decal
+  parent: Rock
+  id: Basalt5
+
+- type: decal
+  parent: Rock
+  id: Basalt6
+
+- type: decal
+  parent: Rock
+  id: Basalt7
+
+- type: decal
+  parent: Rock
+  id: Basalt8
+
+- type: decal
+  parent: Rock
+  id: Basalt9

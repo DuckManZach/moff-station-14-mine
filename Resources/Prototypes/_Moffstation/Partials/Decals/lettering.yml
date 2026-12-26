@@ -1,0 +1,184 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber0
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber1
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber2
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber3
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber4
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber5
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber6
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber7
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber8
+
+- type: decal
+  parent: StencilNumbers
+  id: StencilNumber9
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterA
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterB
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterC
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterD
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterE
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterF
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterG
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterH
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterI
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterJ
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterK
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterL
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterM
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterN
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterO
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterP
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterQ
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterR
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterS
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterT
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterU
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterV
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterW
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterX
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterY
+
+- type: decal
+  parent: StencilLetters
+  id: StencilLetterZ
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolAmpersand
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolAsterix
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolDash
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolEquals
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolExclaim
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolHash
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolSpeso
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolMultiocular
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolPlus
+
+- type: decal
+  parent: StencilSymbols
+  id: StencilSymbolQuestion

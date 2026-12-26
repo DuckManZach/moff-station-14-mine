@@ -1,0 +1,28 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: SpaceStationSign
+  id: SpaceStationSign1
+
+- type: decal
+  parent: SpaceStationSign
+  id: SpaceStationSign2
+
+- type: decal
+  parent: SpaceStationSign
+  id: SpaceStationSign3
+
+- type: decal
+  parent: SpaceStationSign
+  id: SpaceStationSign4
+
+- type: decal
+  parent: SpaceStationSign
+  id: SpaceStationSign5
+
+- type: decal
+  parent: SpaceStationSign
+  id: SpaceStationSign6
+
+- type: decal
+  parent: SpaceStationSign
+  id: SpaceStationSign7

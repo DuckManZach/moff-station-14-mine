@@ -1,0 +1,64 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom1
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom2
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom3
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom4
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom5
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom6
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom7
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignBottom8
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop1
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop2
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop3
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop4
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop5
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop6
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop7
+
+- type: decal
+  parent: DerelictSign
+  id: DerelictSignTop8

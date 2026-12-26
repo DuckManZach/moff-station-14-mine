@@ -1,0 +1,96 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatSingleN
+
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatSingleS
+
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatSingleE
+
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatSingleW
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatSingleN
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatSingleS
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatSingleE
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatSingleW
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatSingleN
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatSingleS
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatSingleE
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatSingleW
+
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatDoubleN
+
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatDoubleS
+
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatDoubleE
+
+- type: decal
+  parent: SteelSlats
+  id: SteelSlatDoubleW
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatDoubleN
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatDoubleS
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatDoubleE
+
+- type: decal
+  parent: DarkSlats
+  id: DarkSlatDoubleW
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatDoubleN
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatDoubleS
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatDoubleE
+
+- type: decal
+  parent: WhiteSlats
+  id: WhiteSlatDoubleW

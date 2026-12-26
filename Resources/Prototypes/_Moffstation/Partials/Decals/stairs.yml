@@ -1,0 +1,112 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Deprecated
+  id: StairsMaterialE
+
+- type: decal
+  parent: Deprecated
+  id: StairsMaterialN
+
+- type: decal
+  parent: Deprecated
+  id: StairsMaterialS
+
+- type: decal
+  parent: Deprecated
+  id: StairsMaterialW
+
+- type: decal
+  parent: Deprecated
+  id: StairsE
+
+- type: decal
+  parent: Deprecated
+  id: StairsN
+
+- type: decal
+  parent: Deprecated
+  id: StairsS
+
+- type: decal
+  parent: Deprecated
+  id: StairsW
+
+- type: decal
+  parent: Deprecated
+  id: StairsLE
+
+- type: decal
+  parent: Deprecated
+  id: StairsLN
+
+- type: decal
+  parent: Deprecated
+  id: StairsLS
+
+- type: decal
+  parent: Deprecated
+  id: StairsLW
+
+- type: decal
+  parent: Deprecated
+  id: StairsME
+
+- type: decal
+  parent: Deprecated
+  id: StairsMN
+
+- type: decal
+  parent: Deprecated
+  id: StairsMS
+
+- type: decal
+  parent: Deprecated
+  id: StairsMW
+
+- type: decal
+  parent: Deprecated
+  id: StairsRE
+
+- type: decal
+  parent: Deprecated
+  id: StairsRN
+
+- type: decal
+  parent: Deprecated
+  id: StairsRS
+
+- type: decal
+  parent: Deprecated
+  id: StairsRW
+
+- type: decal
+  parent: Deprecated
+  id: StairsStoneE
+
+- type: decal
+  parent: Deprecated
+  id: StairsStoneN
+
+- type: decal
+  parent: Deprecated
+  id: StairsStoneS
+
+- type: decal
+  parent: Deprecated
+  id: StairsStoneW
+
+- type: decal
+  parent: Deprecated
+  id: StairsWoodE
+
+- type: decal
+  parent: Deprecated
+  id: StairsWoodN
+
+- type: decal
+  parent: Deprecated
+  id: StairsWoodS
+
+- type: decal
+  parent: Deprecated
+  id: StairsWoodW

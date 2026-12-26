@@ -1,0 +1,68 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteBox
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteCornerNe
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteCornerSe
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteCornerNw
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteCornerSw
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteInnerNe
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteInnerSe
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteInnerNw
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteInnerSw
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteEndN
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteEndE
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteEndS
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteEndW
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteLineN
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteLineE
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteLineS
+
+- type: decal
+  parent: BrickTileWhite
+  id: BrickTileWhiteLineW

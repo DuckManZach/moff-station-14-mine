@@ -1,0 +1,224 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Markings
+  id: Arrows
+
+- type: decal
+  parent: Markings
+  id: ArrowsGreyscale
+
+- type: decal
+  parent: Bots
+  id: Bot
+
+- type: decal
+  parent: Bots
+  id: BotGreyscale
+
+- type: decal
+  parent: Bots
+  id: BotLeft
+
+- type: decal
+  parent: Bots
+  id: BotLeftGreyscale
+
+- type: decal
+  parent: Bots
+  id: BotRight
+
+- type: decal
+  parent: Bots
+  id: BotRightGreyscale
+
+- type: decal
+  parent: Markings
+  id: Box
+
+- type: decal
+  parent: Markings
+  id: BoxGreyscale
+
+- type: decal
+  parent: Markings
+  id: Caution
+
+- type: decal
+  parent: Markings
+  id: CautionGreyscale
+
+- type: decal
+  parent: Markings
+  id: Delivery
+
+- type: decal
+  parent: Markings
+  id: DeliveryGreyscale
+
+- type: decal
+  parent: Markings
+  id: LoadingArea
+
+- type: decal
+  parent: Markings
+  id: LoadingAreaGreyscale
+
+- type: decal
+  parent: Markings
+  id: StandClear
+
+- type: decal
+  parent: Markings
+  id: StandClearGreyscale
+
+- type: decal
+  parent: Warn
+  id: WarnBox
+
+- type: decal
+  parent: Warn
+  id: WarnBoxGreyscale
+
+- type: decal
+  parent: Warn
+  id: WarnFull
+
+- type: decal
+  parent: Warn
+  id: WarnFullGreyscale
+
+- type: decal
+  parent: Warn
+  id: WarnCornerGreyscaleNE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerGreyscaleNW
+
+- type: decal
+  parent: Warn
+  id: WarnCornerGreyscaleSE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerGreyscaleSW
+
+- type: decal
+  parent: Warn
+  id: WarnCornerNE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerNW
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSW
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallGreyscaleNE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallGreyscaleNW
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallGreyscaleSE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallGreyscaleSW
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallNE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallNW
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallSE
+
+- type: decal
+  parent: Warn
+  id: WarnCornerSmallSW
+
+- type: decal
+  parent: Warn
+  id: WarnEndE
+
+- type: decal
+  parent: Warn
+  id: WarnEndN
+
+- type: decal
+  parent: Warn
+  id: WarnEndS
+
+- type: decal
+  parent: Warn
+  id: WarnEndW
+
+- type: decal
+  parent: Warn
+  id: WarnEndGreyscaleE
+
+- type: decal
+  parent: Warn
+  id: WarnEndGreyscaleN
+
+- type: decal
+  parent: Warn
+  id: WarnEndGreyscaleS
+
+- type: decal
+  parent: Warn
+  id: WarnEndGreyscaleW
+
+- type: decal
+  parent: Warn
+  id: WarnLineE
+
+- type: decal
+  parent: Warn
+  id: WarnLineW
+
+- type: decal
+  parent: Warn
+  id: WarnLineN
+
+- type: decal
+  parent: Warn
+  id: WarnLineS
+
+- type: decal
+  parent: Warn
+  id: WarnLineGreyscaleE
+
+- type: decal
+  parent: Warn
+  id: WarnLineGreyscaleN
+
+- type: decal
+  parent: Warn
+  id: WarnLineGreyscaleS
+
+- type: decal
+  parent: Warn
+  id: WarnLineGreyscaleW
+
+- type: decal
+  parent: Markings
+  id: HatchSmall
+
+- type: decal
+  parent: Markings
+  id: VentSmall

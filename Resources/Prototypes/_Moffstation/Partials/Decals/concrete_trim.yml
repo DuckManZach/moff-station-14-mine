@@ -1,0 +1,204 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimBox
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimCornerNe
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimCornerSe
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimCornerNw
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimCornerSw
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimInnerNe
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimInnerSe
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimInnerNw
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimInnerSw
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimEndN
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimEndE
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimEndS
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimEndW
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimLineN
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimLineE
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimLineS
+
+- type: decal
+  parent: ConcreteTrim
+  id: ConcreteTrimLineW
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimBox
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimCornerNe
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimCornerSe
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimCornerNw
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimCornerSw
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimInnerNe
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimInnerSe
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimInnerNw
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimInnerSw
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimEndN
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimEndE
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimEndS
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimEndW
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimLineN
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimLineE
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimLineS
+
+- type: decal
+  parent: GrayConcreteTrim
+  id: GrayConcreteTrimLineW
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimBox
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimCornerNe
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimCornerSe
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimCornerNw
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimCornerSw
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimInnerNe
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimInnerSe
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimInnerNw
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimInnerSw
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimEndN
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimEndE
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimEndS
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimEndW
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimLineN
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimLineE
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimLineS
+
+- type: decal
+  parent: OldConcreteTrim
+  id: OldConcreteTrimLineW

@@ -621,6 +621,7 @@ binds:
   type: State
   key: MouseRight
   canFocus: true
+  priority: 2 # Moff - Mapping editor
 - function: SaveMap
   type: State
   key: S
@@ -635,15 +636,19 @@ binds:
   type: State
   key: MouseLeft
   canFocus: true
+  priority: 2 # Moff - Mapping editor
 - function: MappingRemoveDecal
   type: State
   key: MouseLeft
   canFocus: true
+  priority: 2 # Moff - Mapping editor
 - function: MappingCancelEraseDecal
   type: State
   key: MouseRight
   canFocus: true
+  priority: 2 # Moff - Mapping editor
 - function: MappingOpenContextMenu
   type: State
   key: MouseRight
   canFocus: true
+  priority: 1 # Moff - Mapping editor

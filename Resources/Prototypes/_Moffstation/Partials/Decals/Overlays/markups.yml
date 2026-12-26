@@ -1,0 +1,20 @@
+# Groups these decals in the map editor.
+- type: decal
+  parent: Markup
+  id: MarkupSquare
+
+- type: decal
+  parent: Markup
+  id: MarkupRectangle1x2
+
+- type: decal
+  parent: Markup
+  id: MarkupRectangle1x2Center
+
+- type: decal
+  parent: Markup
+  id: MarkupSquareQuater
+
+- type: decal
+  parent: Markup
+  id: MarkupSquareQuaterCenter
