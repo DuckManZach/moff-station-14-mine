@@ -1,0 +1,174 @@
+<mapping:MapEditorToolsTab
+    xmlns="https://spacestation14.io"
+    xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:mapping="clr-namespace:Content.Client._Moffstation.Mapping">
+    <BoxContainer Orientation="Vertical">
+        <BoxContainer Orientation="Horizontal" Margin="5">
+            <Label Name="MapLabel" Margin="0 0 10 0" />
+            <OptionButton Name="GridButton" HorizontalExpand="True" />
+        </BoxContainer>
+        <PanelContainer StyleClasses="LowDivider" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False" ReserveScrollbarSpace="True">
+            <!-- In the commands below, $map and $grid stand for the map and grid chosen above, and $file for the map's file name. -->
+            <BoxContainer Name="Sections" Orientation="Vertical" Margin="5">
+                <Label Text="{Loc 'map-editor-tools-map'}" StyleClasses="LabelSubHeading" />
+                <WrapContainer>
+                    <Button Name="SaveMapButton" Text="{Loc 'map-editor-save-map'}" />
+                    <Button Name="SaveGridButton" Text="{Loc 'map-editor-save-grid'}" />
+                    <cc:CommandButton Name="AutosaveButton" Command="toggleautosave $map $file" Text="{Loc 'map-editor-tools-toggleautosave'}" />
+                    <Button Name="PauseButton" Text="{Loc 'map-editor-tools-pausemap'}" />
+                    <Button Name="UnpauseButton" Text="{Loc 'map-editor-tools-unpausemap'}" />
+                </WrapContainer>
+                <Collapsible Name="OpenMapForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-open'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Vertical" Margin="10 0 0 5">
+                            <OptionButton Name="OpenMapFile" Filterable="True" />
+                            <Button Name="OpenMapButton" Text="{Loc 'map-editor-tools-open-button'}" />
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+                <Collapsible Name="LoadGridForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-loadgrid'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Vertical" Margin="10 0 0 5">
+                            <OptionButton Name="LoadGridFile" Filterable="True" />
+                            <BoxContainer Orientation="Horizontal">
+                                <Label Text="{Loc 'map-editor-tools-x'}" />
+                                <FloatSpinBox Name="LoadGridX" HorizontalExpand="True" />
+                                <Label Text="{Loc 'map-editor-tools-y'}" />
+                                <FloatSpinBox Name="LoadGridY" HorizontalExpand="True" />
+                                <Button Name="LoadGridButton" Text="{Loc 'map-editor-tools-loadgrid-button'}" />
+                            </BoxContainer>
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+
+                <Label Text="{Loc 'map-editor-tools-fixes'}" StyleClasses="LabelSubHeading" />
+                <WrapContainer>
+                    <cc:CommandButton Command="tilewalls $grid" Text="{Loc 'map-editor-tools-tilewalls'}" />
+                    <cc:CommandButton Command="fixgridatmos $grid" Text="{Loc 'map-editor-tools-fixgridatmos'}" />
+                    <cc:CommandButton Command="addatmos $grid" Text="{Loc 'map-editor-tools-addatmos'}" />
+                    <cc:CommandButton Command="fixrotations $grid" Text="{Loc 'map-editor-tools-fixrotations'}" />
+                    <cc:CommandButton Command="variantize $grid" Text="{Loc 'map-editor-tools-variantize'}" />
+                    <cc:CommandButton Command="align $map" Text="{Loc 'map-editor-tools-align'}" />
+                    <cc:CommandButton Command="align $map true" Text="{Loc 'map-editor-tools-align-dry'}" />
+                </WrapContainer>
+                <Collapsible Name="TileReplaceForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-tilereplace'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Vertical" Margin="10 0 0 5">
+                            <OptionButton Name="ReplacedTile" Prefix="{Loc 'map-editor-tools-tilereplace-from'}" Filterable="True" />
+                            <OptionButton Name="NewTile" Prefix="{Loc 'map-editor-tools-tilereplace-to'}" Filterable="True" />
+                            <Button Name="TileReplaceButton" Text="{Loc 'mapping-replace'}" />
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+
+                <Label Text="{Loc 'map-editor-tools-view'}" StyleClasses="LabelSubHeading" />
+                <WrapContainer>
+                    <cc:CommandButton Command="showmarkers" Text="{Loc 'map-editor-tools-showmarkers'}" />
+                    <cc:CommandButton Command="showsubfloor" Text="{Loc 'map-editor-tools-showsubfloor'}" />
+                    <cc:CommandButton Command="togglelight" Text="{Loc 'map-editor-tools-togglelight'}" />
+                    <cc:CommandButton Command="togglefov" Text="{Loc 'map-editor-tools-togglefov'}" />
+                    <cc:CommandButton Command="toggleshadows" Text="{Loc 'map-editor-tools-toggleshadows'}" />
+                    <cc:CommandButton Command="toggledecals" Text="{Loc 'map-editor-tools-toggledecals'}" />
+                    <cc:CommandButton Command="showwallmounts" Text="{Loc 'map-editor-tools-showwallmounts'}" />
+                    <cc:CommandButton Command="showaccessreaders" Text="{Loc 'map-editor-tools-showaccessreaders'}" />
+                    <cc:CommandButton Command="nodevis" Text="{Loc 'map-editor-tools-nodevis'}" />
+                    <cc:CommandButton Command="physics shapes" Text="{Loc 'map-editor-tools-physics'}" />
+                </WrapContainer>
+
+                <Label Text="{Loc 'map-editor-tools-move'}" StyleClasses="LabelSubHeading" />
+                <WrapContainer>
+                    <cc:CommandButton Command="griddrag" Text="{Loc 'map-editor-tools-griddrag'}" />
+                </WrapContainer>
+                <Collapsible Name="MoveGridForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-tpgrid'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Horizontal" Margin="10 0 0 5">
+                            <Label Text="{Loc 'map-editor-tools-x'}" />
+                            <FloatSpinBox Name="MoveGridX" HorizontalExpand="True" />
+                            <Label Text="{Loc 'map-editor-tools-y'}" />
+                            <FloatSpinBox Name="MoveGridY" HorizontalExpand="True" />
+                            <Button Name="MoveGridButton" Text="{Loc 'map-editor-tools-tpgrid-button'}" />
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+                <Collapsible Name="DockForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-dock'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Horizontal" Margin="10 0 0 5">
+                            <Button Name="FirstDock" HorizontalExpand="True" ClipText="True" />
+                            <Button Name="SecondDock" HorizontalExpand="True" ClipText="True" />
+                            <Button Name="DockButton" Text="{Loc 'map-editor-tools-dock-button'}" />
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+                <Collapsible Name="WarpForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-warp'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Horizontal" Margin="10 0 0 5">
+                            <LineEdit Name="WarpName" PlaceHolder="{Loc 'map-editor-tools-warp-placeholder'}" HorizontalExpand="True" />
+                            <Button Name="WarpButton" Text="{Loc 'map-editor-tools-warp-button'}" />
+                            <cc:CommandButton Command="warp ?" Text="{Loc 'map-editor-tools-warp-list'}" />
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+
+                <Label Text="{Loc 'map-editor-tools-planet'}" StyleClasses="LabelSubHeading" />
+                <Collapsible Name="PlanetForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-biome'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Horizontal" Margin="10 0 0 5">
+                            <OptionButton Name="Biome" Filterable="True" HorizontalExpand="True" />
+                            <Button Name="PlanetButton" Text="{Loc 'map-editor-tools-biome-button'}" />
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+                <Collapsible Name="AmbientLightForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-setambientlight'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Vertical" Margin="10 0 0 5">
+                            <ColorSelectorSliders Name="AmbientLight" />
+                            <Button Name="AmbientLightButton" Text="{Loc 'map-editor-tools-setambientlight-button'}" />
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+                <Collapsible Name="MapAtmosForm" Orientation="Vertical">
+                    <CollapsibleHeading Title="{Loc 'map-editor-tools-setmapatmos'}" />
+                    <CollapsibleBody>
+                        <BoxContainer Orientation="Vertical" Margin="10 0 0 5">
+                            <BoxContainer Orientation="Horizontal">
+                                <Label Text="{Loc 'map-editor-tools-setmapatmos-temperature'}" HorizontalExpand="True" />
+                                <FloatSpinBox Name="AirTemperature" MinWidth="200" />
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal">
+                                <Label Text="{Loc 'map-editor-tools-setmapatmos-oxygen'}" HorizontalExpand="True" />
+                                <FloatSpinBox Name="AirOxygen" MinWidth="200" />
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal">
+                                <Label Text="{Loc 'map-editor-tools-setmapatmos-nitrogen'}" HorizontalExpand="True" />
+                                <FloatSpinBox Name="AirNitrogen" MinWidth="200" />
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal">
+                                <Button Name="MapAtmosButton" Text="{Loc 'map-editor-tools-setmapatmos-button'}" HorizontalExpand="True" />
+                                <cc:CommandButton Command="setmapatmos $map true" Text="{Loc 'map-editor-tools-setmapatmos-space'}" HorizontalExpand="True" />
+                            </BoxContainer>
+                        </BoxContainer>
+                    </CollapsibleBody>
+                </Collapsible>
+
+                <Label Text="{Loc 'map-editor-tools-careful'}" StyleClasses="LabelSubHeading" />
+                <WrapContainer>
+                    <controls:ConfirmButton Name="MapInitButton" Text="{Loc 'map-editor-tools-mapinit'}" />
+                    <controls:ConfirmButton Name="RemoveGridButton" Text="{Loc 'map-editor-tools-rmgrid'}" />
+                    <controls:ConfirmButton Name="RemoveMapButton" Text="{Loc 'map-editor-tools-rmmap'}" />
+                </WrapContainer>
+            </BoxContainer>
+        </ScrollContainer>
+        <PanelContainer StyleClasses="LowDivider" />
+        <OutputPanel Name="Output" SetHeight="130" Margin="5" />
+    </BoxContainer>
+</mapping:MapEditorToolsTab>

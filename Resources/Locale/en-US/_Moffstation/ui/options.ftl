@@ -3,4 +3,4 @@ ui-options-tab-fork-specific = Fork-Specific
 ui-options-mapping-editor-auto-open = Open the map editor with the mapping command
 ui-options-mapping-editor-auto-open-tooltip = You can always switch with the mappingeditor command.
 ui-options-function-mapping-enable-pick = Pick (hold)
-ui-options-function-mapping-enable-delete = Erase entities (hold)
+ui-options-function-mapping-enable-delete = Toggle erasing entities

@@ -52,19 +52,18 @@ public sealed partial class MapEditorScreen : InGameScreen
 
         AutoscaleMaxResolution = new Vector2i(1080, 770);
 
-        SetAnchorPreset(LeftContainer, LayoutPreset.Wide);
-        SetAnchorPreset(ViewportContainer, LayoutPreset.Wide);
-        SetAnchorPreset(SpawnContainer, LayoutPreset.Wide);
+        SetAnchorPreset(MainContainer, LayoutPreset.Wide);
         SetAnchorPreset(MainViewport, LayoutPreset.Wide);
-        SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
-        SetAnchorAndMarginPreset(Actions, LayoutPreset.TopWide, margin: 5);
+        SetAnchorAndMarginPreset(BottomArea, LayoutPreset.BottomWide, margin: 5);
+        SetGrowVertical(BottomArea, GrowDirection.Begin);
+        SetAnchorAndMarginPreset(TopArea, LayoutPreset.TopWide, margin: 5);
         SetAnchorAndMarginPreset(Chat, LayoutPreset.TopLeft, margin: 60);
 
         // The chat keys still work here, so only show the chat while the player is typing.
         Chat.ChatInput.Input.OnFocusEnter += _ => Chat.Visible = true;
 
-        LeftContainer.OnSplitResizeFinished += () =>
-            OnChatResized?.Invoke(new Vector2(LeftContainer.SplitFraction, 0));
+        MainContainer.OnSplitResizeFinished += () =>
+            OnChatResized?.Invoke(new Vector2(MainContainer.SplitFraction, 0));
 
         _rotationSpinBox = new FloatSpinBox(90.0f, 0)
         {
@@ -116,12 +115,18 @@ public sealed partial class MapEditorScreen : InGameScreen
         Pick.Texture.TexturePath = "/Textures/Interface/eyedropper.svg.png";
         Flip.Texture.TexturePath = RotateClockwiseIcon;
         Exit.Texture.TexturePath = "/Textures/Interface/VerbIcons/close.svg.192dpi.png";
-        HideLeftSide.Texture.TexturePath = CaretLeftIcon;
-        HideRightSide.Texture.TexturePath = CaretRightIcon;
+        UpdatePanelButtons();
 
-        Flip.OnPressed += _ => FlipSides();
-        HideLeftSide.OnPressed += OnToggleLeftContainer;
-        HideRightSide.OnPressed += OnToggleRightContainer;
+        Flip.OnPressed += _ =>
+        {
+            MainContainer.Flip();
+            UpdatePanelButtons();
+        };
+        HidePanel.OnPressed += _ =>
+        {
+            SidePanel.Visible = !SidePanel.Visible;
+            UpdatePanelButtons();
+        };
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -140,69 +145,32 @@ public sealed partial class MapEditorScreen : InGameScreen
         Chat.Visible = false;
     }
 
-    private void FlipSides()
+    /// Shows the tab a list is in, opening the panel if it was hidden.
+    public void ShowList(MapEditorPrototypeList list)
     {
-        LeftContainer.Flip();
-        RightContainer.Flip();
-
-        if (SpawnContainer.GetPositionInParent() == 0)
+        Control tab = list;
+        while (tab.Parent is { } parent && parent != PlaceTabs)
         {
-            Flip.Texture.TexturePath = RotateClockwiseIcon;
-
-            HideLeftSide.OnPressed -= OnToggleRightContainer;
-            HideLeftSide.OnPressed += OnToggleLeftContainer;
-
-            HideRightSide.OnPressed -= OnToggleLeftContainer;
-            HideRightSide.OnPressed += OnToggleRightContainer;
-
-            SetToggleButtonTexture(HideLeftSide, SpawnContainer);
-            SetToggleButtonTexture(HideRightSide, RightSpawnContainer);
+            tab = parent;
         }
+
+        SidePanel.Visible = true;
+        UpdatePanelButtons();
+        PanelTabs.CurrentTab = PlaceTabs.GetPositionInParent();
+        PlaceTabs.CurrentTab = tab.GetPositionInParent();
+    }
+
+    private void UpdatePanelButtons()
+    {
+        var onLeft = SidePanel.GetPositionInParent() == 0;
+        Flip.Texture.TexturePath = onLeft ? RotateClockwiseIcon : RotateCounterclockwiseIcon;
+        HidePanel.Texture.TexturePath = onLeft == SidePanel.Visible ? CaretLeftIcon : CaretRightIcon;
+
+        // Keep the button next to the panel it hides.
+        if (onLeft)
+            HidePanel.SetPositionFirst();
         else
-        {
-            Flip.Texture.TexturePath = RotateCounterclockwiseIcon;
-
-            HideLeftSide.OnPressed -= OnToggleLeftContainer;
-            HideLeftSide.OnPressed += OnToggleRightContainer;
-
-            HideRightSide.OnPressed -= OnToggleRightContainer;
-            HideRightSide.OnPressed += OnToggleLeftContainer;
-
-            SetToggleButtonTexture(HideLeftSide, RightSpawnContainer);
-            SetToggleButtonTexture(HideRightSide, SpawnContainer);
-        }
-    }
-
-    private void OnToggleLeftContainer(ButtonEventArgs args)
-    {
-        SpawnContainer.Visible = !SpawnContainer.Visible;
-
-        if (args.Button is MapEditorActionsButton button)
-            SetToggleButtonTexture(button, SpawnContainer);
-    }
-
-    private void OnToggleRightContainer(ButtonEventArgs args)
-    {
-        RightSpawnContainer.Visible = !RightSpawnContainer.Visible;
-
-        if (args.Button is MapEditorActionsButton button)
-            SetToggleButtonTexture(button, RightSpawnContainer);
-    }
-
-    private static void SetToggleButtonTexture(MapEditorActionsButton button, BoxContainer container)
-    {
-        if (container.GetPositionInParent() == 0)
-        {
-            button.Texture.TexturePath = container.Visible
-                ? CaretLeftIcon
-                : CaretRightIcon;
-        }
-        else
-        {
-            button.Texture.TexturePath = container.Visible
-                ? CaretRightIcon
-                : CaretLeftIcon;
-        }
+            HidePanel.SetPositionLast();
     }
 
     private void OnDecalColorPicked(Color color)
@@ -305,7 +273,7 @@ public sealed partial class MapEditorScreen : InGameScreen
 
     public override void SetChatSize(Vector2 size)
     {
-        LeftContainer.ResizeMode = SplitContainer.SplitResizeMode.RespectChildrenMinSize;
+        MainContainer.ResizeMode = SplitContainer.SplitResizeMode.RespectChildrenMinSize;
     }
 
     public void UnPressActionsExcept(Control? except)

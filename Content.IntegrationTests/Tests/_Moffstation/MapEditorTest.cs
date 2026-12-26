@@ -1,16 +1,29 @@
 #nullable enable
+using System.IO;
 using System.Linq;
+using System.Numerics;
 using Content.Client._Moffstation.Mapping;
 using Content.Client.Gameplay;
 using Content.Client.UserInterface.Screens;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.IntegrationTests.Utility;
+using Content.Server._Moffstation.Mapping;
+using Content.Server.Administration.Managers;
+using Content.Shared._Moffstation.Mapping;
+using Content.Shared.Input;
+using Robust.Client.Input;
 using Robust.Client.Placement;
 using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Client.UserInterface.CustomControls;
+using Robust.Shared.EntitySerialization.Systems;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._Moffstation;
 
@@ -27,6 +40,15 @@ public sealed class MapEditorTest : GameTest
     [SidedDependency(Side.Client)] private PlacementSystem _cPlacement = null!;
     [SidedDependency(Side.Client)] private IStateManager _cState = null!;
     [SidedDependency(Side.Client)] private IUserInterfaceManager _cUi = null!;
+    [SidedDependency(Side.Client)] private IInputManager _cInput = null!;
+    [SidedDependency(Side.Client)] private ClientMapEditorFileSystem _cFiles = null!;
+    [SidedDependency(Side.Server)] private ServerMapEditorFileSystem _sFiles = null!;
+    [SidedDependency(Side.Server)] private IAdminManager _sAdmin = null!;
+    [SidedDependency(Side.Server)] private MapLoaderSystem _sLoader = null!;
+    [SidedDependency(Side.Server)] private SharedMapSystem _sMap = null!;
+    [SidedDependency(Side.Server)] private SharedTransformSystem _sTransform = null!;
+
+    private const string GridPath = "/Maps/Shuttles/cargo.yml";
 
     private MapEditorScreen Screen => (MapEditorScreen) _cUi.ActiveScreen!;
 
@@ -175,6 +197,235 @@ public sealed class MapEditorTest : GameTest
             Assert.That(Screen.EraseEntityButton.Pressed, Is.True);
             Assert.That(Screen.EraseTileButton.Pressed, Is.False);
         }
+    }
+
+    [Test]
+    [Description("Choosing a tile while another tab is open shows the tile list.")]
+    public async Task ChoosingSwitchesTab()
+    {
+        await OpenEditor();
+        Assert.That(Screen.Entities.VisibleInTree, Is.True, "The editor should open on the entity list.");
+
+        await Client.WaitPost(() => SearchCount(Screen.Tiles));
+        await Client.WaitRunTicks(1);
+
+        // The double click leaves the search and shows the tile where it is listed.
+        var button = Screen.Tiles.SearchList.Children.OfType<MapEditorSpawnButton>().First().Button;
+        await Click(button);
+        await Click(button);
+        await Client.WaitRunTicks(1);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Screen.Tiles.VisibleInTree, Is.True, "The tile list is still hidden.");
+            Assert.That(Screen.Entities.VisibleInTree, Is.False);
+        }
+    }
+
+    [Test]
+    [Description("The key for the tile spawn window opens the editor's tile list instead of that window.")]
+    public async Task SpawnWindowKeyOpensTab()
+    {
+        await OpenEditor();
+        await Client.WaitPost(() => _cInput.GetInputCommand(ContentKeyFunctions.OpenTileSpawnWindow)?.Enabled(null));
+        await Client.WaitRunTicks(1);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Screen.Tiles.VisibleInTree, Is.True, "The tile list was not opened.");
+            Assert.That(_cUi.WindowRoot.Children.OfType<TileSpawnWindow>(), Is.Empty, "The separate window opened as well.");
+        }
+    }
+
+    [Test]
+    [Description("A map is saved into the repository, isn't overwritten without asking, and can be loaded again.")]
+    public async Task SaveIntoRepository()
+    {
+        const string path = "/Maps/_MapEditorTest/Save.yml";
+        const string folder = "/Maps/_MapEditorTest";
+        DeleteFolder(folder); // A run that was killed leaves it behind.
+
+        try
+        {
+            await Server.WaitAssertion(() =>
+            {
+                var map = _sMap.CreateMap(out _, runMapInit: false);
+
+                Assert.That(_sFiles.Save(map, path, false), Is.EqualTo(MapEditorSaveResult.Saved));
+                Assert.That(GameDataScrounger.GetContentPathOnDisk(path), Does.Exist);
+                Assert.That(SComp<MapEditorFileComponent>(map).Path, Is.EqualTo(new ResPath(path)));
+
+                using (Assert.EnterMultipleScope())
+                {
+                    Assert.That(_sFiles.Save(map, path, false), Is.EqualTo(MapEditorSaveResult.FileExists));
+                    Assert.That(_sFiles.Save(map, path, true), Is.EqualTo(MapEditorSaveResult.Saved));
+                    Assert.That(File.ReadAllText(GameDataScrounger.GetContentPathOnDisk(path)), Does.Not.Contain("MapEditorFile"), "The path was saved into the map.");
+                    Assert.That(_sLoader.TryLoadMap(new ResPath(path), out _, out _), Is.True, "The saved map doesn't load.");
+                }
+            });
+        }
+        finally
+        {
+            DeleteFolder(folder);
+        }
+    }
+
+    private static void DeleteFolder(string folder)
+    {
+        var path = GameDataScrounger.GetContentPathOnDisk(folder);
+        if (Directory.Exists(path))
+            Directory.Delete(path, true);
+    }
+
+    [Test]
+    [Description("Saving offers the file of the map the player is on now, even if they changed maps with the Tools tab closed.")]
+    public async Task SaveOffersCurrentFile()
+    {
+        const string path = "/Maps/_MapEditorTestCurrent.yml";
+        await OpenEditor();
+
+        var map = await MovePlayerToNewMap(false);
+        await Server.WaitPost(() => _sFiles.RememberFile(map, path));
+        await Pair.RunTicksSync(5);
+        await Click(Screen.Hotkeys.Save);
+
+        var window = _cUi.WindowRoot.Children.OfType<MapEditorSaveWindow>().Single();
+        Assert.That(window.FilePath, Is.EqualTo(path));
+    }
+
+    [Test]
+    [Description("A map that is already initialized isn't saved.")]
+    public async Task InitializedMapIsRefused()
+    {
+        const string path = "/Maps/_MapEditorTestInitialized.yml";
+        await Server.WaitAssertion(() =>
+        {
+            var map = _sMap.CreateMap(out _);
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(_sFiles.Save(map, path, false), Is.EqualTo(MapEditorSaveResult.MapInitialized));
+                Assert.That(GameDataScrounger.GetContentPathOnDisk(path), Does.Not.Exist);
+            }
+        });
+    }
+
+    [Test]
+    [Description("Only players with the mapping permission can save maps and load grids.")]
+    public async Task FilesNeedPermission()
+    {
+        const string path = "/Maps/_MapEditorTestPermission.yml";
+        MapEditorSaveResult? result = null;
+        await Client.WaitPost(() => _cFiles.SaveFinished += args => result = args.Result);
+
+        // An initialized map gets an answer without writing anything.
+        var map = await MovePlayerToNewMap(true);
+        await Client.WaitPost(() => _cFiles.Save(CEntMan.GetEntity(SEntMan.GetNetEntity(map)), path, false));
+        await Pair.RunTicksSync(5);
+        Assert.That(result, Is.EqualTo(MapEditorSaveResult.MapInitialized), "An admin's request was never answered.");
+
+        await Client.WaitPost(() => _cFiles.LoadGrid(GridPath, Vector2.Zero));
+        await Pair.RunTicksSync(5);
+        Assert.That(GridsOn(map), Is.EqualTo(1), "An admin couldn't load a grid.");
+
+        result = null;
+        map = await MovePlayerToNewMap(false);
+        await Server.WaitPost(() => _sAdmin.DeAdmin(ServerSession!));
+        await Pair.RunTicksSync(5);
+
+        try
+        {
+            await Client.WaitPost(() =>
+            {
+                _cFiles.Save(CEntMan.GetEntity(SEntMan.GetNetEntity(map)), path, false);
+                _cFiles.LoadGrid(GridPath, Vector2.Zero);
+            });
+            await Pair.RunTicksSync(5);
+
+            using (Assert.EnterMultipleScope())
+            {
+                Assert.That(GameDataScrounger.GetContentPathOnDisk(path), Does.Not.Exist);
+                Assert.That(result, Is.Null);
+                Assert.That(GridsOn(map), Is.Zero);
+            }
+        }
+        finally
+        {
+            File.Delete(GameDataScrounger.GetContentPathOnDisk(path));
+        }
+    }
+
+    [Test]
+    [Description("Opening a new map from the editor moves the player to an uninitialized map.")]
+    public async Task OpenNewMap()
+    {
+        var before = SEntMan.GetComponent<TransformComponent>(ServerSession!.AttachedEntity!.Value).MapUid;
+
+        await Client.WaitPost(() => _cFiles.OpenMap(string.Empty));
+        await Pair.RunTicksSync(10);
+
+        var after = SEntMan.GetComponent<TransformComponent>(ServerSession!.AttachedEntity!.Value).MapUid;
+        Assert.That(after, Is.Not.EqualTo(before), "The player is still on the old map.");
+        Assert.That(_sMap.IsInitialized(after), Is.False);
+    }
+
+    [Test]
+    [Description("A map file on the server can be chosen from the list and opened, and grids have their own list.")]
+    public async Task OpenListedMap()
+    {
+        const string path = "/Maps/Test/empty.yml";
+        await OpenEditor();
+        await Pair.RunTicksSync(10);
+
+        var files = Screen.Tools.FindControl<OptionButton>("OpenMapFile");
+        await Client.WaitPost(() =>
+        {
+            var index = Enumerable.Range(0, files.ItemCount).Where(i => files.GetItemMetadata(i) as string == path).ToArray();
+            Assert.That(index, Has.Length.EqualTo(1), "The map isn't listed exactly once.");
+            files.Select(index[0]);
+
+            var grids = Screen.Tools.FindControl<OptionButton>("LoadGridFile");
+            var gridPaths = Enumerable.Range(0, grids.ItemCount).Select(i => grids.GetItemMetadata(i) as string).ToArray();
+            Assert.That(gridPaths, Has.Member(GridPath).And.No.Member(path), "Maps and grids aren't listed separately.");
+        });
+        await Click(Screen.Tools.FindControl<Button>("OpenMapButton"));
+        await Pair.RunTicksSync(10);
+
+        var map = SEntMan.GetComponent<TransformComponent>(ServerSession!.AttachedEntity!.Value).MapUid;
+        Assert.That(map, Is.Not.Null);
+        Assert.That(SComp<MapEditorFileComponent>(map.Value).Path.CanonPath, Is.EqualTo(path));
+    }
+
+    [Test]
+    [Description("Pausing a map from the Tools tab pauses it on the server, not only for the player.")]
+    public async Task PauseReachesServer()
+    {
+        await OpenEditor();
+        var map = await MovePlayerToNewMap(true);
+        Assume.That(_sMap.IsPaused(map), Is.False);
+
+        await Client.WaitPost(() => Screen.Tools.UpdateGrids());
+        await Click(Screen.Tools.FindControl<Button>("PauseButton"));
+        await Pair.RunTicksSync(5);
+
+        Assert.That(_sMap.IsPaused(map), Is.True);
+    }
+
+    private async Task<EntityUid> MovePlayerToNewMap(bool initialized)
+    {
+        var map = EntityUid.Invalid;
+        await Server.WaitPost(() =>
+        {
+            map = _sMap.CreateMap(out _, runMapInit: initialized);
+            _sTransform.SetCoordinates(ServerSession!.AttachedEntity!.Value, new EntityCoordinates(map, 0, 0));
+        });
+        await Pair.RunTicksSync(10);
+        return map;
+    }
+
+    private int GridsOn(EntityUid map)
+    {
+        return _sMap.GetAllGrids(SEntMan.GetComponent<MapComponent>(map).MapId).Count();
     }
 
     /// Searches for "a", which every kind of prototype has plenty of.

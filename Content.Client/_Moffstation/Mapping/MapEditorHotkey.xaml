@@ -1,0 +1,8 @@
+<mapping:MapEditorHotkey
+    xmlns="https://spacestation14.io"
+    xmlns:mapping="clr-namespace:Content.Client._Moffstation.Mapping">
+    <BoxContainer Orientation="Vertical" Margin="6 2">
+        <Label Name="KeyLabel" StyleClasses="LabelKeyText" HorizontalAlignment="Center" />
+        <Label Name="NameLabel" StyleClasses="LabelSubText" HorizontalAlignment="Center" />
+    </BoxContainer>
+</mapping:MapEditorHotkey>

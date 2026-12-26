@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client.Administration.Managers;
+using Content.Client.Construction;
 using Content.Client.ContextMenu.UI;
 using Content.Client.Decals;
 using Content.Client.Gameplay;
@@ -44,10 +45,7 @@ namespace Content.Client._Moffstation.Mapping;
 /// A full-screen map editor, based on space-wizards/space-station-14#34302 by poeMota.
 public sealed partial class MapEditorState : GameplayStateBase, IMainViewportState
 {
-#if !FULL_RELEASE
     [Dependency] private IClientAdminManager _admin = default!;
-#endif
-
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IInputManager _input = default!;
@@ -57,6 +55,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IResourceCache _resources = default!;
+    [Dependency] private ITileDefinitionManager _tiles = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IStateManager _stateManager = default!;
 
@@ -73,6 +72,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     private static readonly Color PickColor = new(1, 255, 0);
     private static readonly Color DeleteColor = new(255, 1, 0);
     private static readonly Color EraseDecalColor = Color.Red.WithAlpha(0.2f);
+
+    private const float DecalRotation = 90f;
 
     private static readonly TimeSpan DoubleClickTime = TimeSpan.FromSeconds(0.333);
     private static readonly ResPath FavoritesPath = new("/map_editor_favorites.txt");
@@ -160,12 +161,19 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
             .Bind(ContentKeyFunctions.MappingUnselect, new PointerInputCmdHandler(HandleMappingUnselect, outsidePrediction: true))
             .Bind(ContentKeyFunctions.SaveMap, new PointerInputCmdHandler(HandleSaveMap, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingEnablePick, new PointerStateInputCmdHandler(HandleEnablePick, HandleDisablePick, outsidePrediction: true))
-            .Bind(ContentKeyFunctions.MappingEnableDelete, new PointerStateInputCmdHandler(HandleEnableDelete, HandleDisableDelete, outsidePrediction: true))
+            .Bind(ContentKeyFunctions.MappingEnableDelete, new PointerInputCmdHandler(HandleToggleDelete, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingPick, new PointerInputCmdHandler(HandlePick, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingRemoveDecal, new PointerInputCmdHandler(HandleEraseDecal, outsidePrediction: true))
             .Bind(ContentKeyFunctions.MappingOpenContextMenu, new PointerInputCmdHandler(HandleOpenContextMenu, outsidePrediction: true))
+            .Bind(ContentKeyFunctions.EditorCopyObject, new PointerInputCmdHandler(HandleCopy, outsidePrediction: true))
             .BindBefore(EngineKeyFunctions.EditorRotateObject, new PointerInputCmdHandler(HandleRotateDecal, outsidePrediction: true), typeof(PlacementSystem))
+            .BindBefore(ContentKeyFunctions.EditorFlipObject, new PointerInputCmdHandler(HandleFlipTile, outsidePrediction: true), typeof(ConstructionSystem))
             .Register<MapEditorState>();
+
+        // These open the separate spawn windows on the normal screen, which takes them back when it loads.
+        _input.SetInputCommand(ContentKeyFunctions.OpenEntitySpawnWindow, InputCmdHandler.FromDelegate(_ => Screen.ShowList(Screen.Entities)));
+        _input.SetInputCommand(ContentKeyFunctions.OpenTileSpawnWindow, InputCmdHandler.FromDelegate(_ => Screen.ShowList(Screen.Tiles)));
+        _input.SetInputCommand(ContentKeyFunctions.OpenDecalSpawnWindow, InputCmdHandler.FromDelegate(_ => Screen.ShowList(Screen.Decals)));
 
         _overlay = new MapEditorOverlay(this);
         _overlays.AddOverlay(_overlay);
@@ -176,6 +184,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         _input.OnKeyBindingAdded += OnKeyBindingChanged;
         _input.OnKeyBindingRemoved += OnKeyBindingChanged;
 
+        StartHotkeys();
+        StartTools();
         ReloadPrototypes();
         UpdateTooltips();
     }
@@ -183,6 +193,9 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     protected override void Shutdown()
     {
         CommandBinds.Unregister<MapEditorState>();
+        _input.SetInputCommand(ContentKeyFunctions.OpenEntitySpawnWindow, null);
+        _input.SetInputCommand(ContentKeyFunctions.OpenTileSpawnWindow, null);
+        _input.SetInputCommand(ContentKeyFunctions.OpenDecalSpawnWindow, null);
 
         // Resetting the input context throws if the player's entity was just deleted.
         if (_player.LocalEntity == null || _entityManager.EntityExists(_player.LocalEntity))
@@ -198,6 +211,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
             list.FavoritesChanged -= SaveFavorites;
         }
 
+        StopHotkeys();
+        StopTools();
         Screen.Pick.OnPressed -= OnPickPressed;
         Screen.Exit.OnPressed -= OnExitPressed;
         Screen.EntityReplaceButton.OnToggled -= OnEntityReplacePressed;
@@ -240,6 +255,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
 
     private void UpdateTooltips()
     {
+        UpdateHotkeyNames();
         Screen.Pick.ToolTip = Loc.GetString("map-editor-pick-tooltip",
             ("key", _input.GetKeyFunctionButtonString(ContentKeyFunctions.MappingEnablePick)));
         Screen.EraseEntityButton.ToolTip = Loc.GetString("map-editor-erase-entity-tooltip",
@@ -475,6 +491,14 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         Screen.EntityPlacementMode.Disabled = false;
     }
 
+    private void ToggleEntityEraser()
+    {
+        if (_placement.Eraser)
+            DisableEntityEraser();
+        else
+            EnableEntityEraser();
+    }
+
     #region On Event
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs obj)
     {
@@ -542,6 +566,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         }
 
         _lastClicked = null;
+        Screen.ShowList(list);
 
         Control? last = null;
         var children = list.PrototypeList.Children.ToList();
@@ -785,15 +810,11 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
 
     private bool HandleSaveMap(in PointerInputCmdArgs args)
     {
-#if FULL_RELEASE
-        return false;
-#else
-        if (!_admin.IsAdmin(true) || !_admin.HasFlag(AdminFlags.Host))
+        if (!_admin.HasFlag(AdminFlags.Mapping))
             return false;
 
-        SaveMap();
+        OpenSaveWindow();
         return true;
-#endif
     }
 
     private bool HandleEnablePick(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
@@ -810,34 +831,57 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         return true;
     }
 
-    private bool HandleEnableDelete(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
+    private bool HandleToggleDelete(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
     {
-        Screen.EraseEntityButton.Pressed = true;
-        EnableEntityEraser();
-        return true;
-    }
-
-    private bool HandleDisableDelete(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
-    {
-        Screen.EraseEntityButton.Pressed = false;
-        DisableEntityEraser();
+        ToggleEntityEraser();
         return true;
     }
 
     private bool HandlePick(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
     {
+        if (TryPickForTool(uid))
+            return true;
+
         if (!Screen.Pick.Pressed)
             return false;
 
         // Always block other input handlers in pick mode, so a missed click doesn't place something.
+        PickAt(coords, uid);
+        return true;
+    }
+
+    private bool HandleCopy(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
+    {
+        PickAt(coords, uid);
+        return true;
+    }
+
+    private bool HandleFlipTile(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
+    {
+        if (!CanFlip())
+            return false;
+
+        _placement.Mirrored = !_placement.Mirrored;
+        return true;
+    }
+
+    /// Only some tiles can be mirrored, and entities never can.
+    private bool CanFlip()
+    {
+        return _placement.CurrentPermission is { IsTile: true } placing && _tiles[placing.TileType].AllowRotationMirror;
+    }
+
+    /// Chooses whatever is at a position, facing the same way.
+    private void PickAt(EntityCoordinates coords, EntityUid uid)
+    {
         if (_entityManager.GetComponentOrNull<MetaDataComponent>(uid)?.EntityPrototype is { } prototype)
         {
             if (!_allPrototypesDict.TryGetValue(prototype, out var entity))
-                return true;
+                return;
 
             OnSelected(Screen.Entities, entity);
             _placement.Direction = _entityManager.GetComponent<TransformComponent>(uid).LocalRotation.GetCardinalDir();
-            return true;
+            return;
         }
 
         if (_map.TryFindGridAt(_transform.ToMapCoordinates(coords), out var gridUid, out var grid) &&
@@ -845,9 +889,11 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
             _allPrototypesDict.TryGetValue(_turf.GetContentTileDefinition(tileRef), out var tile))
         {
             OnSelected(Screen.Tiles, tile);
-        }
 
-        return true;
+            // Tiles store four rotations, followed by the same four mirrored.
+            _placement.Direction = (Direction) (tileRef.Tile.RotationMirroring % 4 * 2);
+            _placement.Mirrored = tileRef.Tile.RotationMirroring >= 4;
+        }
     }
 
     private bool HandleEraseDecal(ICommonSession? session, EntityCoordinates coords, EntityUid uid)
@@ -863,7 +909,7 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     {
         if (_decal.GetActiveDecal() is { Decal: not null })
         {
-            Screen.ChangeDecalRotation(90f);
+            Screen.ChangeDecalRotation(DecalRotation);
             return true;
         }
 
@@ -871,10 +917,12 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
     }
     #endregion
 
+#if !FULL_RELEASE
     private async void SaveMap()
     {
         await _mapping.SaveMap();
     }
+#endif
 
     public EntityUid? GetHoveredEntity()
     {
@@ -931,6 +979,8 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
 
     public override void FrameUpdate(FrameEventArgs e)
     {
+        UpdateHotkeys();
+
         if (_updatePlacement)
         {
             _updatePlacement = false;
@@ -971,6 +1021,9 @@ public sealed partial class MapEditorState : GameplayStateBase, IMainViewportSta
         Tile,
         Entity,
         EntityOrTile,
+
+        /// An entity to use with something in the Tools tab.
+        EntityForTool,
     }
 
     public sealed class CursorMeta

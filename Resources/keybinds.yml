@@ -628,10 +628,10 @@ binds:
   mod1: Control
 - function: MappingEnablePick
   type: State
-  key: Num5
+  key: Insert # Moff - Mapping editor
 - function: MappingEnableDelete
   type: State
-  key: Num6
+  key: Delete # Moff - Mapping editor
 - function: MappingPick
   type: State
   key: MouseLeft

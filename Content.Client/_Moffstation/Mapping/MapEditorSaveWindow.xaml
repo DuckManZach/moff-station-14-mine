@@ -1,0 +1,12 @@
+<mapping:MapEditorSaveWindow
+    xmlns="https://spacestation14.io"
+    xmlns:mapping="clr-namespace:Content.Client._Moffstation.Mapping"
+    Title="{Loc 'map-editor-save-title'}"
+    MinWidth="450">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="5">
+        <OptionButton Name="TargetButton" />
+        <LineEdit Name="PathEdit" PlaceHolder="{Loc 'map-editor-path-placeholder'}" HorizontalExpand="True" />
+        <RichTextLabel Name="StatusLabel" HorizontalExpand="True" />
+        <Button Name="SaveButton" />
+    </BoxContainer>
+</mapping:MapEditorSaveWindow>

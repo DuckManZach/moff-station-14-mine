@@ -72,6 +72,7 @@ public sealed partial class MapEditorOverlay : Robust.Client.Graphics.Overlay
                     handle.DrawRect(tile, _state.Meta.Color);
                 break;
             case CursorState.Entity:
+            case CursorState.EntityForTool:
                 TryTintHovered();
                 break;
             case CursorState.EntityOrTile:

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Moffstation.Mapping;
 using Content.Server.Administration;
 using Content.Server.GameTicking;
 using Content.Shared.Administration;
@@ -162,6 +163,7 @@ namespace Content.Server.Mapping
 
             shell.ExecuteCommand($"tp 0 0 {mapId}");
             shell.RemoteExecuteCommand("mappingclientsidesetup");
+            EntityManager.System<ServerMapEditorFileSystem>().RememberFile(grid?.Owner ?? _mapSystem.GetMap(mapId), args.ElementAtOrDefault(1) ?? string.Empty); // Moff - Mapping editor
             shell.RemoteExecuteCommand("mappingeditor auto"); // Moff - Mapping editor
             DebugTools.Assert(_mapSystem.IsPaused(mapId));
 

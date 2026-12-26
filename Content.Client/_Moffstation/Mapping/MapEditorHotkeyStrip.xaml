@@ -1,0 +1,14 @@
+<mapping:MapEditorHotkeyStrip
+    xmlns="https://spacestation14.io"
+    xmlns:mapping="clr-namespace:Content.Client._Moffstation.Mapping">
+    <WrapContainer SeparationOverride="4" CrossSeparationOverride="4">
+        <mapping:MapEditorHotkey Name="Pick" Access="Public" Label="{Loc 'map-editor-hotkey-pick'}" />
+        <mapping:MapEditorHotkey Name="Line" Access="Public" Disabled="True" Label="{Loc 'map-editor-hotkey-line'}" />
+        <mapping:MapEditorHotkey Name="Group" Access="Public" Disabled="True" Label="{Loc 'map-editor-hotkey-group'}" />
+        <mapping:MapEditorHotkey Name="Rotate" Access="Public" Label="{Loc 'map-editor-hotkey-rotate'}" />
+        <mapping:MapEditorHotkey Name="Flip" Access="Public" Label="{Loc 'map-editor-hotkey-flip'}" />
+        <mapping:MapEditorHotkey Name="Cancel" Access="Public" Label="{Loc 'map-editor-hotkey-cancel'}" />
+        <mapping:MapEditorHotkey Name="Delete" Access="Public" Label="{Loc 'map-editor-hotkey-delete'}" />
+        <mapping:MapEditorHotkey Name="Save" Access="Public" Label="{Loc 'map-editor-hotkey-save'}" />
+    </WrapContainer>
+</mapping:MapEditorHotkeyStrip>

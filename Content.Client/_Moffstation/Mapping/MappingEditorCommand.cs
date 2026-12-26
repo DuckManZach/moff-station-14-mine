@@ -9,13 +9,15 @@ namespace Content.Client._Moffstation.Mapping;
 /// Switches between the map editor and the normal game screen.
 public sealed partial class MappingEditorCommand : LocalizedCommands
 {
+    public const string CommandName = "mappingeditor";
+
     /// Sent by the mapping command: only opens the editor, and only if the player wants that.
     private const string AutoArgument = "auto";
 
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IStateManager _state = default!;
 
-    public override string Command => "mappingeditor";
+    public override string Command => CommandName;
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
