@@ -46,4 +46,18 @@ public sealed partial class SSDIndicatorComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan UpdateInterval = TimeSpan.FromSeconds(1);
+
+    // Moff Start - SSD recency
+    /// When the player disconnected. Null while they're connected, and on bodies that never had a player.
+    [AutoNetworkedField, AutoPausedField]
+    [Access(typeof(SSDIndicatorSystem))]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    public TimeSpan? SsdSince;
+
+    [DataField]
+    public ProtoId<StatusIconPrototype> RecentIcon = "RecentSSDIcon";
+
+    [DataField]
+    public ProtoId<StatusIconPrototype> VeryRecentIcon = "VeryRecentSSDIcon";
+    // Moff end
 }

@@ -42,4 +42,12 @@ public sealed partial class DCCVars
     /// </summary>
     public static readonly CVarDef<bool> EsScreenshakeDisabled =
         CVarDef.Create("deltav.es_screenshake.disabled", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// How long a player must be SSD before the indicator turns green and says they can be moved to cryo.
+    public static readonly CVarDef<float> SsdIndicatorCryoableAfterSeconds =
+        CVarDef.Create("deltav.ssd.cryoable_after_seconds", 1200f, CVar.SERVER | CVar.REPLICATED);
+
+    /// How long a player must be SSD before the indicator turns from red to yellow.
+    public static readonly CVarDef<float> SsdIndicatorRecentAfterSeconds =
+        CVarDef.Create("deltav.ssd.recent_after_seconds", 300f, CVar.SERVER | CVar.REPLICATED);
 }

@@ -11,10 +11,11 @@ namespace Content.Client.SSDIndicator;
 /// <summary>
 ///     Handles displaying SSD indicator as status icon
 /// </summary>
-public sealed partial class SSDIndicatorSystem : EntitySystem
+public sealed partial class ClientSSDIndicatorSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SSDIndicatorSystem _ssdIndicator = default!; // Moff - SSD recency
 
     public override void Initialize()
     {
@@ -31,7 +32,10 @@ public sealed partial class SSDIndicatorSystem : EntitySystem
             !HasComp<ActiveNPCComponent>(uid) &&
             HasComp<MindExaminableComponent>(uid))
         {
-            args.StatusIcons.Add(ProtoMan.Index(component.Icon));
+            // Moff Start - SSD recency
+            if (ProtoMan.Resolve(_ssdIndicator.GetIcon((uid, component)), out var icon))
+                args.StatusIcons.Add(icon);
+            // Moff end
         }
     }
 }

@@ -1,0 +1,13 @@
+- type: statusIcon
+  id: RecentSSDIcon
+  icon:
+    sprite: /Textures/_DV/Effects/recent_ssd.rsi
+    state: recent
+  locationPreference: Left
+
+- type: statusIcon
+  id: VeryRecentSSDIcon
+  icon:
+    sprite: /Textures/_DV/Effects/recent_ssd.rsi
+    state: very-recent
+  locationPreference: Left

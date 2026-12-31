@@ -1,3 +1,4 @@
+using Content.Shared._DV.Mind;
 using Content.Shared.Examine;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -113,6 +114,11 @@ public sealed partial class MindExamineSystem : EntitySystem
             ent.Comp.State = MindState.SSD;
         else
             ent.Comp.State = MindState.None;
+
+        // Moff Start - SSD recency
+        var ev = new MindStateUpdatedEvent(ent.Comp.State);
+        RaiseLocalEvent(ent, ref ev);
+        // Moff end
 
         Dirty(ent);
     }
